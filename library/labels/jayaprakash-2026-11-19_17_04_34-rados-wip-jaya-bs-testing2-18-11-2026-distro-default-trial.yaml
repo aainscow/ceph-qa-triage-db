@@ -1,0 +1,10 @@
+run: jayaprakash-2026-11-19_17:04:34-rados-wip-jaya-bs-testing2-18-11-2026-distro-default-trial
+jobs:
+  '773790':
+    problem: '83357'
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the tree explained it conclusively, so the tool calls it new: "FAILED ceph_assert(m)" in osd/PrimaryLogPG.h names the check that failed. Nobody has looked for its cause. Find it, beyond the symptom where the tree stopped: read the logs around the failure, the daemons'' logs and the source. Search the tracker: if an issue describes this failure, add a record for it. If none does, leave "problem" null, and say in the summary what failed and why, for a person to file. If the explanation stops at a symptom, teach the tree the cause, with a node at "": it is asked after the tree''s answer, and answers done with the cause, or unknown to leave the explanation as it is.'
+    summary: osd.3, a replica of EC PG 3.14, asserted ceph_assert(m) in PrimaryLogPG::get_shard_missing() because the checksum op of a balanced EC direct read queued an async EC read, which only the primary can do. This is tracker issue 83357.
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_on num_zones/2/{2 profile/jerasure-k=2-m=1} on} fast/normal} mon_election/connectivity msgr-failures/few objectstore/{bluestore/{alloc$/{hybrid} base mem$/{low} onode-segment$/{1M} write$/{v1/{compr$/{no$/{no}} v1}}}} pool-migration$/{enabled} rados recovery-overrides/{default} supported-random-distro/{rocky_10} thrashers/morepggrow thrashosds-health workloads/rados-snaps-overwrites}
+    reason: The WatchDog barked due to Thrasher OSDThrasher threw exception timed out waiting for admin_socket to appear after osd.3 restart

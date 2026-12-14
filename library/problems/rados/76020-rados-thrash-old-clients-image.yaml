@@ -1,0 +1,22 @@
+id: "76020"
+tracker: https://tracker.ceph.com/issues/76020
+title: "rados/thrash-old-clients: Image based deployment failed complaining about not able to copy from source docker."
+kind: infra
+tree: cluster-log/other/cephadm-pull-copy-from-source
+match:
+  reason: 'No such file or directory'
+confirm:
+  - file: teuthology.log
+    pattern: 'Error: unable to copy from source docker://\S+:.*(?:dial tcp: lookup \S+.*: no such host|parsing image configuration)'
+notes: |
+  During cephadm bootstrap, podman pull failed to download the container image from quay.ceph.io
+  due to a transient DNS lookup failure when contacting the S3 registry backend:
+    Error: unable to copy from source docker://...: parsing image configuration: Get "...": dial tcp: lookup s3.us-east-1.amazonaws.com on ...: no such host
+  Because cephadm bootstrap aborted before any cluster was deployed, /var/log/ceph/<fsid>/ceph.log
+  was never created. Teardown's cluster-log scan ran grep on the non-existent ceph.log, and
+  cephadm recorded '"grep: /var/log/ceph/<fsid>/ceph.log: No such file or directory" in cluster log'
+  as the job failure reason.
+examples:
+  - skanta-2026-04-14_02:25:39-rados-wip-bharath1-testing-2026-04-14-0415-tentacle-distro-default-trial/150235
+learned:
+- "2026-11-12 bob-analyst, from skanta-2026-04-14_02:25:39-rados-wip-bharath1-testing-2026-04-14-0415-tentacle-distro-default-trial/150235, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

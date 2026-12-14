@@ -1,0 +1,23 @@
+id: "82976"
+tracker: https://tracker.ceph.com/issues/82976
+title: "BlueStore.cc: In function 'virtual int BlueStore::umount()' thread 7f0692847dc0 time 2026-11-10T02:59:06.600200+0000"
+kind: product
+match:
+  reason: 'ceph_test_objectstore'
+confirm:
+  - file: teuthology.log
+    pattern: 'BlueStore\.cc: \d+: FAILED ceph_assert\(alloc\)'
+  - file: teuthology.log
+    pattern: '\[  FAILED  \] BlueStore/DeferredReplayTest\.'
+notes: |
+  ceph_test_objectstore (gtest, run by the rados/objectstore tests as '--gtest_filter=*/0') runs
+  BlueStore/DeferredReplayTest. DeferredReplay fails its check that a deferred write is submitted on
+  mount (store_test.cc:8131 and 8220: l_bluestore_submitted_deferred_writes is 0, expected 1). The
+  fixture's TearDown then calls BlueStore::umount, which hits ceph_assert(alloc) at BlueStore.cc:6004
+  (alloc is null), and the process aborts with SIGABRT. The command is reported as crashed. The
+  test failure and the abort are the same in every run seen: tracker 82976 has the same sequence.
+  Why alloc is null is not shown in the logs. No PR under test has been found to cause it.
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738405
+learned:
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738405, as a reviewer said"

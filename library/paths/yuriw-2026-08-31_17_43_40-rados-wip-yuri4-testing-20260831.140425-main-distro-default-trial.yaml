@@ -1,0 +1,69 @@
+run: yuriw-2026-08-31_17:43:40-rados-wip-yuri4-testing-20260831.140425-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '525196':
+    tree: infra/other/nvme-cli-host-identity
+    facts:
+      task: nvme_loop
+  '525201':
+    tree: infra/other/nvme-cli-host-identity
+    facts:
+      task: nvme_loop
+  '525309':
+    tree: infra/other/nvme-cli-host-identity
+    facts:
+      task: nvme_loop
+  '525322':
+    tree: infra/other/nvme-cli-host-identity
+    facts:
+      task: nvme_loop
+  '525329':
+    tree: crash/abort/specific
+    facts:
+      task: ''
+      source: osd/ReplicatedBackend.cc
+      line: '994'
+      message: ceph_abort_msg("Out of space (failsafe) processing push request")
+      function: void ReplicatedBackend::_do_push(OpRequestRef)
+      frames: ReplicatedBackend::_handle_message(boost::intrusive_ptr<OpRequest>) < PGBackend::handle_message(boost::intrusive_ptr<OpRequest>) < PrimaryLogPG::do_request(boost::intrusive_ptr<OpRequest>&, ThreadPool::TPHandle&)
+      daemon: osd.4
+      daemon_type: osd
+      host: trial082
+      top: ReplicatedBackend::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request < OSD::dequeue_op < ceph::osd::scheduler::PGRecoveryMsg::run
+      function_name: ReplicatedBackend::_do_push
+      caller: ReplicatedBackend::_handle_message
+      log: remote/trial082/log/ceph-osd.4.log.gz
+      thread_name: tp_osd_tp
+  '525339':
+    tree: hung/command/cephadm-rm-cluster
+    facts:
+      task: ''
+      hung_task: workunit
+      command: cephadm rm-cluster --fsid 3ae4801a-a56e-11f1-97e2-d404e6e7d460 --force --keep-logs
+  '525408':
+    tree: workunit/standalone/nvmeof-beacon-diff-count
+    facts:
+      workunit: mon/misc.sh
+      task: workunit
+      test: TEST_mon_features
+      check: misc.sh:293
+      script: mon/misc.sh
+  '525411':
+    tree: cluster-log/message
+    facts:
+      task: ''
+      level: WRN
+      message: PG 3.4s0 marked LAGGY; acting [2,1,0]
+      reporter: osd.2
+  '525413':
+    tree: command/error/authtool-type2-key
+    facts:
+      task: workunit
+      error: error reading file /etc/ceph/ceph.keyring
+      command: ceph-authtool /etc/ceph/ceph.keyring --import-keyring /etc/ceph/ceph.client.2.keyring
+      status: '1'
+      host: trial158
+  '525415':
+    tree: infra/other/nvme-cli-host-identity
+    facts:
+      task: nvme_loop

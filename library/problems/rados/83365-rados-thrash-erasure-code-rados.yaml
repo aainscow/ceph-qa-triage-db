@@ -1,0 +1,31 @@
+id: "83365"
+tracker: https://tracker.ceph.com/issues/83365
+title: "rados/thrash-erasure-code/rados-bench: cleanup phase exceeds 4800s on SHEC k=4 m=3 c=2 pool (no compression, no OSD flapping seen)"
+kind: test
+tree: timeout/slow-ops
+facts:
+  task: 'full_sequential'
+  wait: 'MaxWhileTries'
+match:
+  description: 'profile/shec-k=4-m=3-c=2'
+  description: 'workloads/rados-bench'
+  reason: 'reached maximum tries.*after waiting for 4800 seconds'
+confirm:
+  - file: teuthology.log
+    pattern: 'Clean up completed and total clean up time :[456]\d{3}'
+notes: |
+  Recovery of SHEC k=4 m=3 c=2 EC pools becomes extremely slow (~ 0.45 MB/s) under this specific test configuration, causing rados-bench cleanup to timeout. The cleanup phase deletes benchmark objects but blocks on missing objects during slow recovery, taking 6000+ seconds instead of the typical 76-350s. The job times out after 4800s (150*30+300 for a 150s workload) but cleanup eventually completes around 6327s.
+  
+  Key distinguishing features from similar issues:
+  - Specific to SHEC k=4 m=3 c=2 EC profile with ec_optimizations/off and fast/fast
+  - No compression (compr$/{no$/{no}})
+  - No OSD flapping observed  
+  - thrashers/fastread enabled
+  - Recovery-overrides/more-async-recovery
+  
+  The configuration combination is critical - only match jobs with very similar configs as noted in the tracker. The cleanup completion message with time > 4000s is the definitive marker.
+examples:
+  - skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial/766445
+learned:
+- "2026-11-20 Claude (sonnet-4.5), from skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial/766445"
+- "2026-11-20 Claude, from skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial/766445, as a reviewer said"

@@ -1,0 +1,41 @@
+run: skanta-2026-09-30_21:49:09-rados-wip-bharath8-testing-20260930.133801-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '597283':
+    tree: command/unexplained/cbt-perf-keyerror-pid
+    facts:
+      task: cbt
+      command: cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml
+      status: '1'
+      host: trial172
+  '597359':
+    tree: crash/assert/specific
+    facts:
+      task: rados
+      source: osd/MissingLoc.h
+      line: '242'
+      message: FAILED ceph_assert(0 == "unexpected need for missing item")
+      function: void MissingLoc::add_active_missing(const pg_missing_t&)
+      frames: PeeringState::activate(ceph::os::Transaction&, unsigned int, PeeringCtxWrapper&) < PeeringState::Active::Active(boost::statechart::state<PeeringState::Active, PeeringState::Primary, PeeringState::Activating, (boost::statechart::history_mode)0>::my_context) < PG::do_peering_event(std::shared_ptr<PGPeeringEvent>, PeeringCtx&)
+      daemon: osd.5
+      daemon_type: osd
+      host: trial007
+      top: PeeringState::activate < PeeringState::Active::Active < PG::do_peering_event < OSD::dequeue_peering_evt < ceph::osd::scheduler::PGPeeringItem::run
+      function_name: MissingLoc::add_active_missing
+      caller: PeeringState::activate
+      log: remote/trial007/log/ceph-osd.5.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.5 pg_epoch: pg[3.18s0( v '' (0''0,''] local-lis/les=/ n=10 ec=/32 lis/c=/ les/c/f=//0 sis=) [5,NONE,2,NONE,NONE,15,6,10...'
+  '597540':
+    tree: test/unittest/dashboard-port-reset
+    facts:
+      task: cephfs_test_runner
+      test: tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module
+      error: 'ConnectionRefusedError: [Errno 111] Connection refused'
+  '597588':
+    tree: crash/client/ceph_test_rados/dispatch-delay-op-timeout
+    facts:
+      task: rados
+      core: ceph_test_rados
+      program: ceph_test_rados
+      error: '-110'

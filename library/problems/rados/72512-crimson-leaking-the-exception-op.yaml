@@ -1,0 +1,67 @@
+id: "72512"
+tracker: https://tracker.ceph.com/issues/72512
+title: 'crimson: leaking the exception "op ''copy_from'' not supported"'
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/73894
+    branch: main
+tree: hung/command/crimson-copy-from-not-supported
+facts:
+  op: '^copy-from$'
+notes: |
+  Crimson does not implement the copy-from op. OpsExecuter::do_execute_op throws
+  std::runtime_error for it, which is not an errorated error: it bypasses the client
+  request's error handling and escapes ClientRequest::with_pg_process as an ignored
+  exceptional future. The OSD sends no reply and never completes the request, so the
+  client waits forever, resending the op on every reconnect (and the OSD drops each resend
+  the same way), and the OSD reports a permanent slow request. Only the OSD's own log shows
+  it: "WARN ... [shard N:main] seastar - Exceptional future ignored: std::runtime_error
+  (op 'copy-from' not supported), backtrace: ...", then OSD::get_health_metrics "slow
+  request m=[osd_op(... [copy-from ver N in=55b] ...)]". teuthology.log has neither.
+  PR 73894 (open) makes do_execute_op return operation_not_supported, so the client gets
+  EOPNOTSUPP instead of hanging; with it in the build the exception line cannot appear.
+  In teuthology QA it shows when a crimson job (osd_type/crimson) runs a ceph_test_rados
+  workload with copy_from ops, such as rados/thrash workloads/replica_split_reads_small_split
+  (copy_from: 50). ceph_test_rados keeps starting copy_froms until all of its max_in_flight
+  slots hold copy_froms that never finish ("waiting on 64 ops, inflight ops=(...)"), then
+  waits until the max job timeout; the tree reaches hung/command. The node there answers
+  crimson-copy-from-not-supported for a crimson job whose rados task hung in
+  ceph_test_rados, only if the first copy_from the workload started is still in its last
+  list of ops in flight before the kill, and the own log of one of the first OSDs the mon
+  reported with SLOW_OPS has the exception line. In job 845268 (rados/thrash, 16 crimson
+  OSDs on alienstore/bluestore, thrashers/none) the first copy_from (op 1027) started at
+  08:32:45; osd.13 logged the exception at 08:32:45,820, and osd.0, osd.1 and osd.12 did
+  too (osd.4, 5, 8 and 9 did not); the mon raised SLOW_OPS on osd.13 at 08:33:18, then on
+  osd.0, 1, 11, 12, 13 and 14; no copy_from ever logged "finishing copy_from to", the
+  workload's 64 in-flight ops were all copy_froms from 08:32:51, and the job was killed at
+  14:28:55. No OSD crashed or was marked down. The node places job 844975 of the same run
+  here too.
+  Where a thrasher runs beside the workload, the hung task and the last command the tree
+  sees are not the workload's. The rados task only starts ceph_test_rados and yields; the
+  tasks after it (such as print) run at once, and teuthology then unwinds the rados task
+  ("Unwinding manager rados", "joining rados") and waits for ceph_test_rados, while a
+  background thrasher started before it keeps running commands. The node then also takes a
+  crimson job whose last unwound task before the kill is rados, and reads the workload's
+  last list of ops in flight wherever it is before the kill, not only just before it. In
+  job 845238 (rados/thrash-stretch, thrashers/zone-slow-recovery, workloads/rados-default
+  with copy_from: 50, max-in-flight 16, 16 crimson OSDs on bluestore) print ran at
+  08:24:40 and teuthology joined the rados task from 08:24:40; the first copy_from, op 56,
+  started at 08:25:18; osd.13 logged the exception at 08:25:19,042 (osd.0, 1, 4, 5, 8, 9 and
+  12 did too); the mon raised SLOW_OPS on osd.11 and osd.13 at 08:25:54; by 08:25:31 the
+  workload's 16 in-flight ops were exactly its 16 copy_froms (56 to 156), and it printed
+  nothing more. The stretch zone thrasher kept killing and reviving zones, so the objecter
+  resent the copy_froms on every map change (osd.12's oldest slow op was the copy-from to
+  oid 8 with RETRY=9 at 08:36), and the last command before the kill at 14:18:28 was the
+  thrasher's 'ceph osd dump' (hung_task print). The daemon watchdog never barked: it only
+  saw thrashed OSDs restored after a few seconds.
+  Not 74203 (a crimson OSD aborting on the pipeline's wrong-core assert): here no OSD
+  died. Not 81135 (ceph_test_rados aborting on -110 from the op timeout): here it never
+  aborts; it waits. The "Error: oid N copy_from M returned error code -2" lines
+  ceph_test_rados prints are its racing reads of a copy target that does not exist yet,
+  not the copy_from itself, as are its "finishing copy_from racing read to" lines.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845268
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845238
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845268, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845238, as Claude Code for aainscow, as the reviewer said"

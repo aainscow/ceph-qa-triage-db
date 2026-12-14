@@ -1,0 +1,18 @@
+run: pdonnell-2026-09-10_12:59:36-rados-wip-pdonnell-testing-20260910.003149-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '548530':
+    tree: hung/command/host-drain-osd-not-scheduled
+    facts:
+      task: ''
+      hung_task: cephadm.shell
+      command: exit 1; fi
+      daemon: osd.5
+  '548612':
+    tree: command/error
+    facts:
+      task: cephadm
+      error: 'Failed to restart sshd.service: Unit sshd.service not found.'
+      command: echo TrustedUserCAKeys /etc/ssh/ca-key.pub | tee -a /etc/ssh/sshd_config &&
+      status: '5'
+      host: trial030

@@ -1,0 +1,46 @@
+id: "76196"
+tracker: https://tracker.ceph.com/issues/76196
+title: "Crimson: repop sent to replicas not yet backfilled"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/68533
+    branch: main
+    fixed_in: v21.0.0-1105-g9843cc23d6
+tree: timeout
+match:
+  description: 'crimson'
+  reason: 'The WatchDog barked due to Daemon ceph\.osd\.\d+ has failed'
+confirm:
+  - file: teuthology.log
+    pattern: 'enable experimental unrecoverable data corrupting features.*crimson|WARNING: the following dangerous and experimental features are enabled: crimson'
+  - file: teuthology.log
+    pattern: 'tasks\.daemonwatchdog\.daemon_watchdog:daemon ceph\.osd\.\d+ is failed for ~'
+  - file: teuthology.log
+    pattern: 'tasks\.daemonwatchdog\.daemon_watchdog:BARK! unmounting mounts and killing all daemons'
+  - file: teuthology.log
+    pattern: 'no progress seen, keeping timeout for now'
+exclude:
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: 'enter_maybe_sync.*RemotePeeringEvent.*AwaitActive'
+notes: |
+  In Crimson OSDs during recovery/backfill, repop transactions (e.g. setattr / write ops)
+  are incorrectly sent to backfill peer replicas before the objects exist on those replicas,
+  or peering operations get stuck waiting on unreleased pipeline stages in AlienStore/Seastore.
+  The recovery makes no progress ('no progress seen, keeping timeout for now'), PGs remain in
+  peering/activating/degraded states, slow ops accumulate, and the daemon watchdog barks because
+  OSD daemons become unresponsive for ~300s ('The WatchDog barked due to Daemon ceph.osd.N has failed').
+  Fixed by PR #68533 (tracker 76196) which ensures replicas still missing an object are skipped
+  when issuing repops during backfill.
+  The exclude keeps out jobs whose OSD died on the enter_maybe_sync 'stage.core ==
+  this_shard_id()' assert for a RemotePeeringEvent at AwaitActive (tracker 74203): there the
+  OSD crashed first, and the bark and 'no progress seen' only follow from the dead OSD.
+examples:
+  - jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial/60483
+also:
+  - "73169"
+  - "74086"
+  - "74085"
+learned:
+- "2026-11-20 bob-analyst, from jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial/60483, as the Crimson reviewers, via qa_triage (bob-analyst) said"
+- "2026-11-30 bob-analyst, from jjperez-2026-05-26_13:10:28-crimson-rados-wip-perezjos-crimson-only-26-05-2026-PR69079-distro-debug-trial/237937, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-12-12 bob-analyst, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844794, as Claude Code for aainscow, as the reviewer said"

@@ -1,0 +1,52 @@
+id: "52109"
+tracker: https://tracker.ceph.com/issues/52109
+title: "test_cephadm.sh: Failed to connect to grafana.a: Failed to connect to localhost port 3000 after 0 ms: Connection refused"
+kind: test
+tree: workunit/unexplained/grafana-invalid-ip-address
+facts:
+  workunit: '^cephadm/test_cephadm\.sh'
+match:
+  reason: 'workunit test cephadm/test_cephadm\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'grafana-apiserver.*invalid IP address: localhost'
+  - file: teuthology.log
+    pattern: 'grafana is not available'
+  - file: teuthology.log
+    pattern: 'Failed to connect to localhost port 3000 after \d+ ms: Connection refused'
+notes: |
+  test_cephadm.sh deploys grafana.a from src/cephadm/samples/grafana.json,
+  whose [server] section sets 'http_addr = localhost'. The grafana image used
+  rejects a host name there: grafana-apiserver fails to start with
+  'invalid IP address: localhost', grafana.a exits with status 1, systemd
+  restarts it until 'Start request repeated too quickly', and the workunit's
+  is_available() loop polling https://localhost:3000 gives up after 50 tries
+  with 'grafana is not available' (curl: Connection refused). The failed
+  workunit and the refused connection are symptoms; the cause is the invalid
+  http_addr in the sample config the test deploys (the test, not the product).
+  Older reports in the tracker had other causes for the same symptom
+  (dashboard 'Port 8443 not free'); the confirm checks pin this one.
+  These jobs may also log the dashboard 'Port 8443 not free' error from mgr.y
+  (tracker #71506). The workunit goes on after it, so it is a bystander, and
+  the job is placed here when its curl polls say 'Connection refused' on port
+  3000, as in this issue's title (reviewer: 754063). #71506 takes the jobs
+  that log the dashboard error and whose curl line is different (753924:
+  'Couldn't connect to server'); it excludes the refused line. Tracker #75365
+  ("Grafana container fails to start: grafana-apiserver rejects 'localhost' as
+  invalid IP address") is the same cause, seen with quay.io/ceph/grafana:12.3.1
+  on Rocky 10 runs of ref 114540db (tentacle); its pull request #69080 sets
+  http_addr to 0.0.0.0 in the cephadm mgr module's generated grafana.ini. It
+  is listed under `also`.
+examples:
+  - pdonnell-2026-08-27_01:45:31-rados-wip-pdonnell-testing-20260826.223123-squid-distro-default-trial/518570
+  - lflores-2026-01-26_23:21:06-rados-wip-yuri12-testing-2026-01-22-2045-distro-default-trial/19064
+  - yaarit-2026-03-05_03:07:52-rados-wip-rocky10-branch-of-the-day-2026-03-04-1772624857-tentacle-distro-default-trial/86634
+  - yuriw-2026-06-05_21:08:09-orch-wip-pdonnell-testing-20260605.171913-tentacle-distro-default-trial/271346
+  - skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/754063
+also:
+  - "71506"
+  - "75365"
+learned:
+- "2026-11-12 bob-analyst, from yaarit-2026-03-05_03:07:52-rados-wip-rocky10-branch-of-the-day-2026-03-04-1772624857-tentacle-distro-default-trial/86634, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-12-01 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753924, as a reviewer said"
+- "2026-12-01 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/754063, as a reviewer said"

@@ -1,0 +1,33 @@
+id: "63131"
+tracker: https://tracker.ceph.com/issues/63131
+title: "TestMigration.Stress2: snap3, block 171966464~4194304 differs after migration"
+kind: product
+tree: workunit/gtest
+facts:
+  test: '^TestMigration\.Stress(2|Live)$'
+match:
+  reason: 'workunit test rbd/test_librbd\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'after commit snap: \S+, block \d+~\d+ differs'
+  - file: teuthology.log
+    pattern: 'src/test/librbd/test_Migration\.cc:\d+: Failure'
+notes: |
+  rbd/test_librbd.sh runs the librbd gtests and every one passes except the migration
+  stress tests, TestMigration.Stress2 and TestMigration.StressLive. After migration_commit
+  the test reads the source image and the migrated image block by block (test_Migration.cc,
+  the contents_equal check) and a 4 MiB block of a snapshot (snap3, user1, snap2 in the
+  reports) differs: the source block is zeros, or the destination holds data it should not.
+  The failed workunit and the gtest FAILED line are symptoms; the first error is the
+  'after commit snap: ..., block ... differs' line. No daemon crashed. The tracker is open
+  and has no fix. It is not specific to one suite: seen in the rbd unit tests (jenkins),
+  upgrade/reef-x, upgrade/squid-x and rados/upgrade/parallel. 65421 and 65653 are closed as
+  duplicates of it. The crimson-only record 76618 is for TestMigration.Stress and is kept
+  apart; this record matches only Stress2 and StressLive.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845232
+also:
+  - "65421"
+  - "65653"
+learned:
+- "2026-12-12 bob-analyst, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845232, as Claude Code for aainscow, as the reviewer said"

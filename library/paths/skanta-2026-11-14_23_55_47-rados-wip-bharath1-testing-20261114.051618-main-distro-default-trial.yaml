@@ -1,0 +1,7 @@
+run: skanta-2026-11-14_23:55:47-rados-wip-bharath1-testing-20261114.051618-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '765770':
+    tree: infra/build
+    facts:
+      task: install

@@ -1,0 +1,74 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '75522':
+    - '78874'
+    - '78917'
+    - '78945'
+  'command/timed-out | ceph osd last-stat-seq osd.#: timed out':
+    '75521':
+    - '78833'
+    - '78885'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75521':
+    - '78881'
+    '75526':
+    - '78839'
+    - '78914'
+  timeout/unexplained | MaxWhileTries:
+    '75522':
+    - '78852'
+    - '78925'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75521':
+    - '78842'
+    - '78887'
+    '75522':
+    - '78859'
+    - '78892'
+    - '78899'
+    - '78911'
+    - '78958'
+    '75523':
+    - '78834'
+    - '78953'
+    '75528':
+    - '78947'
+  timeout/unexplained | The WatchDog barked due to Thrasher OSDThrasher threw except...:
+    '75522':
+    - '78907'
+    - '78940'
+    '75523':
+    - '78933'
+    - '78963'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '75533':
+    - '78872'
+normalisation: 1
+run: jjperez-2026-03-03_16:04:03-crimson-rados-main-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '75522': 3
+  'command/timed-out | ceph osd last-stat-seq osd.#: timed out':
+    '75521': 2
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75521': 1
+    '75526': 2
+  timeout/unexplained | MaxWhileTries:
+    '75522': 2
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75521': 2
+    '75522': 5
+    '75523': 2
+    '75528': 1
+  timeout/unexplained | The WatchDog barked due to Thrasher OSDThrasher threw except...:
+    '75522': 2
+    '75523': 2
+  workunit/unexplained | rbd/test_librbd.sh:
+    '75533': 1
+titles:
+  '75521': LogManager::omap_set_keys() Assertion `ret == Transaction::get_extent_ret::PRESENT' failed.
+  '75522': 'PGMeta::load() : Assertion `big_info'' failed.'
+  '75523': crimson::osd::PG::on_active_actmap()::<lambda(std::__exception_ptr::exception_ptr)>', ceph_assert(!peering_state.state_test((1ULL << 26)))
+  '75526': void pg_log_t::copy_after(crimson::common::CephContext*, const pg_log_t&, eversion_t)', ceph_assert(i->version > other.tail)
+  '75528': 'PGMeta::get_epoch(): Assertion `epoch'' failed'
+  '75533': crimson::os::seastore::lba::BtreeLBAManager::reserve_region()  ceph_assert(inserted)

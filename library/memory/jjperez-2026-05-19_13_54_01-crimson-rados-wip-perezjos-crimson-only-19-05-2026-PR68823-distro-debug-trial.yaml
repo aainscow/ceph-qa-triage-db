@@ -1,0 +1,23 @@
+jobs:
+  cluster-log/health | WRN SLOW_OPS:
+    '71786':
+    - '221505'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '76524':
+    - '221604'
+  timeout/unexplained | snap_trimming:
+    '76752':
+    - '221892'
+normalisation: 1
+run: jjperez-2026-05-19_13:54:01-crimson-rados-wip-perezjos-crimson-only-19-05-2026-PR68823-distro-debug-trial
+signatures:
+  cluster-log/health | WRN SLOW_OPS:
+    '71786': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '76524': 1
+  timeout/unexplained | snap_trimming:
+    '76752': 1
+titles:
+  '71786': ' Assertion `interrupt_cond.get() == ic.get()'' failed'
+  '76524': 'AddressSanitizer: heap-buffer-overflow in write.part.0 (seastar::logger)'
+  '76752': crimson::osd::scrub::PGScrubber::release_range(), ceph_assert(blocked)

@@ -1,0 +1,10 @@
+run: skanta-2026-11-03_02:28:18-rados-wip-bharath23-testing-20261102.043447-squid-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '706406':
+    tree: crash/client/ceph_test_rados
+    facts:
+      task: rados
+      core: ceph_test_rados
+      program: ceph_test_rados
+      error: './src/test/osd/RadosModel.h: 2974: ceph_abort_msg("abort() called")'

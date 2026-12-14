@@ -1,0 +1,58 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '75957':
+    - '327815'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75957':
+    - '327848'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '327755'
+  timeout/unexplained | MaxWhileTries:
+    '72342':
+    - '327894'
+  timeout/unexplained | snap_trimming:
+    '76469':
+    - '327795'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '327746'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957':
+    - '327784'
+    - '327871'
+    - '327902'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '327762'
+    - '327826'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629':
+    - '327884'
+normalisation: 1
+run: jjperez-2026-06-30_09:32:01-crimson-rados-wip-perezjos-crimson-only-29-06-2026-PR69697-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '75957': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75957': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 1
+  timeout/unexplained | MaxWhileTries:
+    '72342': 1
+  timeout/unexplained | snap_trimming:
+    '76469': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957': 3
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629': 1
+titles:
+  '72342': crimson::osd::PG::log_operation ceph_assert(trim_to <= peering_state.get_pg_committed_to())
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '

@@ -1,0 +1,43 @@
+id: '75358'
+tracker: https://tracker.ceph.com/issues/75358
+title: 'Health check failed: Module ''dashboard'' has failed: Port 8443 not free'
+kind: test
+fixes:
+- pr: https://github.com/ceph/ceph/pull/67728
+  branch: main
+match:
+  reason: test_list_enabled_module
+confirm:
+- file: teuthology.log
+  pattern: 'HTTPSConnectionPool\(host=''[^'']+'', port=77\d\d\): Max retries exceeded with url: /api/mgr/module'
+exclude:
+- file: teuthology.log
+  pattern: 'HTTPSConnectionPool\(host=''[^'']+'', port=77\d\d\): Max retries exceeded with url: /api/mgr/module'
+notes: |
+  The cause: CephTestCase.tearDown() runs "ceph config reset <conf_epoch>" after
+  every test (conf_epoch is 1 in these jobs), which deletes the per-mgr dashboard
+  ports (config/mgr/mgr/dashboard/{x,y,z}/ssl_server_port = 7789/7790/7791) that
+  MgrTestCase.setup_mgrs() wrote later. The running dashboard keeps its port, so the
+  earlier tests pass. test_list_enabled_module then runs "ceph mgr module enable
+  iostat", which respawns all the mgrs; each finds no ssl_server_port ("[x/]
+  ssl_server_port not found") and starts the dashboard on the default 8443. The test
+  keeps requesting its assigned port (7789..7791), is refused, and its retries run
+  out. Where two mgrs share a host, one cannot bind 8443: it logs "Port 8443 not free
+  on ::", and sometimes the mon raises "Module 'dashboard' has failed: Port 8443 not
+  free" (MGR_MODULE_ERROR). This is #75358's "iostat module enabled -> mgr respawned
+  -> dashboard restart (attempts to bind to 8443) -> Port 8443 unavailable", which PR
+  67728 (open) is to fix. Jobs without the health-error line are the same failure.
+  #70669 (older, same cause, related to this one), #81857 and #62972 (older, same
+  test and symptom, earlier fixes) are under also. The 70669 record is now the
+  primary one; this record carries an exclude equal to its confirm so that only 70669
+  claims these jobs, and keeps its examples.
+examples:
+- skanta-2026-11-03_06:27:24-rados-wip-bharath11-testing-20261028.083425-main-distro-default-trial/707056
+also:
+- '70669'
+- '81857'
+- '62972'
+learned:
+- "2026-11-10 Bob, from skanta-2026-11-03_06:27:24-rados-wip-bharath11-testing-20261028.083425-main-distro-default-trial/707056, as a reviewer said"
+- "2026-11-10 from yuriw-2026-10-30_15:01:41-rados-wip-yuri16-testing-20261026.172747-main-distro-default-trial/694973, swapped with 70669 to make 70669 primary as people expect"
+- "2026-11-10 Claude (sonnet), from yuriw-2026-10-30_15:01:41-rados-wip-yuri16-testing-20261026.172747-main-distro-default-trial/694973, as a reviewer said"

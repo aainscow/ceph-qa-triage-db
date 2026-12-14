@@ -1,0 +1,10 @@
+run: mattywilliams-2026-12-11_09:26:22-fs-main-distro-default-trial
+jobs:
+  '842299':
+    problem: '77109'
+    by: a reviewer
+    why: This group matches a tracker ticket
+    summary: test_meta_injection failed because cephfs-meta-injection is not packaged, matching tracker 77109
+    status: fail
+    description: fs/functional/{0-distro/{ubuntu_26.04} 0-use-snaprealm/{global} begin/{0-install 1-ceph 2-logrotate 3-kernel} clusters/1a3s-mds-4c-client conf/{client mds mgr mon osd} mount/kclient/{mount-syntax/{v1} mount overrides/{distro/stock/{k-stock rpm_latest} ms-die-on-skipped}} objectstore/bluestore-bitmap overrides/{ignorelist_health ignorelist_wrongly_marked_down no_client_pidfile pg_health} pool-types/{ec-layout} tasks/meta-injection}
+    reason: 'Test failure: test_meta_injection (tasks.cephfs.test_meta_injection.TestMetaInjection.test_meta_injection)'

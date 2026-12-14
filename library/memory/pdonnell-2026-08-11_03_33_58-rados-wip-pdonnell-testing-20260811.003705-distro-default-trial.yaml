@@ -1,0 +1,11 @@
+jobs:
+  ? 'workunit/gtest/omap-test-not-filtered | rados/test.sh OmapTest.NoOmapRecoveryZeroSized/Replicated, | rados/test.sh --external-error-inject: OmapTest recovery test not named DoesErrorInject timed out under thrashosds'
+  : '79491':
+    - '454662'
+normalisation: 1
+run: pdonnell-2026-08-11_03:33:58-rados-wip-pdonnell-testing-20260811.003705-distro-default-trial
+signatures:
+  ? 'workunit/gtest/omap-test-not-filtered | rados/test.sh OmapTest.NoOmapRecoveryZeroSized/Replicated, | rados/test.sh --external-error-inject: OmapTest recovery test not named DoesErrorInject timed out under thrashosds'
+  : '79491': 1
+titles:
+  '79491': OmapTest.NoOmapRecoveryZeroSized/Replicated failure

@@ -1,0 +1,40 @@
+run: skanta-2026-09-03_10:37:47-rados-wip-bharath10-testing-20260903.050751-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '534585':
+    tree: cluster-log/health/max-mds-above-mds-count
+    facts:
+      task: ''
+      level: WRN
+      check: MDS_UP_LESS_THAN_MAX
+      message: 'Health check failed: 1 filesystem is online with fewer MDS than max_mds (MDS_UP_LESS_THAN_MAX)'
+      reporter: mon.a
+      fs: cephfs
+      max_mds: '2'
+  '534759':
+    tree: crash/assert/specific/coroutine-obc-leak-on-interval-change
+    facts:
+      task: workunit
+      source: osd/PrimaryLogPG.cc
+      line: '13205'
+      message: FAILED ceph_assert(object_contexts.empty())
+      function: virtual void PrimaryLogPG::on_flushed()
+      frames: OSD::ShardedOpWQ::_process(unsigned int, unsigned int, ceph::heartbeat_handle_d*) < ShardedThreadPool::shardedthreadpool_worker(unsigned int, unsigned int)
+      daemon: osd.0
+      daemon_type: osd
+      host: trial091
+      top: OSD::ShardedOpWQ::_process < ShardedThreadPool::shardedthreadpool_worker
+      function_name: PrimaryLogPG::on_flushed
+      caller: OSD::ShardedOpWQ::_process
+      log: remote/trial091/log/ceph-osd.0.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.0 pg_epoch: 63 pg[4.6s0( v 62'' (0''0,62''] local-lis/les=61/62 n=1 ec=36/36 lis/c=61/61 les/c/f=62/62/0 sis=63) [7,1,2...'
+      object: 4:7089c203:MultiProducerConsumer%2fFastEC_1788439711305780051::virtual void TestCls2PCQueue_MultiProducerConsumer_Test%3a%3aTestBody():head
+  '534781':
+    tree: command/error
+    facts:
+      task: rados
+      error: 'Error ENXIO: problem getting command descriptions from osd.13'
+      command: ceph tell osd.13 flush_pg_stats
+      status: '6'
+      host: trial010

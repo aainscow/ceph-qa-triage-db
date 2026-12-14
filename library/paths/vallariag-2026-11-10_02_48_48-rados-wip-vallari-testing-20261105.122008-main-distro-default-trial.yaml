@@ -1,0 +1,13 @@
+run: vallariag-2026-11-10_02:48:48-rados-wip-vallari-testing-20261105.122008-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '738212':
+    tree: crash/signal/backtrace
+    facts:
+      task: print
+      signal: Segmentation fault
+      frames: tcmalloc::ThreadCache::ReleaseToCentralCache(tcmalloc::ThreadCache::FreeList*, unsigned int, int) < tcmalloc::ThreadCache::Scavenge() < jerasure_finish()
+      daemon: mon.c
+      daemon_type: mon
+      host: trial180
+      top: jerasure_finish

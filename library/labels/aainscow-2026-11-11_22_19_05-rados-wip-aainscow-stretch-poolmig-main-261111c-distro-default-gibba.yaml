@@ -1,0 +1,19 @@
+run: aainscow-2026-11-11_22:19:05-rados-wip-aainscow-stretch-poolmig-main-261111c-distro-default-gibba
+jobs:
+  '749181':
+    problem: '68272'
+    by: a reviewer
+    why: 'This is a very slow teardown that op got caught up in. '
+    summary: Teardown of valgrind OSDs with osd fast shutdown=false took minutes per OSD (tracker 68272); a client read stayed queued on osd.2 and its slow-request [WRN] failed the cluster-log scan.
+    status: fail
+    description: rados/valgrind-leaks/{1-start 2-inject-leak/mon rpm_latest}
+    reason: '"2026-11-12T02:39:33.216569+0000 osd.2 (osd.2) 7 : cluster [WRN] 1 slow requests (by type [ ''queued for pg'' : 1 ] most affected pool [ ''rbd'' : 1 ])" in cluster log'
+  '749213':
+    problem: null
+    by: aainscow
+    why: agreed with bob+files's response to their doubt
+    summary: The failure is a regression in commit b1dd89e0748 under test, which causes monitors to drop downlevel OSD messenger connections for missing OSD_STRETCH_ZONES.
+    pr: 'commit "osd: add num_zones and replica to pg_pool_t" (b1dd89e0748)'
+    status: fail
+    description: rados/upgrade/require-osd-release/{rocky_10 roles tasks upgrade_ignorelist_health}
+    reason: 'Command failed on gibba019 with status 1: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''grep \''"\''"\''disallowing boot of OSD osd\\.3 .*require_osd_release\''"\''"\'' /var/log/ceph/ceph.log\'''''

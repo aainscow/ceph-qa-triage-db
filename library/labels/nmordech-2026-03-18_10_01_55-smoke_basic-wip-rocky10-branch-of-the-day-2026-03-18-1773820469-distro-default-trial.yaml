@@ -1,0 +1,10 @@
+run: nmordech-2026-03-18_10:01:55-smoke:basic-wip-rocky10-branch-of-the-day-2026-03-18-1773820469-distro-default-trial
+jobs:
+  '107697':
+    problem: '75607'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 75607, this one among them, and no record names it yet: the tool placed them in 80192. A record for it should place them all; others are .'
+    summary: apt-get update failed because archive.ubuntu.com was mid-sync (File has unexpected size / Mirror sync in progress?)
+    status: fail
+    description: smoke:basic/{clusters/{fixed-3-cephfs} objectstore/bluestore-bitmap supported-random-distro$/{ubuntu_latest} tasks/{0-install test/rbd_python_api_tests}}
+    reason: 'Command failed on trial085 with status 100: ''sudo apt-get update'''

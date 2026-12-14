@@ -1,0 +1,170 @@
+jobs:
+  '- | Error reimaging machines: reached maximum tries (#) after waiting for # seconds':
+    '74701':
+    - '37237'
+    - '37438'
+  'cluster-log/message | ERR osd <pg> #:#:::<host>-#:headdata digests are inconsistent':
+    '72945':
+    - '37323'
+  'cluster-log/message | ERR osd <pg> #:<sha>:::<host>-#:#data digests are inconsistent':
+    '72945':
+    - '37420'
+  'cluster-log/message | ERR osd <pg> #:<sha>:::<host>-#:adata digests are inconsistent':
+    '72945':
+    - '37357'
+  'cluster-log/message | ERR osd <pg> #:<sha>:::<host>-#:headdata digests are inconsistent':
+    '72945':
+    - '37276'
+    - '37282'
+    - '37333'
+    - '37434'
+    - '37471'
+  'cluster-log/message | ERR osd <pg> #:<sha>:::benchmark_data_trial#_#_object#:headdata digests are inconsistent':
+    '72945':
+    - '37273'
+  cluster-log/message | WRN mon fs cephfs is degraded:
+    '75047':
+    - '37249'
+  'command/unexplained | yes | mkfs.xfs -f -i size=# /dev/vg_nvme/lv_#: #':
+    '68668':
+    - '37312'
+    - '37449'
+  ? 'command/unexplained/crush-location-json-mismatch | cephadm --image quay.ceph.io/ceph-ci/ceph:<sha> shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring: # | mon dump json: crush_location list compared to a string'
+  : '74523':
+    - '37426'
+  ? 'command/unexplained/prometheus-module-inactive | cephadm --image quay.ceph.io/ceph-ci/ceph:<sha> shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring: # | prometheus module inactive: CephMgrPrometheusModuleInactive is firing'
+  : '74148':
+    - '37366'
+  crash/client/unexplained | sqlite#:
+    '59335':
+    - '37469'
+  ? 'crash/client/unnamed/ceph-bluestore-tool-vselector-sub-usage-assert | ceph-bluestore-tool bluefs-bdev-expand: volume selector sub_usage assert cur >= size_less'
+  : '74765':
+    - '37464'
+  ? 'crash/client/unnamed/ceph-kvstore-tool-close-db-segfault | ceph-kvstore-tool: SIGSEGV in BlueStore::umount > RocksDBStore::get_wholespace_iterator'
+  : '74332':
+    - '37214'
+    - '37263'
+    - '37279'
+    - '37337'
+    - '37401'
+    - '37458'
+  'hung/command/cephadm-rm-cluster | workunit: cephadm rm-cluster --fsid <uuid> --force --keep-logs | cephadm rm-cluster hung':
+    '68586':
+    - '37336'
+  ? 'infra/other/kernel-reconnect-timeout | kernel: Failed to reconnect to <host> | kernel: wait_for_reboot: Failed to reconnect'
+  : '74332':
+    - '37297'
+    '74717':
+    - '37223'
+    - '37235'
+    - '37364'
+    - '37397'
+    - '37468'
+  other | <fail with no reason>:
+    '71005':
+    - '37378'
+  ? 'test/unexplained/daemon-stop-ssh-lost | Test failure: setUpClass (tasks.mgr.dashboard.test_cluster.ClusterTest) | stopping mgr timed out: SSH connection to <host> was lost'
+  : '75048':
+    - '37380'
+  ? 'test/unittest | tasks.mgr.test_prometheus.TestPrometheus.test_standby: AssertionError: ''text/html;charset=utf-#'' != ''text/plain;charset=utf-#'''
+  : '74149':
+    - '37409'
+  ? 'test/unittest/dashboard-port-reset | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module: ConnectionRefusedError: [Errno #] Connection refused | dashboard restarted on default port # after config reset removed ssl_server_port'
+  : '71506':
+    - '37242'
+  'timeout/slow-ops | snap_trimming: slow ops':
+    '68960':
+    - '37315'
+  ? 'workunit/standalone/nvmeof-beacon-diff-count | mon/misc.sh TEST_mon_features | TEST_mon_features: persistent feature count wrong, nvmeof_beacon_diff added'
+  : '74827':
+    - '37411'
+  ? 'workunit/unexplained/ceph-pg-query-hung/osd-killed-pg-query-no-timeout | misc/test-ceph-helpers.sh | ceph pg query hung in is_pg_clean | test_pg_scrub: ceph pg query hung after OSD kill'
+  : '74004':
+    - '37355'
+  'workunit/unexplained/ceph-post-file-drop-unreachable | post-file.sh | post-file.sh: ssh to drop.ceph.com failed':
+    '74517':
+    - '37269'
+    - '37407'
+  ? 'workunit/unexplained/dencoder-decode-failure | dencoder/test-dencoder.sh | test_readable.py: ceph-dencoder subprocess error'
+  : '74074':
+    - '37243'
+  'workunit/unexplained/grafana-invalid-ip-address | cephadm/test_cephadm.sh | test_cephadm.sh: grafana invalid IP address':
+    '71506':
+    - '37232'
+    - '37467'
+normalisation: 1
+run: skanta-2026-02-06_03:29:50-rados-wip-bharath16-testing-2026-02-05-1716-distro-default-trial
+signatures:
+  '- | Error reimaging machines: reached maximum tries (#) after waiting for # seconds':
+    '74701': 2
+  'cluster-log/message | ERR osd <pg> #:#:::<host>-#:headdata digests are inconsistent':
+    '72945': 1
+  'cluster-log/message | ERR osd <pg> #:<sha>:::<host>-#:#data digests are inconsistent':
+    '72945': 1
+  'cluster-log/message | ERR osd <pg> #:<sha>:::<host>-#:adata digests are inconsistent':
+    '72945': 1
+  'cluster-log/message | ERR osd <pg> #:<sha>:::<host>-#:headdata digests are inconsistent':
+    '72945': 5
+  'cluster-log/message | ERR osd <pg> #:<sha>:::benchmark_data_trial#_#_object#:headdata digests are inconsistent':
+    '72945': 1
+  cluster-log/message | WRN mon fs cephfs is degraded:
+    '75047': 1
+  'command/unexplained | yes | mkfs.xfs -f -i size=# /dev/vg_nvme/lv_#: #':
+    '68668': 2
+  ? 'command/unexplained/crush-location-json-mismatch | cephadm --image quay.ceph.io/ceph-ci/ceph:<sha> shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring: # | mon dump json: crush_location list compared to a string'
+  : '74523': 1
+  ? 'command/unexplained/prometheus-module-inactive | cephadm --image quay.ceph.io/ceph-ci/ceph:<sha> shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring: # | prometheus module inactive: CephMgrPrometheusModuleInactive is firing'
+  : '74148': 1
+  crash/client/unexplained | sqlite#:
+    '59335': 1
+  ? 'crash/client/unnamed/ceph-bluestore-tool-vselector-sub-usage-assert | ceph-bluestore-tool bluefs-bdev-expand: volume selector sub_usage assert cur >= size_less'
+  : '74765': 1
+  ? 'crash/client/unnamed/ceph-kvstore-tool-close-db-segfault | ceph-kvstore-tool: SIGSEGV in BlueStore::umount > RocksDBStore::get_wholespace_iterator'
+  : '74332': 6
+  'hung/command/cephadm-rm-cluster | workunit: cephadm rm-cluster --fsid <uuid> --force --keep-logs | cephadm rm-cluster hung':
+    '68586': 1
+  ? 'infra/other/kernel-reconnect-timeout | kernel: Failed to reconnect to <host> | kernel: wait_for_reboot: Failed to reconnect'
+  : '74332': 1
+    '74717': 5
+  other | <fail with no reason>:
+    '71005': 1
+  ? 'test/unexplained/daemon-stop-ssh-lost | Test failure: setUpClass (tasks.mgr.dashboard.test_cluster.ClusterTest) | stopping mgr timed out: SSH connection to <host> was lost'
+  : '75048': 1
+  ? 'test/unittest | tasks.mgr.test_prometheus.TestPrometheus.test_standby: AssertionError: ''text/html;charset=utf-#'' != ''text/plain;charset=utf-#'''
+  : '74149': 1
+  ? 'test/unittest/dashboard-port-reset | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module: ConnectionRefusedError: [Errno #] Connection refused | dashboard restarted on default port # after config reset removed ssl_server_port'
+  : '71506': 1
+  'timeout/slow-ops | snap_trimming: slow ops':
+    '68960': 1
+  ? 'workunit/standalone/nvmeof-beacon-diff-count | mon/misc.sh TEST_mon_features | TEST_mon_features: persistent feature count wrong, nvmeof_beacon_diff added'
+  : '74827': 1
+  ? 'workunit/unexplained/ceph-pg-query-hung/osd-killed-pg-query-no-timeout | misc/test-ceph-helpers.sh | ceph pg query hung in is_pg_clean | test_pg_scrub: ceph pg query hung after OSD kill'
+  : '74004': 1
+  'workunit/unexplained/ceph-post-file-drop-unreachable | post-file.sh | post-file.sh: ssh to drop.ceph.com failed':
+    '74517': 2
+  ? 'workunit/unexplained/dencoder-decode-failure | dencoder/test-dencoder.sh | test_readable.py: ceph-dencoder subprocess error'
+  : '74074': 1
+  'workunit/unexplained/grafana-invalid-ip-address | cephadm/test_cephadm.sh | test_cephadm.sh: grafana invalid IP address':
+    '71506': 2
+titles:
+  '59335': Found coredumps on smithi related to sqlite3
+  '68586': 'cephadm: task/test_iscsi_container test hits max timeout'
+  '68668': 'rados/dashboard: mkfs.xfs: cannot open /dev/vg_nvme/lv_2: Device or resource busy'
+  '68960': 'ec-pool-snaps-few-objects-overwrites: failed to complete snap trimming before timeout'
+  '71005': qa/tasks/backfill_toofull.py line 155 - assert backfillfull < 0.9 - for test with compression
+  '71506': 'cephadm/test_cephadm.sh: Unhandled exception from module ''dashboard'' while running on mgr.y: Timeout(''Port 8443 not free on ::.'')'
+  '72945': Data digests are inconsistent during scrubbing
+  '74004': 'qa/standalone/ceph-helpers: ceph pg query hangs indefinitely'
+  '74074': ceph-dencoder - failed with 20.3 corpus repo
+  '74148': Prometheus module experiences connection issues related to cherrypy
+  '74149': Prometheus module fails when trying to load security configuration JSON
+  '74332': ceph-kvstore-tool segfault in workunits/cephtool/test_kvstore_tool.sh
+  '74517': drop.ceph.com is unreachable (ceph-post-file)
+  '74523': 'cephadm: task/test_set_mon_crush_locations fails because mon.a''s crush location is not in datacenter a'
+  '74701': 'Uncaught exception: reached maximum tries (100) after waiting for 600 seconds when Pushing job info to paddles'
+  '74717': Failed to reconnect to trialXXX after kernel update
+  '74765': './src/os/bluestore/BlueStore.h: 4588: FAILED ceph_assert(cur >= size_less)'
+  '74827': TEST_mon_features fails due to hardcoded feature count - missing nvmeof_beacon_diff
+  '75047': Cluster warning "fs cephfs is degraded" during rados/upgrade/parallel
+  '75048': setUpClass error in tasks.mgr.dashboard.test_cluster.ClusterTest

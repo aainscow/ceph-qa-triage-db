@@ -1,0 +1,29 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '70501':
+    - '140062'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501':
+    - '140079'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '140034'
+    - '140133'
+  timeout/unexplained | MaxWhileTries:
+    '73314':
+    - '140090'
+normalisation: 1
+run: jjperez-2026-04-08_14:29:19-crimson-rados-wip-perezjos-crimson-only-08-04-2026-PR68223-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '70501': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 2
+  timeout/unexplained | MaxWhileTries:
+    '73314': 1
+titles:
+  '70501': 'Backfill: PeeringState::Recovered assert !ps->needs_recovery()'
+  '73314': PeeringState::PeeringMachine abort(we got a bad state machine event)
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)

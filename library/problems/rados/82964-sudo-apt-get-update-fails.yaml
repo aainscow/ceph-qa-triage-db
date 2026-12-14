@@ -1,0 +1,34 @@
+id: "82964"
+tracker: https://tracker.ceph.com/issues/82964
+title: "'sudo apt-get update' fails from \"File has unexpected size (1156920 != 1156928). Mirror sync in progress?\""
+kind: infra
+tree: infra/packages
+facts:
+  task: '^kernel$'
+match:
+  reason: "'sudo apt-get update'"
+confirm:
+  - file: teuthology.log
+    pattern: 'Ign:\d+ https://distro-mirror\.front\.sepia\.ceph\.com/ubuntu'
+  - file: teuthology.log
+    pattern: 'E: Some index files failed to download'
+notes: |
+  The distro-mirror (distro-mirror.front.sepia.ceph.com) outage of 2026-11-06: its nginx ran 256
+  workers in a 256Mi/0.5 CPU pod and was throttled badly enough to miss its readiness probe, so it
+  returned 503s or hung. Every fetch from it ended in 'Ign:' after a 30s timeout and the kernel task's
+  'sudo apt-get update' crawled (7.7 MB in 15min 53s). For some indexes, apt fell back to the
+  mirrorlist's second entry, archive.ubuntu.com, which had already published a newer noble-security
+  than the lab snapshot, so apt reported 'File has unexpected size (1156920 != 1156928). Mirror sync
+  in progress?' and exited with status 100. The size error is only a side effect of apt mixing
+  sources: the lab mirror itself swaps its archive atomically and never serves a mismatched index.
+  Fixed in https://github.com/ceph/sepia-openshift/pull/146 (4 workers, 4 CPU/1Gi, three replicas,
+  probes and alerts); jobs after about 21:40 UTC on 2026-11-06 are not affected. The job never ran
+  Ceph code. It is not 80192, where the mirror itself was caught mid-sync.
+  The same 'Ign:' timeouts and fallback were seen before this outage (2026-08-25, 2026-10-03),
+  and people placed those jobs in 80192, the only issue there was then: both are right.
+also:
+  - "80192"
+examples:
+  - lflores-2026-11-06_17:44:29-rados-wip-lflores-testing-pool-migration-2-distro-default-trial/723541
+learned:
+- "2026-11-16 bob-analyst, from lflores-2026-11-06_17:44:29-rados-wip-lflores-testing-pool-migration-2-distro-default-trial/723541, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

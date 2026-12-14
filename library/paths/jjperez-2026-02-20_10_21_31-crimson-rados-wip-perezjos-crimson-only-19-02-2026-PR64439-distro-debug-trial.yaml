@@ -1,0 +1,8 @@
+run: jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '60483':
+    tree: timeout/slow-ops
+    facts:
+      task: rados
+      wait: The WatchDog barked due to Daemon ceph.osd.3 has failed

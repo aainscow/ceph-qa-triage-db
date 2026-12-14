@@ -1,0 +1,26 @@
+id: "77887"
+tracker: https://tracker.ceph.com/issues/77887
+title: 'Unable to pull container v18.2.0: "happened during read: unexpected EOF"'
+kind: infra
+tree: cluster-log/other/cephadm-pull-copy-from-source
+match:
+  reason: 'No such file or directory'
+confirm:
+  - file: teuthology.log
+    pattern: 'Error: unable to copy from source docker://\S+:.*writing blob:.*happened during read: unexpected EOF'
+notes: |
+  During the cephadm task, 'cephadm --image quay.io/ceph/ceph:v18.2.0 pull' failed on one host
+  because podman lost the connection while downloading a blob from the registry's CDN:
+    Error: unable to copy from source docker://quay.io/ceph/ceph:v18.2.0: copying system image from manifest list:
+    writing blob: storing blob to file ...: happened during read: unexpected EOF
+  The same pull succeeded on the other host and could not be reproduced later, so this is a
+  transient registry or network failure, not a ceph or test bug. Because the pull failed
+  before bootstrap, no cluster was deployed and /var/log/ceph/<fsid>/ceph.log never existed.
+  Teardown's cluster-log scan ran grep on it, and the 'grep: ... No such file or directory'
+  line became the failure reason ('"grep: /var/log/ceph/<fsid>/ceph.log: No such file or
+  directory" in cluster log'). The cause differs from TR 76020, which is a DNS lookup failure
+  or a 'parsing image configuration' error, though both reach the same tree node.
+examples:
+  - yuriw-2026-06-27_19:38:02-upgrade-squid-release-distro-default-trial/320507
+learned:
+- "2026-11-30 bob-analyst, from yuriw-2026-06-27_19:38:02-upgrade-squid-release-distro-default-trial/320507, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

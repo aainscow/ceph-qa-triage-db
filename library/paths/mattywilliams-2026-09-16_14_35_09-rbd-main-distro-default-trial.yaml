@@ -1,0 +1,23 @@
+run: mattywilliams-2026-09-16_14:35:09-rbd-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '560984':
+    tree: crash/abort/specific
+    facts:
+      task: parallel
+      source: osd/PrimaryLogPG.cc
+      line: '4454'
+      message: ceph_abort_msg("out of order op")
+      function: void PrimaryLogPG::execute_ctx(OpContext*)
+      frames: PrimaryLogPG::do_op_impl(boost::intrusive_ptr<OpRequest>)
+      log: remote/trial142/log/cluster1-osd.2.log.gz
+      thread: 7ff1b39fa640
+      daemon: osd.2
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      top: PrimaryLogPG::do_op_impl
+      function_name: PrimaryLogPG::execute_ctx
+      caller: PrimaryLogPG::do_op_impl
+      thread_name: tp_osd_tp
+      before: -- [v2:10.20..:/,v1:10.20..:/] --> [v2:10.20..:/,v1:10.20..:/] -- MOSDECSubOpReadReply(2.7s2 35/34 ECSubReadReply(tid=46...

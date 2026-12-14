@@ -1,0 +1,40 @@
+run: skanta-2026-08-22_23:37:38-rados-wip-bharath8-testing-20260822.101926-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '506400':
+    tree: cluster-log/message/radosbench-populate-failsafe-full
+    facts:
+      task: ''
+      level: ERR
+      message: full status failsafe engaged, dropping updates, now 95% full
+      reporter: osd.5
+      pool: unique_pool_0
+  '506409':
+    tree: workunit/standalone
+    facts:
+      workunit: misc/mclock-config.sh
+      task: workunit
+      test: TEST_recovery_limit_adjustment_mclock
+      check: mclock-config.sh:221
+      script: misc/mclock-config.sh
+  '506531':
+    tree: crash/abort/generic/error
+    facts:
+      task: workunit
+      source: osd/OSD.cc
+      line: '1484'
+      message: ceph_abort_msg("abort() called")
+      function: MOSDMap* OSDService::build_incremental_map_msg(epoch_t, epoch_t, OSDSuperblock&)
+      frames: OSDService::send_incremental_map(unsigned int, Connection*, std::shared_ptr<OSDMap const> const&) < OSDService::maybe_share_map(Connection*, std::shared_ptr<OSDMap const> const&, unsigned int) < OSD::handle_osd_ping(MOSDPing*)
+      log: remote/trial020/log/osd.0.log
+      thread: 7f0c2f418640
+      daemon: osd.0
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      top: OSDService::send_incremental_map < OSDService::maybe_share_map < OSD::handle_osd_ping < OSD::heartbeat_dispatch < DispatchQueue::fast_dispatch
+      function_name: OSDService::build_incremental_map_msg
+      caller: OSDService::send_incremental_map
+      thread_name: msgr-worker-0
+      before: osd.0 28 build_incremental_map_msg unable to load latest full map 28
+      error: osd.0 28 build_incremental_map_msg unable to load latest full map 28

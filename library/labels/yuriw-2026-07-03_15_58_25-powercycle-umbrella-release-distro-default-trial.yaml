@@ -1,0 +1,10 @@
+run: yuriw-2026-07-03_15:58:25-powercycle-umbrella-release-distro-default-trial
+jobs:
+  '338223':
+    problem: '78294'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 2 jobs that the tool placed in 77417 in 78294, this one among them.
+    summary: The job failed because LibRadosIoECPP.ReadOpPP's split-op counter assertion failed under thrashosds error injection without --external-error-inject (issue 78294), not because ceph_test_neorados_completions was missing (77417).
+    status: fail
+    description: powercycle/osd/{clusters/3osd-1per-target ignorelist_health objectstore/bluestore-comp-snappy powercycle/default supported-distros/rocky_10 tasks/rados_api_tests thrashosds-health}
+    reason: 'Command failed (workunit test rados/test.sh) on trial025 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=7c8dae21fa0400abee8da5011a76f3b747dec84e TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test.sh'''

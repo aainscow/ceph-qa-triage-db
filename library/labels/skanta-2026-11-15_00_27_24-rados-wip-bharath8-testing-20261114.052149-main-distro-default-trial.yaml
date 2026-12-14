@@ -1,0 +1,26 @@
+run: skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial
+jobs:
+  '766440':
+    problem: '56652'
+    by: qa_triage (claude+files)
+    why: 'a reviewer doubted it: Why is group 8 separate from group 1? They both have the same tracker and fail for the same reason.; this is the analyst''s answer, not theirs'
+    summary: Job correctly triaged to record 56652 for shaman.ceph.com HTTP 504 error during test_repos.sh workunit
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/rocky_10 agent/off mon_election/connectivity task/test_cephadm_repos}
+    reason: 'Command failed (workunit test cephadm/test_repos.sh) on trial046 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=57884a57563909bdead6c1e072b3ec72298dbccb TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_repos.sh'''
+  '766160':
+    problem: '83361'
+    by: a reviewer
+    why: I have created a tracker for this failure. https://tracker.ceph.com/issues/83361
+    summary: Tool classified as new, should match tracker 83361
+    status: fail
+    description: rados/singleton/{all/deduptool balance_reads/balance_reads_on mon_election/connectivity msgr-failures/none msgr/async-v1only objectstore/{bluestore/{alloc$/{stupid} base mem$/{normal-2} onode-segment$/{512K} write$/{random/{compr$/{no$/{no}} random}}}} pool-migration$/{none-2} rados supported-random-distro/{rocky_10}}
+    reason: 'Command failed (workunit test rados/test_dedup_tool.sh) on trial182 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=57884a57563909bdead6c1e072b3ec72298dbccb TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test_dedup_tool.sh'''
+  '766445':
+    problem: '83365'
+    by: a reviewer
+    why: I have created a tracker ticket for this issue. I believe that the config of the teuthology test is very important to encounter this root cause. Ensure that duplicates have very similar configs.
+    summary: 'Job should match tracker #83365: SHEC k=4 m=3 c=2 rados-bench cleanup timeout'
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/off/{off profile/shec-k=4-m=3-c=2} fast/fast} mon_election/classic msgr-failures/few objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{1M} write$/{v2/{compr$/{no$/{no}} v2}}}} pool-migration$/{none-2} rados recovery-overrides/{more-async-recovery} supported-random-distro/{rocky_10} thrashers/fastread thrashosds-health workloads/rados-bench}
+    reason: reached maximum tries (800) after waiting for 4800 seconds

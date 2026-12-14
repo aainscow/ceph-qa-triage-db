@@ -1,0 +1,18 @@
+run: jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial
+jobs:
+  '559278':
+    problem: '80698'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 21 jobs in 80698, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559028, jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559533, jenkins-build-2026-09-26_06:06:24-crimson-rados-main-distro-debug-trial/584327, jenkins-build-2026-09-26_06:06:24-crimson-rados-main-distro-debug-trial/584580, jenkins-build-2026-09-26_06:06:24-crimson-rados-main-distro-debug-trial/584836.'
+    summary: TestClsRbd sparse_copyup/FastEC failed because the Crimson OSD answered a sparse-read on a FastEC pool with -ENOENT (tracker 80698); the tool lost it by stopping at the later OSD core dump.
+    status: fail
+    description: crimson-rados/rbd/{0-crimson_install clusters/crimson-fixed-1 crimson-supported-all-distro/rocky_10 crimson_logical_bucket_cache crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} tasks/rbd_cls_tests}
+    reason: The WatchDog barked due to Daemon ceph.osd.2 has failed
+  '559472':
+    problem: '80846'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 2 jobs that the tool placed in no known problem in 80846, this one among them.
+    summary: osd.3 (crimson, seastore) aborted on ceph_assert(i->prior_version == last || i->is_error()) in PGLog::_merge_object_divergent_entries; this is tracker 80846, which had no record.
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/normal_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-default} clusters/{crimson-fixed-2} crimson-supported-all-distro/rocky_10 crimson_logical_bucket_cache crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} thrashers/{default} thrashosds-health workloads/radosbench-high-concurrency}
+    reason: reached maximum tries (500) after waiting for 3000 seconds

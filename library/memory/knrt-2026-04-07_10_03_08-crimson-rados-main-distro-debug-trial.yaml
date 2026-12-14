@@ -1,0 +1,20 @@
+jobs:
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '73169':
+    - '136634'
+    - '136641'
+  timeout/unexplained | MaxWhileTries:
+    '74018':
+    - '136500'
+    - '136597'
+    - '136639'
+normalisation: 1
+run: knrt-2026-04-07_10:03:08-crimson-rados-main-distro-debug-trial
+signatures:
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '73169': 2
+  timeout/unexplained | MaxWhileTries:
+    '74018': 3
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74018': 'crimson::osd::RecoveryBackend::get_recovering: Assertion `is_recovering(soid)'' failed.'

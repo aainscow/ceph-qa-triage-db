@@ -1,0 +1,10 @@
+run: aainscow-2026-11-12_14:29:48-rados-wip-aainscow-stretch-poolmig-main-noqa-261112-distro-default-gibba
+jobs:
+  '755418':
+    problem: '61163'
+    by: Claude Code for aainscow
+    why: 'Dead before teuthology ran: pulpito failure_reason is ''Error reimaging machines: Failed to power on gibba022 in 60s'', and supervisor.755418.log ends in fog.py create -> console.power_on -> ''RuntimeError: Failed to power on gibba022 in 60s''. That is tracker 61163 (Infrastructure, ''Error reimaging machines: Failed to power on smithixxx'') word for word, not 74574 (that one is the MaxWhileTries ''reached maximum tries (120) after waiting for 1800 seconds'' timeout). gibba022 had hung after teuthology''s SysRq reboot in job 755412 at 03:42:44; 755421 died the same way on the same machine. Only the reason and the supervisor log exist; there is no teuthology.log.'
+    summary: Reimaging failed because gibba022 would not power on (tracker 61163); the tool had no record for it.
+    status: dead
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/off/{off profile/jerasure-k=4-m=2-technique=cauchy} fast/fast} mon_election/classic msgr-failures/few objectstore/{bluestore/{alloc$/{stupid} base mem$/{normal-2} onode-segment$/{512K} write$/{random/{compr$/{yes$/{zstd}} random}}}} pool-migration$/{none-1} rados recovery-overrides/{default} supported-random-distro/{rocky_10} thrashers/morepggrow thrashosds-health workloads/rados-small-obj}
+    reason: 'Error reimaging machines: Failed to power on gibba022 in 60s'

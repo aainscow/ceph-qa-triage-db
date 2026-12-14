@@ -1,0 +1,32 @@
+id: "70949"
+tracker: https://tracker.ceph.com/issues/70949
+title: "repeer-on-acting-back.sh:111: TEST_repeer_on_down_acting_member_coming_back:  return 1"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/65433
+    branch: main
+    fixed_in: v20.3.0-4368-g13f95de96c
+tree: workunit/standalone
+facts:
+  script: '^osd/repeer-on-acting-back\.sh$'
+  test: '^TEST_repeer_on_down_acting_member_coming_back$'
+match:
+  reason: 'osd/repeer-on-acting-back\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'repeer-on-acting-back\.sh:\d+: TEST_repeer_on_down_acting_member_coming_back:\s+return 1'
+also:
+  - "71071"
+  - "74028"
+  - "80048"
+notes: |
+  In qa/standalone/osd/repeer-on-acting-back.sh, TEST_repeer_on_down_acting_member_coming_back
+  resets pg-upmap and relies on a fixed 2-second sleep before asserting that OSD 2 is still
+  present in the PG's acting set via 'ceph pg $pgid query | jq .acting | grep 2'. When peering
+  and backfill proceed faster or slower than expected, OSD 2 is not found in .acting at the
+  moment of inspection, causing grep to return 1.
+  PR #65433 fixes this by polling in a loop during recovery instead of relying on a sleep.
+examples:
+  - yuriw-2026-11-05_15:04:03-rados-wip-yuri9-testing-20261104.182417-squid-distro-default-trial/719693
+learned:
+- "2026-11-23 Bob, from yuriw-2026-11-05_15:04:03-rados-wip-yuri9-testing-20261104.182417-squid-distro-default-trial/719693, as qa_triage (bob+files) said"

@@ -1,0 +1,10 @@
+run: skanta-2026-11-15_11:50:17-rados-wip-bharath14-testing-20261114.053614-main-distro-default-trial
+jobs:
+  '767416':
+    problem: '76403'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 76403, this one among them, and no record names it yet: the tool placed them in 82182. A record for it should place them all; others are .'
+    summary: test_disable_stretch_mode 0 != 22 is the known disable_stretch_mode EINVAL-on-replay bug (TR 82182); the older tracker 76403 is the same problem and was missing from the record's `also`.
+    status: fail
+    description: rados/singleton/{all/stretch-mode-5-mons-8-osds balance_reads/balance_reads_off mon_election/classic msgr-failures/many msgr/async objectstore/{bluestore/{alloc$/{avl} base mem$/{low} onode-segment$/{none} write$/{v1/{compr$/{yes$/{snappy}} v1}}}} pool-migration$/{none-3} rados supported-random-distro/{ubuntu_24.04}}
+    reason: 'Test failure: test_disable_stretch_mode (tasks.stretch_mode_disable_enable.TestStretchMode.test_disable_stretch_mode)'

@@ -1,0 +1,46 @@
+id: "73314"
+tracker: https://tracker.ceph.com/issues/73314
+title: "PeeringState::PeeringMachine abort(we got a bad state machine event)"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/68383
+    branch: main
+    fixed_in: v21.0.0-597-g2c97f220e3
+tree: crash/signal/no-backtrace
+facts:
+  signal: '^a core dump$'
+  daemon_type: '^osd$'
+  core: '^ceph-osd$'
+match:
+  description: 'crimson-rados/thrash'
+confirm:
+  - file: teuthology.log
+    pattern: "core looks like: .* from 'ceph-osd -f --cluster ceph -i \\d+'"
+  - file: teuthology.log
+    pattern: 'tasks\.daemonwatchdog\.daemon_watchdog:daemon ceph\.osd\.\d+ is failed for ~\d+s'
+  - file: teuthology.log
+    pattern: 'tasks\.ceph\.ceph_manager\.ceph:waiting for recovery to complete'
+exclude:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: '.'
+notes: |
+  A crimson OSD aborts in PeeringState::Crashed::Crashed with
+  ceph_abort_msg("we got a bad state machine event") (PeeringState.cc). Cause: a race in
+  crimson recovery. PGRecovery::start_recovery_ops posts AllReplicasRecovered asynchronously;
+  before it is processed, the AsyncReserver preempts recovery and DeferRecovery moves the PG
+  to NotRecovering, which has no handler for AllReplicasRecovered, so the Primary reactions
+  catch it and the OSD aborts. Fixed by PR 68383 (clear PG_STATE_RECOVERING before posting
+  the completion events, as classic does in start_recovery_ops). The same abort can also come
+  from another event in another state (see 77096).
+  This record is for jobs whose OSD log is NOT archived (no remote/ directory), such as 104321:
+  the job shows only teuthology's 'Found coredumps', a core of 'ceph-osd -i N', and the daemon
+  watchdog reporting that OSD failed while the thrasher was waiting for recovery. Those checks
+  are symptoms of a crimson OSD core during thrash recovery, and the cause is taken from the
+  tracker's pattern. The exclude on any line of the OSD's own log keeps the record off jobs
+  that do have the log: other crimson OSD crashes (see 76287, 77629, 80698, 80729) reach the
+  same tree path, and there the log tells them apart. For a job with the log, look for 'we got
+  a bad state machine event' in it.
+examples:
+  - jjperez-2026-03-17_09:55:31-crimson-rados-wip-perezjos-crimson-only-16-03-2026-PR66993-distro-default-trial/104321
+learned:
+- "2026-11-23 bob-analyst, from jjperez-2026-03-17_09:55:31-crimson-rados-wip-perezjos-crimson-only-16-03-2026-PR66993-distro-default-trial/104321, as the Crimson reviewers, via qa_triage (bob-analyst) said"

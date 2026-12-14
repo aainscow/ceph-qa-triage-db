@@ -1,0 +1,44 @@
+id: "83505"
+tracker: https://tracker.ceph.com/issues/83505
+title: "CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting. Hosts may be offline (Ubuntu 26.04)"
+kind: product
+tree:
+  - cluster-log/message
+  - cluster-log/health
+facts:
+  message: 'CEPHADM_AGENT_DOWN'
+confirm:
+  - file: remote/*/log/cephadm.log.gz
+    pattern: 'while querying agent endpoint: \[SSL: CERTIFICATE_VERIFY_FAILED\] certificate verify failed: Missing Authority Key Identifier'
+notes: |
+  With the cephadm agent on (mgr/cephadm/use_agent: true) on Ubuntu 26.04,
+  every agent fails its TLS handshake with the mgr's agent endpoint:
+    ERROR HTTP error -1 while querying agent endpoint: [SSL: CERTIFICATE_VERIFY_FAILED]
+    certificate verify failed: Missing Authority Key Identifier (_ssl.c:1081)
+    ERROR Failed to send metadata to mgr: non-200 response <-1> from agent endpoint
+  The failure repeats every 20 seconds on every host, so the mgr never receives
+  an agent report and the mon raises the health check
+    [WRN] CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting.
+    Hosts may be offline
+  The test's log-ignorelist does not cover it, so the cluster-log scan fails the
+  job. The cause is the agent's TLS verification of the cephadm-signed
+  certificate, which has no Authority Key Identifier; the warning alone does not
+  show that, so the record confirms on the certificate line in the hosts'
+  cephadm.log. Other causes of CEPHADM_AGENT_DOWN (agents really down) lack that
+  line and are not placed here. The job may end at cluster-log/message or at
+  cluster-log/health (the tree's answer depends on how the warning is read), so
+  both paths are listed. Tracker 83957 (rados/cephadm: cluster [WRN]
+  CEPHADM_AGENT_DOWN, same failure on the same runs, seen as a
+  wait_until_healthy timeout) is the same cause, filed later; it is listed in
+  also.
+examples:
+  - skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780960
+  - skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261124.045808-main-distro-default-trial/787916
+  - skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780795
+also:
+  - "83957"
+learned:
+- "2026-11-24 bob-analyst, from skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780960, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"
+- "2026-11-28 Claude (sonnet), from skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261124.045808-main-distro-default-trial/787916, as Claude Code for aainscow said"
+- "2026-11-28 Claude (sonnet), from skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261121.044028-main-distro-default-trial/787916, as Claude Code for aainscow said"
+- "2026-12-03 bob-analyst, from skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780795, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

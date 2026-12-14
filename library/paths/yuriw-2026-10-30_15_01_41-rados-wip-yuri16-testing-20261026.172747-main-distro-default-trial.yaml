@@ -1,0 +1,28 @@
+run: yuriw-2026-10-30_15:01:41-rados-wip-yuri16-testing-20261026.172747-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '694771':
+    tree: crash/assert/generic/unexplained
+    facts:
+      task: workunit
+      source: mgr/Mgr.cc
+      line: '494'
+      message: FAILED ceph_assert(osd_cmd.r == 0)
+      function: void Mgr::load_all_metadata()
+      frames: Mgr::init() < Finisher::finisher_thread_entry()
+      log: remote/trial113/log/mgr.x.log
+      thread: 7fa736bdc640
+      daemon: mgr.x
+      daemon_type: mgr
+      host: ''
+      core: ceph-mgr
+      top: Mgr::init < Finisher::finisher_thread_entry
+      function_name: Mgr::load_all_metadata
+      caller: Mgr::init
+      thread_name: mgr-fin
+  '694973':
+    tree: test/unittest/dashboard-port-reset
+    facts:
+      task: cephfs_test_runner
+      test: tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module
+      error: 'ConnectionRefusedError: [Errno 111] Connection refused'

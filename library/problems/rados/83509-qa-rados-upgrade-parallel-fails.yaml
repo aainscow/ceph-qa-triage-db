@@ -1,0 +1,32 @@
+id: "83509"
+tracker: https://tracker.ceph.com/issues/83509
+title: "qa: rados/upgrade/parallel fails cls/test_cls_refcount.sh when squid ceph-test (with refcount wildcard_owner tests) runs against an OSD build that lacks the cls_refcount wildcard_owner change"
+kind: test
+tree: workunit/gtest
+facts:
+  test: '^TestClsRefcount\.owned_wildcard$'
+  workunit: '^cls/test_cls_refcount\.sh$'
+confirm:
+  - file: teuthology.log
+    pattern: '\[  FAILED  \] TestClsRefcount\.owned_wildcard'
+  - file: teuthology.log
+    pattern: 'actual\.wildcard_owner'
+exclude:
+  - file: teuthology.log
+    pattern: 'cls_refcount wildcard_owner feature is not yet implemented'
+notes: |
+  Version skew between squid ceph-test binary (which includes wildcard_owner tests)
+  and an OSD build that lacks the cls_refcount wildcard_owner change (f8a9593d696).
+  The squid test expects obj_refcount::wildcard_owner to be populated, but older
+  OSDs leave it empty. Three tests fail: owned_wildcard, retired_tags_dropped, and
+  retired_tags_dropped_without_wildcard. This is not an OSD bug, but expected
+  behavior when squid tests run against an older OSD build lacking the backport.
+  
+  Occurs in rados/upgrade/parallel when squid's rados_api workunit (CEPH_REF=squid)
+  runs against a branch whose OSDs don't have the wildcard_owner feature yet.
+  The issue resolves when the backport merges into the tested branch.
+examples:
+  - skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial/775926
+learned:
+- "2026-11-24 claude-code, from skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial/775926"
+- "2026-11-24 Claude, from skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial/775926, as a reviewer said"

@@ -1,0 +1,27 @@
+run: skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial
+jobs:
+  '762899':
+    problem: '83417'
+    by: a reviewer
+    why: No sign of a Leak_DefinitelyLost error and also looks like a new[] and two allocates, no sign of a CRYPTO_malloc
+    summary: Job should be in tracker 83417, not 83024
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{1M} write$/{random/{compr$/{no$/{no}} random}}}} rados read-affinity/default rpm_latest tasks/mon_recovery validater/valgrind}
+    reason: 'valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate'
+  '762675':
+    problem: '83457'
+    by: a reviewer
+    why: this is new tracker 83457 I've just raised
+    summary: 'Tool correctly placed job in tracker 83457: rados/encoder test fails installing vampire branch packages for Ubuntu 24.04'
+    status: fail
+    description: rados/encoder/{0-start 1-tasks supported-random-distro/{ubuntu_24.04}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=ubuntu%2F24.04%2Fx86_64&ref=vampire
+  '762795':
+    problem: '83460'
+    by: a reviewer
+    why: THis is a new issue I've just raised
+    summary: Tool correctly placed job in issue 83460 for cephadm RuntimeError during set-user
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_24.04 agent/off mon_election/classic task/test_sudo_hardening}
+    reason: 'Command failed on trial006 with status 22: ''sudo cephadm --image quay.ceph.io/ceph-ci/ceph:b0eb993d6ab6cf0131d1503ec8d929d952ccd99a shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring --fsid 68e75cfb-dfd9-11f1-b053-d404e6e7d460 -- bash -c \''set -ex\n\nwait_until() {\n local timeout=$1\n shift\n local end=$((SECONDS + timeout))\n until "$@"; do\n if [ $SECONDS -ge $end ]; then\n echo "Timed out after ${timeout}s waiting for: $*"\n return 1\n fi\n sleep 5\n done\n}\n\nhost_check_ok() {\n ceph cephadm check-host "$1" 2>&1 | grep -q "Host looks OK"\n}\n\nsudo_hardening_is() {\n [ "$(ceph config get mgr mgr/cephadm/sudo_hardening)" == "$1" ]\n}\n\n# ---- Step 7: Revert SSH user to root, then disable sudo hardening ----\n# The \''"\''"\''cephadm\''"\''"\'' user is only allowed to sudo the invoker, so the SSH\n# user must be switched back to root before hardening is disabled.\n# Otherwise the mgr would run plain \''"\''"\''sudo cephadm ...\''"\''"\'' and be denied.\nceph
+      cephadm set-user root\nSSH_USER=$(ceph cephadm get-user)\nif [ "$SSH_USER" != "root" ]; then\n echo "Expected ssh_user to be \''"\''"\''root\''"\''"\'' after revert, got: $SSH_USER"\n exit 1\nfi\nceph config set mgr mgr/cephadm/sudo_hardening false\nwait_until 60 sudo_hardening_is false\n\n# ---- Step 8: Verify hosts are still manageable with hardening off ----\nHOSTNAMES=$(ceph orch host ls --format json | jq -r \''"\''"\''.[] | .hostname\''"\''"\'')\nfor host in $HOSTNAMES; do\n wait_until 300 host_check_ok ${host}\ndone\n\'''''

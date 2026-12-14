@@ -1,0 +1,44 @@
+jobs:
+  cluster-log/health | WRN SLOW_OPS:
+    '71786':
+    - '221933'
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving sourceforge.net (sourceforge.net)... failed: Name or service not known.'
+  : '76927':
+    - '221952'
+  'command/timed-out | ceph osd dump: timed out':
+    '76524':
+    - '221999'
+    - '222079'
+  'command/timed-out | ceph pg dump: timed out':
+    '71786':
+    - '221932'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76287':
+    - '222010'
+    '76524':
+    - '222024'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '222045'
+normalisation: 1
+run: jjperez-2026-05-19_14:02:35-crimson-rados-wip-perezjos-crimson-only-19-05-2026-PR68358-distro-debug-trial
+signatures:
+  cluster-log/health | WRN SLOW_OPS:
+    '71786': 1
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving sourceforge.net (sourceforge.net)... failed: Name or service not known.'
+  : '76927': 1
+  'command/timed-out | ceph osd dump: timed out':
+    '76524': 2
+  'command/timed-out | ceph pg dump: timed out':
+    '71786': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76287': 1
+    '76524': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+titles:
+  '71786': ' Assertion `interrupt_cond.get() == ic.get()'' failed'
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76524': 'AddressSanitizer: heap-buffer-overflow in write.part.0 (seastar::logger)'
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'

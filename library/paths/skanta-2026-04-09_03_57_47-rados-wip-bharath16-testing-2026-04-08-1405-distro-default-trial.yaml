@@ -1,0 +1,60 @@
+run: skanta-2026-04-09_03:57:47-rados-wip-bharath16-testing-2026-04-08-1405-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '141085':
+    tree: command/unexplained/git-clone-ci-dns-fallback-missing-tree
+    facts:
+      task: workunit
+      command: rm -rf clone.client.0 && git clone https://github.com/ceph/ceph.git clone.client.0
+      status: '128'
+      host: trial059
+      dns_host: github.com
+      ref: squid
+  '141099':
+    tree: timeout/slow-ops/no-recovery-progress
+    facts:
+      task: rados
+      wait: wait_for_recovery
+  '141109':
+    tree: workunit/unexplained/ceph-pg-query-hung/osd-killed-pg-query-no-timeout
+    facts:
+      workunit: misc/test-ceph-helpers.sh
+      task: workunit
+      script: misc/test-ceph-helpers.sh
+      command: ceph pg query
+  '141122':
+    tree: crash/assert/specific
+    facts:
+      task: workunit
+      source: erasure-code/ErasureCode.cc
+      line: '252'
+      message: FAILED ceph_assert(chunk.is_contiguous())
+      function: int ceph::ErasureCode::encode_prepare(const ceph::bufferlist&, std::map<int, ceph::buffer::v15_2_0::list>&) const
+      frames: ceph::ErasureCode::encode(std::set<int, std::less<int>, std::allocator<int> > const&, ceph::buffer::v15_2_0::list const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*) < ECLegacy::ECUtilL::encode(ECLegacy::ECUtilL::stripe_info_t const&, std::shared_ptr<ceph::ErasureCodeInterface>&, ceph::buffer::v15_2_0::list&, std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*) < ECLegacy::ECTransactionL::generate_transactions(PGTransaction*, ECLegacy::ECTransactionL::WritePlan&, std::shared_ptr<ceph::ErasureCodeInterface>&, pg_t, ECLegacy::ECUtilL::stripe_info_t const&, std::map<hobject_t, interval_map<unsigned long, ceph::buffer::v15_2_0::list, ECLegacy::bl_split_merge, std::map, false>, std::less<hobject_t>, std::allocator<std::pair<hobject_t const, interval_map<unsigned
+        long, ceph::buffer::v15_2_0::list, ECLegacy::bl_split_merge, std::map, false> > > > const&, std::vector<pg_log_entry_t, std::allocator<pg_log_entry_t> >&, std::map<hobject_t, interval_map<unsigned long, ceph::buffer::v15_2_0::list, ECLegacy::bl_split_merge, std::map, false>, std::less<hobject_t>, std::allocator<std::pair<hobject_t const, interval_map<unsigned long, ceph::buffer::v15_2_0::list, ECLegacy::bl_split_merge, std::map, false> > > >*, std::map<shard_id_t, ceph::os::Transaction, std::less<shard_id_t>, std::allocator<std::pair<shard_id_t const, ceph::os::Transaction> > >*, std::set<hobject_t, std::less<hobject_t>, std::allocator<hobject_t> >*, std::set<hobject_t, std::less<hobject_t>, std::allocator<hobject_t> >*, DoutPrefixProvider*, ceph_release_t)
+      daemon: osd.2
+      daemon_type: osd
+      host: trial094
+      top: ceph::ErasureCode::encode < ECLegacy::ECUtilL::encode < ECLegacy::ECTransactionL::generate_transactions < ECLegacy::ECCommonL::RMWPipeline::try_reads_to_commit < ECLegacy::ECCommonL::RMWPipeline::check_ops
+      function_name: ceph::ErasureCode::encode_prepare
+      caller: ceph::ErasureCode::encode
+  '141123':
+    tree: workunit/unexplained/ganesha-io-flusher-eperm
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+  '141128':
+    tree: workunit/set-e
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      command: tmp.*/tmp.* -v add-repo --release 17.2.6
+      error: 'Traceback (most recent call last):'
+  '141133':
+    tree: crash/client/unnamed/ceph-bluestore-tool-avl-inconsistent-tree
+    facts:
+      task: workunit
+      core: ceph-bluestore-tool
+      program: ceph-bluestore-tool

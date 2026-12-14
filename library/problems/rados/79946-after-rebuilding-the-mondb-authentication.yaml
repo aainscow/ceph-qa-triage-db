@@ -1,0 +1,52 @@
+id: "79946"
+tracker: https://tracker.ceph.com/issues/79946
+title: "After rebuilding the mondb, authentication starts failing"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/71654
+    branch: main
+    fixed_in: v21.3.0-3586-gb9debef3f7
+tree: command/error
+facts:
+  error: '^failed to fetch mon config \(--no-mon-config to skip\)$'
+match:
+  description: 'rebuild-mondb'
+confirm:
+  - file: teuthology.log
+    pattern: 'ceph-monstore-tool \S+ rebuild -- --keyring /etc/ceph/ceph\.keyring'
+  - file: teuthology.log
+    pattern: 'dd of=/etc/ceph/ceph\.client\.0\.keyring'
+notes: |
+  The qa task rebuild_mondb rebuilds the monitor database with
+  'ceph-monstore-tool ... rebuild -- --keyring /etc/ceph/ceph.keyring'. The
+  osd.* keys are reconstructed from the OSDs' own store data, but client.0
+  (used by radosbench) has no OSD-side representation: it only exists in its
+  keyring file (/etc/ceph/ceph.client.0.keyring), so it is silently dropped
+  from the rebuilt auth db. When radosbench tries to run after the rebuild, it
+  exits with "failed to fetch mon config (--no-mon-config to skip)" because
+  client.0 no longer has auth. Fixed in the test by PR 71654, which imports
+  the client and mgr keyrings into keyring_path before the rebuild.
+
+  In the mon logs the same failure reads 'cephx server client.0: couldn't
+  find entity name: client.0' followed by auth_reply(proto 2 -13 (13)
+  Permission denied), logged by each mon when radosbench runs. That is the
+  form quoted in tracker 81913, which is marked as a duplicate of this issue.
+  The rados client runs with --no-log-to-stderr, so teuthology.log has only
+  'failed to fetch mon config'.
+
+  In some runs, the mgr also logs "monclient(hunting): handle_auth_bad_method
+  failed to auth with my available methods: (13) Permission denied" if its key
+  was also lost, but this is a secondary symptom and doesn't always occur. It
+  is absent when mgr.x is in the keyring, as in job 753929.
+examples:
+  - skanta-2026-09-20_02:51:43-rados-wip-bharath22-testing-20260920.002814-main-distro-default-trial/570211
+  - skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706803
+  - skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial/703521
+  - skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753929
+also:
+  - "81913"
+learned:
+- "2026-11-10 agent, from skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706803"
+- "2026-11-10 Bob, from skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706803, as a reviewer said"
+- "2026-11-11 Bob, from skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial/703521, as the QA reviewers, via qa_triage (bob+files) said"
+- "2026-12-01 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753929, as a reviewer said"

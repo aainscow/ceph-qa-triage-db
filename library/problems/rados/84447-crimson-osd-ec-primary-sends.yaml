@@ -1,0 +1,67 @@
+id: "84447"
+tracker: https://tracker.ceph.com/issues/84447
+title: "crimson/osd: EC primary sends sub-writes to a shard out of version order (PG::send_message_osd_cluster yields mid-batch); replica aborts in PeeringState::add_log_entry ceph_assert(e.version > info.last_update)"
+kind: product
+tree: crash/signal/no-backtrace/crimson-ec-sub-write-out-of-order
+facts:
+  function_name: '^PeeringState::add_log_entry$'
+  assertion: '^e\.version > info\.last_update$'
+  sub_write_order: '^newer-first$'
+notes: |
+  On an EC pool, a crimson replica OSD aborts in PeeringState::add_log_entry
+  (src/osd/PeeringState.cc) on ceph_assert(e.version > info.last_update). The backtrace runs
+  PeeringState::append_log < crimson::osd::PG::log_operation <
+  crimson::osd::ECBackend::handle_sub_write < ECBackend::handle_rep_write_op <
+  PG::handle_rep_write_op (MOSDECSubOpWrite).
+  The cause is on the primary. ECCommon::RMWPipeline::cache_ready builds one MOSDECSubOpWrite
+  per remote shard and hands them all to send_message_osd_cluster. It expects them all to be
+  queued before the call returns, as classic OSDService::send_message_osd_cluster does in a
+  plain loop. Crimson's override, PG::send_message_osd_cluster (src/crimson/osd/pg.h), sends
+  them in a seastar::do_for_each over ShardServices::send_to_osd and ignores the future. Both
+  do_for_each and the send_to_osd coroutine yield when need_preempt() is set, so the rest of
+  the batch can run in a later task, and the next op's batch can reach a shard first. The two
+  writes are to different objects, so nothing in the RMW pipeline orders them. The replica
+  applies sub-writes in arrival order: the later version sets last_update, and the earlier
+  one then asserts.
+  The logs show it on both sides. In the replica's own log, the messenger receives on one
+  connection from the primary the sub-write for the later version first ('<== #237,0 ===
+  MOSDECSubOpWrite(1.5s1 35/33 ECSubWrite(... at_version=35'228, ...') and the earlier one
+  next ('<== #238,0 === ... at_version=35'227, ...'). Then comes the append_log of the
+  earlier entry to a log already at the later version ('pg[1.5s1( v 35'228 ... append_log
+  log((0'0,35'228], crt=35'228) [35'227 ...'), and then the assert and 'Aborting Got SIGABRT
+  on shard N'. The primary's own log has its send() calls in the same wrong order ('send 237
+  send() ... at_version=35'228' before 'send 238 send() ... at_version=35'227').
+  How the tree reaches it: a crimson OSD writes its crash only to its own log, so
+  teuthology.log shows only the watchdog's reports and the core files. The tree follows a
+  ceph-osd core, often of an OSD that died later while the bark was stopping it, and comes to
+  crash/signal/no-backtrace. Its crimson-ec-sub-write-out-of-order branch reads the own log of
+  each OSD of the daemon watchdog's first report of dead daemons (or, if it reported none, of
+  the OSD whose core the tree followed). It answers only if that log has all of these:
+  - the assert, in crimson's format, as the OSD's first crash, no later than the report;
+  - just before it, on the same reactor, the append_log of an entry older than the PG
+    shard's log head;
+  - the messenger's receipts of the sub-writes of those two versions, the newer first, from
+    the same primary.
+  It gives function_name PeeringState::add_log_entry, the assertion and
+  sub_write_order newer-first, which this record matches.
+  Not placed here: a replica that received the writes in order and applied them out of
+  order, or got one sub-write twice (the receipts are then in order). Not 80205 either: that
+  is a different assert, PeeringState::append_log_entries_update_missing
+  (entries.begin()->version > info.last_update) in LogMissingRequest, a replica-side reorder
+  fixed by PR 72190. Classic OSDs' add_log_entry asserts (75816, 60055, 56325, 56326) are in
+  teuthology.log and never reach this branch.
+  A gap: when teuthology names no ceph-osd core (it ran out of disk reading them in jobs
+  845030 and 845149 of the same run), the tree goes to crash/client/unexplained instead, which
+  does not ask this question yet.
+  Job 845254: rados/thrash-erasure-code, isa k=4 m=2, ec_optimizations off, 16 crimson OSDs
+  on BlueStore, rados-bench, msgr-failures/fastclose. osd.9 (shard 1.5s1, primary osd.10)
+  aborted at 08:29:39,115. The watchdog reported it failed at 08:29:52 and barked at
+  08:33:56, and radosbench hit MaxWhileTries (800 tries, 4800 s). osd.0, osd.8 and osd.13
+  faulted with SIGSEGV at 08:34:05, in ECExtentCache::LRU::discard < crimson::osd::PG::~PG,
+  while the bark was stopping them. teuthology read osd.8's core first, so the tree followed
+  it. Those faults are consequences, not the cause.
+  The tracker is New and has no fix yet.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845254
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845254, as Claude Code for aainscow, as the reviewer said"

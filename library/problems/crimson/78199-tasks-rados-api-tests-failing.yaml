@@ -1,0 +1,50 @@
+id: "78199"
+tracker: https://tracker.ceph.com/issues/78199
+title: "tasks/rados_api_tests: failing due to ErasureCodePluginISA"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/70481
+    branch: main
+tree:
+  - crash/signal
+  - crash/client/unnamed
+match:
+  description: 'tasks/rados_api_tests'
+  reason: 'workunit test rados/test\.sh'
+confirm:
+  - file: teuthology.log*
+    pattern: 'daemon ceph\.osd\.\d is failed'
+  - file: teuthology.log*
+    pattern: 'ERROR: Test api_(aio|io).*timed out after \d+ seconds|\[  FAILED  \] LibRadosIoECParamCombination/LibRadosIoEC|ErasureCodeIsa'
+  - file: teuthology.log*
+    pattern: "'osd objectstore': 'seastore'"
+exclude:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: "In function 'bool hobject_t::is_max\\(\\) const', ceph_assert\\(!max \\|\\| \\(\\*this == hobject_t\\(hobject_t::get_max\\(\\)\\)\\)\\)"
+notes: |
+  In crimson runs with seastore, running Fast EC tests in tasks/rados_api_tests (such as
+  LibRadosAioECParamCombination or LibRadosIoECParamCombination in ceph_test_rados_api_aio /
+  ceph_test_rados_api_io) crashes all OSDs with SIGSEGV. When the ISA erasure code plugin
+  (libec_isa.so) initializes (ErasureCodeIsaDefault::prepare / ErasureCodeIsa::init), it tries
+  to log via dout, but g_ceph_context is null under crimson with seastore (unlike bluestore,
+  seastore does not initialize a classic CephContext). All OSDs dump core, daemon watchdog
+  reports them failed, and the workunit tests time out waiting for cluster operations.
+  Fixed in PR #70481 by statically linking the ISA EC plugin into crimson-osd (WITH_CRIMSON)
+  so that its logging routes through Seastar's logger instead of classic dout.
+  When the OSDs' own logs are not in the archive, the job reaches crash/client/unnamed instead
+  of crash/signal (the only core is a client test binary's, such as
+  ceph_test_rados_api_lock_pp, a later symptom of the dead cluster); the record then matches
+  by the watchdog's osd failed lines, the timeouts and the seastore objectstore.
+  The same failure without seastore is 78124, which excludes seastore.
+  Those symptoms are shared by any dead seastore crimson cluster, so a job whose OSD logs
+  show the hobject_t::is_max assert in ECCommon::ReadPipeline::do_read_op is 78772, not this
+  one; the exclude check keeps it out.
+examples:
+  - jjperez-2026-07-13_14:13:16-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69940-distro-debug-trial/361327
+  - jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial/361557
+also:
+  - "78380"
+learned:
+- "2026-11-20 bob-analyst, from jjperez-2026-07-13_14:13:16-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69940-distro-debug-trial/361327, as the Crimson reviewers, via qa_triage (bob-analyst) said"
+- "2026-11-30 bob-analyst, from jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial/361557, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-11-30 bob-analyst, from jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423245, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

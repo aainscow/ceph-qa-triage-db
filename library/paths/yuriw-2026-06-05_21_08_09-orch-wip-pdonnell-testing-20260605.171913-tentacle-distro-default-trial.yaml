@@ -1,0 +1,10 @@
+run: yuriw-2026-06-05_21:08:09-orch-wip-pdonnell-testing-20260605.171913-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '271346':
+    tree: workunit/unexplained/grafana-invalid-ip-address
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+      address: localhost

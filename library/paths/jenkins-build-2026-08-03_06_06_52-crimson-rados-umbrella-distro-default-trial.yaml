@@ -1,0 +1,25 @@
+run: jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '423413':
+    tree: command/error
+    facts:
+      task: cbt
+      error: 'Connecting to cfhcable.dl.sourceforge.net (cfhcable.dl.sourceforge.net)|146.71.73.6|:443... failed: Connection timed out.'
+      command: mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-4.3.1/collectl-4.3.1.src.tar.gz/download
+      status: '4'
+      host: trial045
+  '423414':
+    tree: crash/signal/no-backtrace/fixed-kv-btree-key-mismatch
+    facts:
+      task: workunit
+      signal: a core dump
+      frames: ''
+      daemon: osd.2
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      function: make_partial_iter
+      message: ceph_assert(key == ret.get_key())
+      log: remote/trial171/log/ceph-osd.2.log.gz
+      workunit: rbd/test_librbd.sh

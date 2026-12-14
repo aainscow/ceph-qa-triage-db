@@ -1,0 +1,32 @@
+id: '83019'
+tracker: https://tracker.ceph.com/issues/83019
+title: TEST_rebuild_perf_active_rebuild_handover - the true active-rebuild onset did not survive the handover
+kind: product
+tree: workunit/standalone/rebuild-onset-not-inherited
+facts:
+  test: TEST_rebuild_perf_active_rebuild_handover
+  check: osd-recovery-stats\.sh:\d+
+  script: osd/osd-recovery-stats\.sh
+notes: |
+  TEST_rebuild_perf_active_rebuild_handover (qa/standalone/osd/osd-recovery-stats.sh) records the
+  info.history.last_rebuild_active_start that the primary armed on entering Backfilling, takes that
+  primary down a second or two later and expects the new primary to report the same onset. The new
+  primary instead armed a fresh span of its own when it entered Backfilling (osd.2 log:
+  'PeeringState::arm_rebuild_span ... active-rebuild span armed'), so the reported onset is later than
+  the original and the test returns 1 at its handover check.
+  Cause: PeeringState::arm_rebuild_span() only updates the primary's own history. The primary shares
+  info.history with replicas (share_pg_info) at activation, at clean, and on dirty_big_info or
+  rebuild_stats_close_unshared, but not when a span is armed in Backfilling or Recovering. A primary
+  that goes down soon after arming therefore takes the onset with it, and the replica that becomes
+  primary has nothing to merge. The failed workunit and the FAIL line are symptoms.
+  The latch and this test came with PR #72144 (commit 081fa31da35, 'source the active-rebuild latch
+  from pg_history_t').
+  Not caused by the pool-migration branch seen in jobs 738372 and 696295: pool migration was not
+  active in the standalone test. Tracker 83019 is New and has no fix; merged PRs 70835 and 71671
+  touch other rebuild-latch handover cases.
+examples:
+- lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738372
+- aainscow-2026-10-30_16:04:42-rados-wip-aainscow-stretch-poolmig-noqa-261030-distro-default-smithi/696295
+learned:
+- "2026-11-10 an analyst, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738372, as a reviewer said"
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738372, as a reviewer said"

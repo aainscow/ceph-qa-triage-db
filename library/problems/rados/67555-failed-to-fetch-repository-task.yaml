@@ -1,0 +1,53 @@
+id: "67555"
+tracker: https://tracker.ceph.com/issues/67555
+title: "failed to fetch repository task/test_cephadm_repos"
+kind: test
+tree:
+  - workunit/set-e/test-repos-add-repo-metadata-404
+  - workunit/unexplained/test-repos-shaman-repo-not-found
+facts:
+  script: '^cephadm/test_repos\.sh$'
+match:
+  reason: 'workunit test cephadm/test_repos\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: "unable to fetch repo metadata: <HTTPError 404: 'Not Found'>|repository not found in shaman"
+  - file: teuthology.log
+    pattern: 'Error: failed to fetch repository metadata\. please check the provided parameters are correct|Error: HTTP Error 404: Not Found, failed to fetch https://shaman\.ceph\.com/api/repos/'
+exclude:
+  - file: teuthology.log
+    pattern: 'failed to fetch GPG repo key from https://download\.ceph\.com/keys/release\.gpg'
+notes: |
+  qa/workunits/cephadm/test_repos.sh runs 'cephadm -v add-repo --release quincy' as its
+  first step. For rpm distros (YumDnf.validate in src/cephadm/cephadmlib/packagers.py)
+  cephadm probes <repo_url>/rpm-<release>/<distro_code>/noarch/repodata/repomd.xml with
+  urlopen. On Rocky 10 (el10) that URL returns HTTP 404, because quincy was never
+  published for this distro. cephadm logs 'unable to fetch repo metadata: <HTTPError 404:
+  Not Found>' and raises 'failed to fetch repository metadata. please check the provided
+  parameters are correct and try again'; the workunit runs with 'bash -ex' and exits 1.
+  The test never checks that the release exists for the host's distro. This is the same
+  cause as 77248 (apt 'does not have a Release file' on Ubuntu 24.04 noble), seen on an
+  rpm distro: people place these jobs in 77248 too, and PR 69847 (its fix) probes
+  download.ceph.com and skips releases not published for the host's codename or EL
+  version. It differs from 78153/78154 (release.gpg key 404) and from 77130 (17.2.6 on
+  jammy).
+  The dev step: since PR 69847 the test runs 'cephadm add-repo --dev main' first and only
+  probes the stable releases. On Rocky 10, cephadm asks shaman for
+  ceph/main/latest/centos/10 and shaman has no such repository: cephadm logs 'repository
+  not found in shaman (might not be available yet)' and raises 'Error: HTTP Error 404: Not
+  Found, failed to fetch https://shaman.ceph.com/api/repos/ceph/main/latest/centos/10/...',
+  and the workunit exits 1. It is the same problem, a repository the test asks for that is
+  not published for the host's distro, and it repeats on main (job 816468 of 2026-12-03),
+  so it is not a build still on its way. The tree places these jobs at
+  workunit/unexplained/test-repos-shaman-repo-not-found (the long redirect traceback hides
+  the traced add-repo line from the workunit node's set-e search). A 404 from shaman is not
+  58224, whose jobs are transient 5xx errors (504 Gateway Timeout) from shaman or chacra.
+examples:
+  - jayaprakash-2026-04-20_13:52:18-rados-wip-jaya-bs-testing-20-04-2026-distro-default-trial/164518
+  - jayaprakash-2026-06-10_19:54:58-rados-wip-jaya-bs-testing-tentacle-10-06-2026-distro-default-trial/283795
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844828
+also:
+  - "77248"
+learned:
+- "2026-11-18 bob-analyst, from jayaprakash-2026-06-10_19:54:58-rados-wip-jaya-bs-testing-tentacle-10-06-2026-distro-default-trial/283795, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-12-12 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844828, as Claude Code for aainscow, as the reviewer said"

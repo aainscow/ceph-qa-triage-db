@@ -1,0 +1,11 @@
+run: yuriw-2026-07-30_01:03:32-rados-wip-yuri13-testing-20260729.211123-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '411699':
+    tree: command/unexplained/host-rm-crush-bucket-not-empty
+    facts:
+      task: cephadm.shell
+      command: cephadm --image quay.ceph.io/ceph-ci/ceph:acbc5af07bdd81b95d46a3f601b69e2b3cda564e shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
+      status: '1'
+      host: trial011
+      crush_host: trial118

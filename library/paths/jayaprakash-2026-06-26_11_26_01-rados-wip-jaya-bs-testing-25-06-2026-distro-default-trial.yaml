@@ -1,0 +1,13 @@
+run: jayaprakash-2026-06-26_11:26:01-rados-wip-jaya-bs-testing-25-06-2026-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '318075':
+    tree: crash/signal/no-backtrace
+    facts:
+      task: workunit
+      signal: a core dump
+      frames: ''
+      daemon: mgr.x
+      daemon_type: mgr
+      host: ''
+      core: ceph-mgr

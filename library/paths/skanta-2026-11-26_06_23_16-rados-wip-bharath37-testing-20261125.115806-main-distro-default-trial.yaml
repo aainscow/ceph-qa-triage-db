@@ -1,0 +1,28 @@
+run: skanta-2026-11-26_06:23:16-rados-wip-bharath37-testing-20261125.115806-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '795424':
+    tree: crash/assert/specific
+    facts:
+      task: full_sequential
+      source: osd/PGLog.h
+      line: '1789'
+      message: FAILED ceph_assert(miter == missing.get_items().end() || (miter->second.need == i->version && miter->second.have == eversion_t()))
+      function: static void PGLog::read_log_and_missing(ceph::common::CephContext*, ObjectStore*, ObjectStore::CollectionHandle&, ghobject_t, const pg_info_t&, IndexedLog&, missing_type&, std::ostringstream&, bool, bool, bool*, const DoutPrefixProvider*, std::set<std::__cxx11::basic_string<char> >*, bool, const pg_pool_t*) [with missing_type = pg_missing_set<true>; ObjectStore::CollectionHandle = boost::intrusive_ptr<ObjectStore::CollectionImpl>; std::ostringstream = std::__cxx11::basic_ostringstream<char>]
+      frames: PG::read_state(ObjectStore*) < OSD::load_pgs() < OSD::init()
+      daemon: osd.11
+      daemon_type: osd
+      host: trial187
+      top: PG::read_state < OSD::load_pgs < OSD::init
+      function_name: PGLog::read_log_and_missing
+      caller: PG::read_state
+      log: remote/trial187/log/ceph-osd.11.log.gz
+      thread_name: ceph-osd
+      before: bluefs _read_random h ~4dc from file(ino 43 size mtime -11-26T10:28:21.+ allocated alloc_commit extents [1:~])
+  '795441':
+    tree: workunit/gtest
+    facts:
+      workunit: cls/test_cls_lock.sh
+      task: workunit
+      test: TestClsLock.TestExclusiveEphemeralStealEphemeral/FastEC,
+      script: cls/test_cls_lock.sh

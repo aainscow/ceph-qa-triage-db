@@ -1,0 +1,41 @@
+id: "83013"
+tracker: https://tracker.ceph.com/issues/83013
+title: "Failed to find Rocky10 packages despite building successfully"
+kind: infra
+tree: infra/build
+match:
+  reason: 'VersionNotFoundError|Failed to fetch package version'
+confirm:
+  - file: teuthology.log
+    pattern: 'VersionNotFoundError: Failed to fetch package version from .*distros=rocky%2F10%2Fx86_64&sha1='
+  - file: teuthology.log
+    pattern: 'teuthology\.packaging:tag: v\d+\.\d+\.\d+'
+  - file: teuthology.log
+    pattern: 'wip-lflores-testing-3-2026-11-09-2115'
+exclude:
+  - file: teuthology.log
+    pattern: 'VersionNotFoundError.*rocky%2F10.*ref=(?:quincy|reef|squid)'
+notes: |
+  Closed (status Resolved), and superseded by 83961: this record is kept only for the
+  run it was filed from, lflores-2026-11-10_03:03:20-...-gibba, whose jobs a reviewer
+  placed here by hand; that is what the third confirm check, on the branch of that run,
+  holds it to. Every later job of this failure goes to record 83961, which lists 83013
+  under its `also`.
+  The failure itself: the install task asks shaman for status=ready packages of a
+  release tag on distros=rocky/10/x86_64 and gets nothing. The issue was opened
+  believing the build under test was missing from shaman, but the analysis in note-12
+  showed the sha1 in the failing query (69f84cc2...) is the v20.2.0 tag's, not the
+  branch's, and that v20.2.0 was never built for Rocky 10; the branches' own Rocky 10
+  packages were ready in all of the runs. That is a qa-suite problem in
+  qa/suites/rados/upgrade/cephx/release-X, which is what 83961 now tracks.
+  (The container-build EPEL failure of 2026-11-11, PR 73785 / 83099, discussed in
+  note-4 of this issue, is a different failure and was never this record's.)
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738364
+  - skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780787
+also:
+  - "83961"
+learned:
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738364, as a reviewer said"
+- "2026-12-03 bob-analyst, from skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780787, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"
+- "2026-12-04 Claude, from skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial/799391, as a reviewer said"

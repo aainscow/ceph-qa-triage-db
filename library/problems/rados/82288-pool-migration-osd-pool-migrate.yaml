@@ -1,0 +1,33 @@
+id: "82288"
+tracker: https://tracker.ceph.com/issues/82288
+title: "pool migration: osd pool migrate with no options copies the pool, unlike its docs and every other migrate"
+kind: product
+tree: workunit/standalone
+facts:
+  test: '^TEST_osd_pool_create_migrate_from$'
+  script: '^mon/osd-pool-create\.sh$'
+match:
+  reason: 'workunit test mon/osd-pool-create\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'Error EPERM: The target pool would be identical to the source pool'
+  - file: teuthology.log
+    pattern: 'TEST_osd_pool_create_migrate_from:\s+return 1'
+notes: |
+  A 'ceph osd pool migrate <pool>' with no options, as qa/standalone/mon/osd-pool-create.sh
+  TEST_osd_pool_create_migrate_from runs it (osd-pool-create.sh:512), makes the target a copy of the
+  source pool's layout. The monitor then refuses it with
+  "Error EPERM: The target pool would be identical to the source pool '<pool>'. No migration is
+  necessary ... add the --yes-i-really-mean-it flag", and the test returns 1. The test expects
+  success, and (tracker 82288) it also slept 10 s for a PG merge and read the source pool's id from
+  a dump that does not list a migration's source, so it could not pass anyway. The failed workunit and
+  the 'return 1' are symptoms; the EPERM is the cause.
+  Fix: PR 72783 (Pool migration fix pack 1, open, not merged on main; it took the commits of the closed
+  PR 73154): a no-option migrate takes the pool creation defaults, --inherit-params copies the source,
+  and the test is changed to match. Until that merges, every main build that runs
+  rados/standalone workloads/mon fails this test. The fix is not listed under `fixes` because it is not
+  merged.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845295
+learned:
+- "2026-12-12 bob-analyst, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845295, as Claude Code for aainscow, as the reviewer said"

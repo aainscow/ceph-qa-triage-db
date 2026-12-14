@@ -1,0 +1,22 @@
+id: '83356'
+tracker: https://tracker.ceph.com/issues/83356
+title: 'osd: optimized EC recovery aborts in get_sparse_buffer on a zero-length bufferptr (interval_set insert len > 0)'
+kind: product
+tree: crash/assert/specific
+facts:
+  source: include/interval_set\.h
+  message: FAILED ceph_assert\(len > 0\)
+  function: interval_set<T, C, strict>::insert
+  frames: ECCommon::RecoveryBackend::continue_recovery_op
+  daemon_type: osd
+notes: |
+  An EC primary OSD aborts with ceph_assert(len > 0) in interval_set::insert, called from
+  ECCommon::RecoveryBackend::continue_recovery_op via ECCommon::ReadPipeline::complete_read_op, while
+  building a PushOp from a locally read shard (ec_optimizations on). Per the tracker, shard_extent_map_t::get_sparse_buffer
+  inserts every non-zero bufferptr into an interval_set, and a zero-length bufferptr, which can come out of
+  zlib decompression of a fragmented compressed BlueStore blob (ZlibCompressor appends have == 0 pieces),
+  reaches insert with len 0 and aborts. The job then fails with the WatchDog barking about the dead OSD.
+examples:
+- skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780949
+learned:
+- "2026-11-24 bob-analyst, from skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780949, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

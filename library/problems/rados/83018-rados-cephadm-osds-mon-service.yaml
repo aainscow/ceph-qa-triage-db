@@ -1,0 +1,37 @@
+id: "83018"
+tracker: https://tracker.ceph.com/issues/83018
+title: "rados/cephadm/osds: Mon service fails to load"
+kind: product
+tree: command/error
+facts:
+  task: '^cephadm$'
+  command: '^systemctl stop ceph-\S+@mon\.(?!a$)\S+$'
+  error: 'Unit \S+@mon\.(?!a$)\S+\.service not loaded'
+match:
+  description: 'rados/cephadm/'
+confirm:
+  - file: teuthology.log
+    pattern: 'docker: Error response from daemon: Conflict\. The container name "/ceph-\S+-mon-\S+" is already in use by container'
+  - file: teuthology.log
+    pattern: 'RuntimeError: Failed command: systemctl restart ceph-\S+@mon\.\S+:'
+notes: |
+  cephadm bootstrap (docker as the container engine) ends with 'Restarting the
+  monitor...' and runs `systemctl restart ceph-<fsid>@mon.<host>`. systemd stops the
+  unit (docker stop in unit.stop and unit.poststop) and starts it again in the same
+  moment; the new `docker run` fails with 'Conflict. The container name
+  "/ceph-<fsid>-mon-<host>" is already in use by container <id>' (the container from
+  before the restart), so the unit exits with status 125 and the restart fails.
+  Bootstrap then rolls back ('Deleting cluster with fsid ...') and exits 1 with
+  'RuntimeError: Failed command: systemctl restart ...' from finish_bootstrap_config.
+  The qa cephadm task's error handler then runs `sudo systemctl stop
+  ceph-<fsid>@mon.<host>`, but the rollback already removed the unit, so systemd says
+  'Unit ... not loaded' and exits 5. That secondary error becomes the job's
+  failure_reason, which hides the bootstrap failure. The tree stops at that
+  symptom (command/error), so this record hangs there and the confirm checks
+  find the docker conflict and the failed restart.
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738352
+also:
+  - 81748
+learned:
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738352, as a reviewer said"

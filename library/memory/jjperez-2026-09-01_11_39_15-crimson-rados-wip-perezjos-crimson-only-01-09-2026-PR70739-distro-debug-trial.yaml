@@ -1,0 +1,66 @@
+jobs:
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '80239':
+    - '527633'
+    - '527671'
+    - '527691'
+    - '527730'
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230':
+    - '527687'
+    - '527706'
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80230':
+    - '527642'
+    - '527660'
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242':
+    - '527637'
+    - '527676'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '527647'
+    - '527683'
+    - '527729'
+    '76287':
+    - '527717'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '527623'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208':
+    - '527699'
+    - '527719'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '527640'
+    - '527678'
+normalisation: 1
+run: jjperez-2026-09-01_11:39:15-crimson-rados-wip-perezjos-crimson-only-01-09-2026-PR70739-distro-debug-trial
+signatures:
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '80239': 4
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230': 2
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80230': 2
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242': 2
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '76287': 1
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '80208': ECTransaction::Generate::Generate(PGTransaction&, ceph::ErasureCodeInterfaceRef&,...)', ceph_assert(osdmap->get_pg_pool(pgid.pool())->supports_omap())
+  '80230': 'api_omap_pp: client dumped core'
+  '80239': 'test_rados.py: terminated with signal SIGABRT core dump python3'
+  '80242': 'ceph_test_cls_cmpomap/ceph_test_cls_rbd: client dumped core'

@@ -1,0 +1,65 @@
+jobs:
+  ? 'command/unexplained/cbt-perf-keyerror-pid | cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml: # | cbt perf_monitoring.py: KeyError: pid'
+  : '81515':
+    - '613944'
+    - '613947'
+    - '613954'
+    - '613958'
+    - '613964'
+    - '613966'
+    - '613976'
+    - '613983'
+    - '613988'
+    - '613992'
+    - '613995'
+    - '614004'
+    - '614006'
+    - '614014'
+    - '614021'
+    - '614025'
+    - '614033'
+    - '614038'
+    - '614043'
+    - '614045'
+    - '614053'
+    - '614057'
+    - '614064'
+    - '614067'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287':
+    - '614028'
+    '77481':
+    - '613960'
+    '80920':
+    - '613956'
+    - '613997'
+    '81552':
+    - '614012'
+    - '614031'
+    - '614042'
+  'hung/command | exec: ceph config set osd.# crimson_cpu_num #; ceph config set osd.# crimson_cpu_num #':
+    '81552':
+    - '613942'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '77481':
+    - '614001'
+normalisation: 1
+run: jjperez-2026-10-07_10:54:03-crimson-rados-wip-perezjos-crimson-only-07-10-2026-PR69352-distro-debug-trial
+signatures:
+  ? 'command/unexplained/cbt-perf-keyerror-pid | cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml: # | cbt perf_monitoring.py: KeyError: pid'
+  : '81515': 24
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287': 1
+    '77481': 1
+    '80920': 2
+    '81552': 3
+  'hung/command | exec: ceph config set osd.# crimson_cpu_num #; ceph config set osd.# crimson_cpu_num #':
+    '81552': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '77481': 1
+titles:
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '77481': PG merge not finished in time
+  '80920': 'seastore: Assertion `extent->get_last_committed_crc() == extent->calc_crc32c()'' failed'
+  '81515': 'CBT: KeyError in monitoring/perf_monitoring.py Line 41: perf_cmd = f"{self._perf_cmd} {self._args_template} &".format(perf_dir=perf_dir)'
+  '81552': ceph_assert_fail seastore::RBMCleaner::deaccount_conflict_pending_free

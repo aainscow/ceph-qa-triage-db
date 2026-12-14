@@ -1,0 +1,12 @@
+run: aainscow-2026-11-10_21:59:51-rados-wip-aainscow-poolmig-rerun-261110-distro-default-gibba
+code: 006ff75c878b
+jobs:
+  '744131':
+    tree: infra/other
+    facts:
+      task: install
+  '744198':
+    tree: timeout/unexplained
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries

@@ -1,0 +1,36 @@
+jobs:
+  ? 'command/error | source tox-venv/bin/activate && cd keycloak-<pg>.# && wget https://downloads.jboss.org/keycloak/<pg>.#/adapters/keycloak-oidc/keycloak-wildfly-adapter-dist-<pg>.#.tar.gz: #-#-# #:#:# ERROR #: Service Unavailable.'
+  : '76469':
+    - '334663'
+    - '334672'
+    - '334697'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '75957':
+    - '334653'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '334636'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '334658'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469':
+    - '334628'
+    - '334695'
+normalisation: 1
+run: yuriw-2026-07-02_00:03:41-crimson-rados-umbrella-release-distro-default-trial
+signatures:
+  ? 'command/error | source tox-venv/bin/activate && cd keycloak-<pg>.# && wget https://downloads.jboss.org/keycloak/<pg>.#/adapters/keycloak-oidc/keycloak-wildfly-adapter-dist-<pg>.#.tar.gz: #-#-# #:#:# ERROR #: Service Unavailable.'
+  : '76469': 3
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '75957': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469': 2
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)

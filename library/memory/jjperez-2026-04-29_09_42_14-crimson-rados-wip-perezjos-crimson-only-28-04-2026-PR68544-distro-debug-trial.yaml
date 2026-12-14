@@ -1,0 +1,45 @@
+jobs:
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '184295'
+    - '184356'
+    - '184414'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '184302'
+    - '184363'
+    - '184422'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '184311'
+    - '184340'
+    - '184372'
+    - '184399'
+    - '184431'
+    - '184460'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '184443'
+    - '184450'
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462':
+    - '184407'
+    - '184438'
+    - '184468'
+normalisation: 1
+run: jjperez-2026-04-29_09:42:14-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68544-distro-debug-trial
+signatures:
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 3
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 3
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 6
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 2
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462': 3
+titles:
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76362': 3 failing tests in s3tests
+  '76462': 'crimson/test_pg_subcommands.sh: failed'

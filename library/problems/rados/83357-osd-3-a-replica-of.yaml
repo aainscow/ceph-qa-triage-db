@@ -1,0 +1,40 @@
+id: '83357'
+tracker: https://tracker.ceph.com/issues/83357
+title: osd.3, a replica of EC PG 3.14, asserted ceph_assert(m) in PrimaryLogPG::get_shard_missing() because
+  the checksum op ...
+kind: product
+tree: crash/assert/specific/replica-ec-checksum-async-read
+facts:
+  source: osd/PrimaryLogPG\.h
+  message: FAILED ceph_assert\(m\)
+  function_name: '^PrimaryLogPG::get_shard_missing$'
+  top: 'ECCommon::ReadPipeline::select_shards_for_read < ECCommon::ReadPipeline::get_min_avail_to_read_shards < ECCommon::ReadPipeline::objects_read_and_reconstruct'
+  daemon_type: osd
+notes: |
+  A replica OSD hits FAILED ceph_assert(m) in PrimaryLogPG::get_shard_missing()
+  (osd/PrimaryLogPG.h), called from the EC read pipeline's shard selection
+  (ECCommon::ReadPipeline::select_shards_for_read, reached directly or through
+  get_all_avail_shards in newer builds).
+  The cause: a balanced (balance_reads) EC read with ec_direct_read is served locally
+  by a replica, and its checksum op ([read, checksum]) goes to PrimaryLogPG::do_checksum(),
+  which has no ec_direct_read case and queues a normal async EC read. That read selects
+  shards, and get_shard_missing() of a peer shard returns nullptr on a replica, because
+  only the primary has peer_missing, so the assert fires. The OSD log shows the PG with
+  r>0, 'EC local read for <obj> result=0' and 'do_checksum: async_read noted for <obj>'
+  just before the assert. The job then fails on a symptom: the thrasher timing out
+  waiting for the restarted OSD's admin socket, and the watchdog barking.
+  The tree reaches this at crash/assert/specific/replica-ec-checksum-async-read, which
+  finds those two log lines. The facts match the function by its bare name and the stack
+  by its bare-name `top` fact, because the `frames` fact is cut off at about 300
+  characters and the first frame differs between builds.
+examples:
+- jayaprakash-2026-11-19_17:04:34-rados-wip-jaya-bs-testing2-18-11-2026-distro-default-trial/773790
+- jayaprakash-2026-11-19_17:04:34-rados-wip-jaya-bs-testing2-18-11-2026-distro-default-trial/773863
+- lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261120.045904-main-distro-default-trial/785441
+- lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261124.045904-main-distro-default-trial/785441
+- skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261124.045808-main-distro-default-trial/787803
+learned:
+- "2026-11-20 an analyst, from jayaprakash-2026-11-19_17:04:34-rados-wip-jaya-bs-testing2-18-11-2026-distro-default-trial/773790, as a reviewer said"
+- "2026-11-20 Bob, from jayaprakash-2026-11-19_17:04:34-rados-wip-jaya-bs-testing2-18-11-2026-distro-default-trial/773790, as qa_triage (bob+files) said"
+- "2026-11-24 Bob, from lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261120.045904-main-distro-default-trial/785441, as a reviewer said"
+- "2026-11-28 Claude (sonnet), from skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261124.045808-main-distro-default-trial/787803, as Claude Code for aainscow said"

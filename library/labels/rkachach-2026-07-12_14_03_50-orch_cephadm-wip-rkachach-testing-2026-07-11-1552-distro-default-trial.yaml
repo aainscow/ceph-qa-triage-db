@@ -1,0 +1,10 @@
+run: rkachach-2026-07-12_14:03:50-orch:cephadm-wip-rkachach-testing-2026-07-11-1552-distro-default-trial
+jobs:
+  '358374':
+    problem: '78179'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 1 jobs that the tool placed in 78154 in 78179, this one among them.
+    summary: Triage was correct; 78154 is the older, original ticket for the GPG 404 failure, and 78179 is added to its 'also' list.
+    status: fail
+    description: orch:cephadm/workunits/{0-distro/centos_9.stream agent/off mon_election/classic task/test_cephadm_repos}
+    reason: 'Command failed (workunit test cephadm/test_repos.sh) on trial072 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=5c1bf8e0dceec221962305bdebe596f116ebf11b TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_repos.sh'''

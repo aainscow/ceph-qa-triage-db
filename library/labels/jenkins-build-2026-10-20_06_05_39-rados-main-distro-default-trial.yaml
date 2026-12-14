@@ -1,0 +1,10 @@
+run: jenkins-build-2026-10-20_06:05:39-rados-main-distro-default-trial
+jobs:
+  '660738':
+    problem: '82199'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 82199, this one among them, and no record names it yet: the tool placed them in 74577. A record for it should place them all; others are .'
+    summary: 'gwcli ''No such path .../hosts/iqn...client1'' after a silent ''hosts create'' in test_iscsi_setup.sh: the 74577 failure again, on a build that has its fix, which people track in 82199.'
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_24.04 agent/off mon_election/classic task/test_iscsi_container/{centos_9.stream test_iscsi_container}}
+    reason: 'Command failed (workunit test cephadm/test_iscsi_setup.sh) on trial081 with status 255: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=ce66551f1202b207a4c5537a28a86f47a356d794 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_iscsi_setup.sh'''

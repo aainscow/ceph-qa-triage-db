@@ -1,0 +1,12 @@
+run: yuriw-2026-07-03_15:58:25-powercycle-umbrella-release-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '338223':
+    tree: workunit/gtest/external-error-inject
+    facts:
+      workunit: rados/test.sh
+      task: workunit
+      test: LibRadosIoECPPParamCombination/LibRadosIoECPP.ReadOpPP/3,
+      script: rados/test.sh
+      injection: thrashosds
+      check: AssertOperateWithSplitOp

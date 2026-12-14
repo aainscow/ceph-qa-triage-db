@@ -1,0 +1,27 @@
+id: "24347"
+tracker: https://tracker.ceph.com/issues/24347
+title: "Improving CI's reliability by running local centos/epel repositories"
+kind: infra
+tree: infra/packages/appstream-mirror-404
+facts:
+  task: '^kernel$'
+confirm:
+  - file: teuthology.log
+    pattern: "Failed to download metadata for repo 'appstream':.*Cannot download"
+notes: |
+  The kernel task runs 'sudo yum install -y kernel' during test machine setup.
+  When remote/upstream package mirrors fail to download repository metadata (such
+  as AppStream repodata returning HTTP 404 or connection errors from external mirrors),
+  yum fails with "Failed to download metadata for repo 'appstream': Yum repo downloading
+  error: Downloading error(s): ... - Cannot download, all mirrors were already tried
+  without success" and exits with status 1. Teuthology raises CommandFailedError.
+  This is a transient infrastructure mirror issue tracked under #24347 (and duplicates #51742, #82965).
+examples:
+  - yaarit-2026-02-08_02:18:50-rados:cephadm-wip-rocky10-branch-of-the-day-2026-02-06-1770413686-distro-default-trial/39772
+  - lflores-2026-11-06_17:44:29-rados-wip-lflores-testing-pool-migration-2-distro-default-trial/723556
+also:
+  - "51742"
+  - "82965"
+learned:
+- "2026-11-12 bob-analyst, from yaarit-2026-02-08_02:18:50-rados:cephadm-wip-rocky10-branch-of-the-day-2026-02-06-1770413686-distro-default-trial/39772, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-11-16 bob-analyst, from lflores-2026-11-06_17:44:29-rados-wip-lflores-testing-pool-migration-2-distro-default-trial/723556, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

@@ -1,0 +1,38 @@
+id: "75821"
+tracker: https://tracker.ceph.com/issues/75821
+title: "tentacle: Error: Container release umbrella != cephadm release tentacle; please use matching version of cephadm"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/68288
+    branch: main
+    fixed_in: v21.0.0-394-ge999950dcc
+tree: workunit/set-e/cephadm-release-mismatch
+facts:
+  script: '^cephadm/test_cephadm\.sh$'
+  error: 'Container release umbrella != cephadm release tentacle'
+match:
+  reason: 'workunit test cephadm/test_cephadm\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'Container release umbrella != cephadm release tentacle'
+notes: |
+  qa/workunits/cephadm/test_cephadm.sh sets IMAGE_DEFAULT to IMAGE_MAIN, which defaults to
+  quay.ceph.io/ceph-ci/ceph:main, and passes it as `cephadm --image ... bootstrap`. Once main
+  became the umbrella release, the container image reports umbrella while the cephadm installed
+  from a tentacle branch reports tentacle, so cephadm aborts the bootstrap with 'Error: Container
+  release umbrella != cephadm release tentacle; please use matching version of cephadm (pass
+  --allow-mismatched-release to continue anyway)'. The script runs with set -e and fails at once.
+  The mismatch check works as designed; the test should not pull ceph:main on a stable branch.
+  PR 68288 derives the image from cephadm's release on stable builds; it is merged on main, and
+  the tentacle backport is tracked in #75961. Jobs whose suite still has the hardcoded image fail.
+  Older recurrences: 70212 (squid vs tentacle) and 70405 (quincy vs reef). 82526 is the same
+  mechanism on main and umbrella builds (umbrella cephadm against a vampire image).
+examples:
+  - lflores-2026-04-17_22:03:40-rados-wip-lflores-testing-2-2026-04-08-1424-tentacle-distro-default-trial/159152
+  - skanta-2026-03-31_12:07:57-rados-wip-bharath13-testing-2026-03-30-1730-tentacle-distro-default-trial/127820
+  - skanta-2026-05-05_10:05:55-rados-wip-bharath11-testing-2026-05-05-0951-tentacle-distro-default-trial/193403
+  - skanta-2026-05-05_23:04:41-rados-wip-bharath13-testing-2026-05-05-1001-tentacle-distro-default-trial/194482
+  - skanta-2026-06-08_15:58:51-rados-wip-bharath21-testing-2026-06-05-2111-tentacle-distro-default-trial/278292
+  - skanta-2026-06-08_15:58:51-rados-wip-bharath21-testing-2026-06-05-2111-tentacle-distro-default-trial/278318
+learned:
+- "2026-11-18 bob-analyst, from lflores-2026-04-17_22:03:40-rados-wip-lflores-testing-2-2026-04-08-1424-tentacle-distro-default-trial/159152, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

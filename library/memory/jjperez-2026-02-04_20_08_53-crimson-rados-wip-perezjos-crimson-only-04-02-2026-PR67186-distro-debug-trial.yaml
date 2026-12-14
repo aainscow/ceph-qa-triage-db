@@ -1,0 +1,56 @@
+jobs:
+  'command/error | ceph tell osd.# flush_pg_stats: Error ENXIO: problem getting command descriptions from osd.#':
+    '74799':
+    - '35125'
+    '74801':
+    - '35198'
+    - '35244'
+  'command/timed-out | ceph osd dump: timed out':
+    '74798':
+    - '35158'
+    - '35250'
+    '74801':
+    - '35153'
+  'command/timed-out | ceph osd last-stat-seq osd.#: timed out':
+    '74798':
+    - '35256'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169':
+    - '35121'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '74797':
+    - '35133'
+    - '35231'
+  timeout/unexplained | The WatchDog barked due to Thrasher ceph.osd.# threw excepti...:
+    '74798':
+    - '35166'
+    - '35238'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '74017':
+    - '35163'
+normalisation: 1
+run: jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial
+signatures:
+  'command/error | ceph tell osd.# flush_pg_stats: Error ENXIO: problem getting command descriptions from osd.#':
+    '74799': 1
+    '74801': 2
+  'command/timed-out | ceph osd dump: timed out':
+    '74798': 2
+    '74801': 1
+  'command/timed-out | ceph osd last-stat-seq osd.#: timed out':
+    '74798': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '74797': 2
+  timeout/unexplained | The WatchDog barked due to Thrasher ceph.osd.# threw excepti...:
+    '74798': 2
+  workunit/unexplained | rbd/test_librbd.sh:
+    '74017': 1
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74017': 'seastore::Cache::get_extent_viewable_by_trans: Assertion `!extent->is_pending_io()'' failed'
+  '74797': SegmentCleaner::clean_space() abort(abort() called)
+  '74798': 'SegmentCleaner:: Assertions in calc_utilization() mark_space_free() '
+  '74799': BtreeLBAManager::resolve_indirect_cursor ceph_assert(cursors.size() == 1)
+  '74801': TransactionManager::_remove_indirect_mapping ceph_assert

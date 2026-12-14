@@ -1,0 +1,13 @@
+run: jjperez-2026-09-24_14:34:52-crimson-rados-wip-perezjos-crimson-only-24-09-2026-PR71993-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '579637':
+    tree: crash/signal/no-backtrace
+    facts:
+      task: full_sequential
+      signal: a core dump
+      frames: ''
+      daemon: osd.1
+      daemon_type: osd
+      host: ''
+      core: ceph-osd

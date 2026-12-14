@@ -1,0 +1,62 @@
+jobs:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '283109'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75957':
+    - '283149'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '283127'
+    - '283179'
+    - '283265'
+  timeout/unexplained | MaxWhileTries:
+    '71822':
+    - '283144'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76941':
+    - '283248'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '283118'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957':
+    - '283213'
+    - '283235'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469':
+    - '283203'
+    - '283231'
+    - '283260'
+    '77652':
+    - '283117'
+    - '283146'
+    - '283174'
+normalisation: 1
+run: jjperez-2026-06-10_14:26:26-crimson-rados-wip-perezjos-crimson-only-10-06-2026-PR69329-distro-debug-trial
+signatures:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75957': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 3
+  timeout/unexplained | MaxWhileTries:
+    '71822': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76941': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957': 2
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469': 3
+    '77652': 3
+titles:
+  '71822': BackfillState crash Assertion `get_pointer( stt.pContext_ ) != 0' failed
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '76941': 'io_handler.h: runtime error: member call on null pointer of type ''struct shard_states_t'''
+  '77652': 'Crimson: possible regression in test rados/test.sh?'

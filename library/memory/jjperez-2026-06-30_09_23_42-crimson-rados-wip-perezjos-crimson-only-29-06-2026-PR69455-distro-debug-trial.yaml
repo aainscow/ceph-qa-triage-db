@@ -1,0 +1,37 @@
+jobs:
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169':
+    - '327600'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '73169':
+    - '327664'
+    - '327687'
+    - '327718'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '327577'
+    - '327631'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '327584'
+    - '327642'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '75957':
+    - '327700'
+normalisation: 1
+run: jjperez-2026-06-30_09:23:42-crimson-rados-wip-perezjos-crimson-only-29-06-2026-PR69455-distro-debug-trial
+signatures:
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '73169': 3
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '75957': 1
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)

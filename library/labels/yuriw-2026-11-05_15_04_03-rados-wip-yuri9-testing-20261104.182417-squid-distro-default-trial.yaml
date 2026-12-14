@@ -1,0 +1,10 @@
+run: yuriw-2026-11-05_15:04:03-rados-wip-yuri9-testing-20261104.182417-squid-distro-default-trial
+jobs:
+  '719693':
+    problem: '70949'
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the tree explained it conclusively, so the tool calls it new: TEST_repeer_on_down_acting_member_coming_back failed: its check at repeer-on-acting-back.sh:90 returned 1. Nobody has looked for its cause. Find it, beyond the symptom where the tree stopped: read the logs around the failure, the daemons'' logs and the source. Search the tracker: if an issue describes this failure, add a record for it. If none does, leave "problem" null, and say in the summary what failed and why, for a person to file. If the explanation stops at a symptom, teach the tree the cause, with a node at "": it is asked after the tree''s answer, and answers done with the cause, or unknown to leave the explanation as it is.'
+    summary: 'qa/standalone/osd/repeer-on-acting-back.sh: TEST_repeer_on_down_acting_member_coming_back fails checking for osd.2 in acting set after pg-upmap reset'
+    status: fail
+    description: rados/standalone/{supported-random-distro$/{ubuntu_latest} workloads/osd}
+    reason: 'Command failed (workunit test osd/repeer-on-acting-back.sh) on trial011 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=6d1b024a9a8a2a10527dd77592eef930ba3a8ff9 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/standalone/osd/repeer-on-acting-back.sh'''

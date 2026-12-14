@@ -1,0 +1,13 @@
+run: pdonnell-2026-05-14_00:04:32-upgrade-wip-pdonnell-testing-20260513.183829-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '210940':
+    tree: crash/signal/backtrace
+    facts:
+      task: ''
+      signal: Aborted
+      frames: ReplicatedBackend::do_repop(boost::intrusive_ptr<OpRequest>) < ReplicatedBackend::_handle_message(boost::intrusive_ptr<OpRequest>) < PGBackend::handle_message(boost::intrusive_ptr<OpRequest>)
+      daemon: osd.7
+      daemon_type: osd
+      host: trial179
+      top: ReplicatedBackend::do_repop < ReplicatedBackend::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request < OSD::dequeue_op

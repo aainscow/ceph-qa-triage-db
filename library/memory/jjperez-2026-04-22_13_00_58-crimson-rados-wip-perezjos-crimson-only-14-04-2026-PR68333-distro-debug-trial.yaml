@@ -1,0 +1,30 @@
+jobs:
+  cluster-log/health | WRN SLOW_OPS:
+    '75598':
+    - '169065'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501':
+    - '169085'
+    - '169114'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76291':
+    - '169058'
+  timeout/unexplained | snap_trimming:
+    '75273':
+    - '169064'
+normalisation: 1
+run: jjperez-2026-04-22_13:00:58-crimson-rados-wip-perezjos-crimson-only-14-04-2026-PR68333-distro-debug-trial
+signatures:
+  cluster-log/health | WRN SLOW_OPS:
+    '75598': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501': 2
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76291': 1
+  timeout/unexplained | snap_trimming:
+    '75273': 1
+titles:
+  '70501': 'Backfill: PeeringState::Recovered assert !ps->needs_recovery()'
+  '75273': failed to complete snap trimming before timeout
+  '75598': 'crimson::unthrowable_wrapper() , abort() unexpected enospc: No space left on device'
+  '76291': 'crimson::os::seastore::SeaStore::Shard::_do_transaction_step() : abort(unexpected enoent error)'

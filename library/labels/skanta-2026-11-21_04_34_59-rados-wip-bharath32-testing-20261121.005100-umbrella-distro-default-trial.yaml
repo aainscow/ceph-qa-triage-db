@@ -1,0 +1,34 @@
+run: skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial
+jobs:
+  '775983':
+    problem: '74518'
+    by: mattywilliams
+    why: agreed with claude+files's response to their doubt
+    summary: The tool's result was correct - this is tracker 74518 (radosbench-populate-overfill causing OSD_NEARFULL).
+    status: fail
+    description: rados/singleton/{all/random-eio mon_election/connectivity msgr-failures/none msgr/async objectstore/{bluestore/{alloc$/{btree} base mem$/{normal-2} onode-segment$/{512K} write$/{v1/{compr$/{no$/{no}} v1}}}} rados supported-random-distro/{centos_9.stream}}
+    reason: '"2026-11-21T05:12:44.479729+0000 mon.a (mon.0) 170 : cluster [WRN] Health check failed: 1 nearfull osd(s) (OSD_NEARFULL)" in cluster log'
+  '775911':
+    problem: '81857'
+    by: a reviewer
+    why: This tracker has the correct test failure, but ignores the fact that the test times out because the dashboard restarts on the default port 8443 instead of the assigned port. This job belongs to tracker 81857 instead, as do all the similar jobs.
+    summary: The tool placed this in TR 70669, but the reviewer expects TR 81857, which describes the same failure more specifically (timeout due to port 8443 reset).
+    status: fail
+    description: rados/dashboard/{0-single-container-host debug/mgr mon_election/classic random-objectstore$/{bluestore-comp-snappy} tasks/dashboard}
+    reason: 'Test failure: test_list_enabled_module (tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module)'
+  '775912':
+    problem: '80294'
+    by: a reviewer
+    why: I believe this job matches more closely with 80294. Add this run to 80294.
+    summary: The job should match 80294, not be ambiguous between 75763 and 80294
+    status: fail
+    description: rados/encoder/{0-start 1-tasks supported-random-distro/{rocky_10}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=rocky%2F10%2Fx86_64&ref=squid
+  '775926':
+    problem: '83509'
+    by: a reviewer
+    why: I have made a tracker ticket for this issue. https://tracker.ceph.com/issues/83509
+    summary: 'Version skew: squid ceph-test with wildcard_owner tests runs against OSD build lacking that change'
+    status: fail
+    description: rados/upgrade/parallel/{0-random-distro$/{ubuntu_22.04} 0-start 1-tasks mon_election/classic overrides/{upgrade_ignorelist_health} upgrade-sequence workload/{ec-rados-default rados_api rados_loadgenbig rbd_import_export test_rbd_api test_rbd_python}}
+    reason: 'Command failed (workunit test cls/test_cls_refcount.sh) on trial043 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=squid TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 CLS_RBD_GTEST_FILTER=-TestClsRbd.group_snap_set:TestClsRbd.group_snap_remove adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cls/test_cls_refcount.sh'''

@@ -1,0 +1,32 @@
+id: "80192"
+tracker: https://tracker.ceph.com/issues/80192
+title: "sudo apt-get update failed due to File with unexpected size. Mirror sync in progress?"
+kind: infra
+match:
+  reason: "'sudo apt-get update'"
+confirm:
+  - file: teuthology.log*
+    pattern: 'Mirror sync in progress\?'
+exclude:
+  - file: teuthology.log*
+    pattern: 'Ign:\d+ https://distro-mirror\.front\.sepia\.ceph\.com/ubuntu'
+notes: |
+  The kernel task runs 'sudo apt-get update' on test machines before checking
+  whether a new kernel needs to be installed. The Ubuntu package mirror was
+  mid-sync when the download started: apt fetched a Packages or Components
+  index file whose byte count did not match the size recorded in the InRelease
+  index ("File has unexpected size ... Mirror sync in progress?"), retried
+  against the same and other mirror IPs, still got the wrong size every time,
+  and failed with exit status 100. The job never ran any Ceph code. This is a
+  transient infrastructure problem with the Ubuntu mirror; re-running the job
+  is the usual remedy.
+  Not this problem: jobs where the lab's distro-mirror timed out ('Ign:' lines)
+  and apt fell back to archive.ubuntu.com for a newer index. That is the
+  distro-mirror outage of 2026-11-06, tracker 82964.
+also:
+  - "75607"
+examples:
+  - nmordech-2026-03-18_10:01:55-smoke:basic-wip-rocky10-branch-of-the-day-2026-03-18-1773820469-distro-default-trial/107697
+learned:
+- "2026-11-16 bob-analyst, from lflores-2026-11-06_17:44:29-rados-wip-lflores-testing-pool-migration-2-distro-default-trial/723541, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-11-18 bob-analyst, from nmordech-2026-03-18_10:01:55-smoke:basic-wip-rocky10-branch-of-the-day-2026-03-18-1773820469-distro-default-trial/107697, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

@@ -1,0 +1,36 @@
+id: "76499"
+tracker: https://tracker.ceph.com/issues/76499
+title: "Crimson recovery clones from snap under snaptrim, corrupting object read"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/69668
+    branch: main
+    fixed_in: v21.3.0-839-ge06a677f13
+tree: crash/client/ceph_test_rados
+facts:
+  program: '^ceph_test_rados$'
+match:
+  description: 'crimson'
+  reason: 'ceph_test_rados'
+confirm:
+  - file: teuthology.log
+    pattern: "RadosModel\\.h: In function 'virtual void ReadOp::_finish\\(TestOp::CallbackInfo\\*\\)'"
+notes: |
+  In crimson-rados thrash workloads, Crimson's calc_clone_subsets() and calc_head_subsets()
+  used a neighbor clone as a clone_subset source during recovery without checking whether
+  that clone was safe to read via try_lock_for_read() (unlike Classic OSD). Under concurrent
+  recovery and snap trim stress, recovery could clone_range from a clone that snap trim was
+  actively modifying, leading to data or metadata (omap/xattrs) corruption on the recovered object.
+  When ceph_test_rados performs read verification in ReadOp::_finish (RadosModel.h), it detects
+  the corrupted buffer, mismatched checksum, or inconsistent omap/xattr sizes and aborts/asserts.
+  Fixed by PR #69668 which introduced RecoveryCloneLockManager to guard recovery clone overlap
+  with try_lock_for_read().
+examples:
+  - jjperez-2026-06-22_14:56:47-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69454-distro-debug-trial/306153
+  - jjperez-2026-05-29_16:24:22-crimson-rados-wip-perezjos-crimson-only-29-05-2026-PR69121-distro-debug-trial/247191
+  - jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial/182460
+  - matan-2026-07-21_13:03:25-crimson-rados-wip-matanb-seastore-coll-batch-distro-debug-trial/382837
+also:
+  - "78095"
+learned:
+- "2026-11-30 bob-analyst, from jjperez-2026-06-22_14:56:47-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69454-distro-debug-trial/306153, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

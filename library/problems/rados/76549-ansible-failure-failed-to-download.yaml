@@ -1,0 +1,45 @@
+id: "76549"
+tracker: https://tracker.ceph.com/issues/76549
+title: "Ansible failure: Failed to download metadata for repo 'lab-extras': Cannot download repomd.xml causes Dead job - this could be a lot more efficient"
+kind: infra
+tree: infra/ansible
+facts:
+  task: '^ansible\.cephlab$'
+match:
+  reason: 'Failed to download metadata for repo'
+confirm:
+  - file: teuthology.log
+    pattern: 'Failed to download metadata for repo.*Cannot download'
+notes: |
+  The ansible.cephlab task installs or removes packages on the test machines with
+  the yum module. The module first downloads the metadata of the enabled repos,
+  and when it cannot get it from any mirror it fails with
+  "Failed to download metadata for repo '<repo>': ... Cannot download ...
+  all mirrors were already tried". The job then dies in ansible.cephlab before
+  any ceph code runs. The tracker issue names the lab-extras repo and repomd.xml;
+  the same failure was seen for the Rocky 10 baseos repo (primary.xml.gz) on both
+  hosts of one job, right after the playbook had rewritten the repo definitions
+  with the mirror list, while an earlier yum install in the same job had
+  downloaded the same metadata fine. It is a lab or mirror problem, so
+  re-running the job is the usual remedy. The check is deliberately not
+  limited to one repo or file name.
+  People also place these jobs in tracker 74708, whose title says the epel repo
+  failed in the kernel task ('sudo yum install -y kernel'). That is a different
+  place (kernel task, before ceph-cm-ansible runs, fixed by baking the epel
+  mirror into the FOG image), but its comments list the skanta-2026-05-05
+  jobs where lab-extras returned HTTP 504 from the soko01 mirror in
+  ansible.cephlab, the same cause as here, so 74708 is listed under also.
+  People also place these jobs in tracker 24347, the umbrella issue for yum
+  failing to download repo metadata from remote mirrors (run local centos/epel
+  mirrors). The CentOS 9 / Rocky baseos repomd.xml failure in ansible.cephlab
+  ("All mirrors were tried") is the same cause, so 24347 is listed under also.
+examples:
+  - skanta-2026-10-03_03:26:16-rados-wip-bharath19-testing-20261002.123021-main-distro-default-trial/603334
+  - skanta-2026-05-05_10:05:55-rados-wip-bharath11-testing-2026-05-05-0951-tentacle-distro-default-trial/193465
+  - skanta-2026-01-27_05:35:03-rados-wip-bharath1-testing-2026-01-26-1242-distro-default-trial/19787
+also:
+  - "74708"
+  - "24347"
+learned:
+- "2026-11-18 bob-analyst, from skanta-2026-05-05_10:05:55-rados-wip-bharath11-testing-2026-05-05-0951-tentacle-distro-default-trial/193465, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-11-18 bob-analyst, from skanta-2026-01-27_05:35:03-rados-wip-bharath1-testing-2026-01-26-1242-distro-default-trial/19787, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

@@ -1,0 +1,23 @@
+run: jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '35158':
+    tree: command/timed-out
+    facts:
+      task: rados
+      command: ceph osd dump
+      status: '124'
+      host: trial144
+  '35166':
+    tree: timeout/unexplained
+    facts:
+      task: rados
+      wait: The WatchDog barked due to Thrasher ceph.osd.3 threw excepti...
+  '35198':
+    tree: command/error
+    facts:
+      task: rados
+      error: 'Error ENXIO: problem getting command descriptions from osd.2'
+      command: ceph tell osd.2 flush_pg_stats
+      status: '6'
+      host: trial008

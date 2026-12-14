@@ -1,0 +1,10 @@
+run: skanta-2026-06-08_15:50:32-rados-wip-bharath2-testing-2026-06-05-1542-distro-default-trial
+jobs:
+  '278177':
+    problem: '76953'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 1 jobs that the tool placed in no known problem in 76953, this one among them.
+    summary: Job timed out waiting for list_parallel during rados_api_tests because OSDs exited with status 42 under valgrind, matching issue 77739 (also 76953).
+    status: dead
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{btree} base mem$/{low} onode-segment$/{1M} write$/{v1/{compr$/{no$/{no}} v1}}}} rados read-affinity/balance rpm_latest tasks/rados_api_tests validater/valgrind}
+    reason: hit max job timeout

@@ -1,0 +1,24 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '75957':
+    - '338229'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '338230'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469':
+    - '338226'
+    - '338233'
+normalisation: 1
+run: yuriw-2026-07-03_15:58:43-crimson-rados-umbrella-release-distro-default-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '75957': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469': 2
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)

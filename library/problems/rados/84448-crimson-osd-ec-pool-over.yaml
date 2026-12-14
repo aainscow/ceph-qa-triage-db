@@ -1,0 +1,74 @@
+id: "84448"
+tracker: https://tracker.ceph.com/issues/84448
+title: "crimson/osd: EC pool over two zones: ECBackend::handle_rep_read_reply() indexes sub-read replies by absolute shard and aborts in shard_extent_map_t::insert_in_shard() (mini_flat_map range_check) once a PG reads from the second zone"
+kind: product
+tree:
+  - crash/signal/no-backtrace/crimson-ec-read-reply-range-check
+  - crash/client/unexplained/crimson-ec-read-reply-range-check
+facts:
+  function: '^ECBackend::handle_rep_read_reply$'
+  assert_function: '^mini_flat_map::range_check$'
+notes: |
+  A FastEC pool stretched over two zones (num_zones=2) holds 2*(k+m) shards. Absolute shard s
+  is relative shard s % (k+m) of zone s / (k+m) (stripe_info_t::get_rel_shard). crimson shares
+  the ECCommon read pipeline, which keys its per-shard structures by relative shard
+  (0..k+m-1): read_result_t::buffers_read is a shard_extent_map_t whose mini_flat_map has
+  k+m entries. Classic ECBackend::handle_sub_read_reply converts the reply's shard with
+  sinfo.get_rel_shard() first. crimson::osd::ECBackend::handle_rep_read_reply does not. It
+  files the reply under from.shard, the absolute shard. So once a PG's first zone is all
+  NONE (the zone thrasher killed it) and its primary reads from the second zone, the first
+  reply, local or remote, from shard k+m or above fails ceph_assert(0 <= i_s && i_u <
+  max_size()) in mini_flat_map<shard_id_t, ...>::range_check (src/common/mini_flat_map.h).
+  The backtrace is ECUtil::shard_extent_map_t::insert_in_shard <
+  crimson::osd::ECBackend::handle_rep_read_reply. In rados/thrash-erasure-code-stretch
+  (thrashers/zone-slow-recovery, crimson) this happens about 30 s after the first zone is
+  killed, on several OSDs of the surviving zone at once. Replies from first-zone shards
+  (below k+m) are filed fine.
+  A crimson OSD writes the assert and 'Aborting Got SIGABRT on shard N' only to its own log.
+  So teuthology.log shows only the watchdog reporting those OSDs failed, its bark 300 s
+  later ('The WatchDog barked due to Daemon ceph.osd.N has failed'), and the core files.
+  The tree reaches this record by one of two paths, each with a
+  crimson-ec-read-reply-range-check branch that gives the facts above:
+  (1) Where teuthology's core lines name ceph-osd, the tree stops at
+  crash/signal/no-backtrace. Its branch reads the own logs of the OSDs in the watchdog's
+  first report of dead daemons (or, if there is none, the OSD of the core it followed). It
+  answers when one has the range_check assert keyed by shard_id_t, a
+  'handle_rep_read_reply: from=' line on the same reactor shard just before it (or the
+  handle_rep_read_reply frame in its backtrace), and an abort timed before the job failed
+  (job 845299).
+  (2) Where teuthology names no core's program (it ran out of disk reading them), the root
+  and the crash node take the cores for a client's, and the tree reaches
+  crash/client/unexplained. Its branch, for a crimson job, reads the own logs (under the
+  host the ceph task started each on) of the OSDs in the watchdog's first report, made
+  before the job failed. It answers only when the OSD of that report that died first
+  aborted on this assert no later than the report, just after a reply line on the same
+  reactor from a shard in the second half of the PG's acting set (the second zone), or with
+  the handler's frame in its backtrace (job 845079). Where an OSD of the report died first of
+  something else, the job is left to that cause.
+  In job 845299 (jerasure k=3 m=1, 16 crimson OSDs) zone1 (osd.0-7) was killed at 08:52:19.
+  At 08:52:49 osd.9, 13, 14 and 15 aborted this way; osd.9 on PG 3.cs4, acting
+  [NONE,NONE,NONE,NONE,9,8,13,10], on its own reply from=9(4). The watchdog reported them at
+  08:53:00 and barked at 08:58:01. teuthology named only osd.12's core. osd.12 died later, at
+  08:54:54, after zone1 was revived, on ceph_assert(!op.recovery_progress.first) in
+  ECCommon::RecoveryBackend::continue_recovery_op; osd.4 and osd.8 died on asserts in the same
+  function. Those recovery asserts are not this issue and did not fail the job.
+  In job 845079 (jerasure k=2 m=1, 16 crimson OSDs on BlueStore) zone2 (osd.8-15, mon.b) was
+  killed at 07:02:04. At 07:02:36 osd.7 (PG 3.bs3, acting [NONE,NONE,NONE,7,0,4], from=7(3)),
+  osd.4 (3.3s3, from=4(3)) and osd.6 (3.1s3, from=6(3)) aborted this way, each on its own
+  local reply; osd.5 (3.3s5, from=5(5)) and osd.1 (3.9s5, from=1(5)) followed at 07:03:03.
+  osd.5's PG 3.cs0, whose zone1 shards were up, took replies from=5(0) and from=7(1) without
+  error. The watchdog reported osd.4, 6 and 7 failed at 07:02:44 and barked at osd.7 at
+  07:07:45. teuthology ran out of disk ('No space left on device') reading the cores, so none
+  names ceph-osd. osd.0 died later, at 07:04:40, on another abort; it is not the cause.
+  The tracker also lists 844693 (k=2 m=2) of the same run. There osd.1 had died first, at
+  04:17:58, on the crimson mon client's auth SIGSEGV, and its range_check aborts came only at
+  04:18:34, after the watchdog's first report: that job is 84453's, not this one's.
+  Not 84453 (SIGSEGV in crimson::mon::Connection auth), 84449 (interval_map::insert's
+  ceph_assert(len == s.length(v)) in complete_read_op), 74203 (enter_maybe_sync stage.core)
+  or 78772 (hobject_t::is_max in do_read_op). The issue is New, with no fix.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845299
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845079
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845299, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845079, as Claude Code for aainscow, as the reviewer said"

@@ -1,0 +1,9 @@
+run: skanta-2026-11-02_04:43:35-rados-wip-bharath18-testing-20261029.065635-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '701987':
+    tree: hung/command/dispatch-delay-queued-for-pg
+    facts:
+      task: ''
+      hung_task: print
+      command: ceph --admin-daemon /var/run/ceph/ceph-osd.5.asok dump_ops_in_flight

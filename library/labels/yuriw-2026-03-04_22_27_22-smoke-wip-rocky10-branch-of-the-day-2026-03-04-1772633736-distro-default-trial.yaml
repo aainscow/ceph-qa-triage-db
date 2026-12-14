@@ -1,0 +1,10 @@
+run: yuriw-2026-03-04_22:27:22-smoke-wip-rocky10-branch-of-the-day-2026-03-04-1772633736-distro-default-trial
+jobs:
+  '83968':
+    problem: '75356'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 75356, this one among them, and no record names it yet: the tool placed them in 58224. A record for it should place them all; others are .'
+    summary: The install task got a transient HTTP 500 from 2.chacra.ceph.com. The tool placed it correctly in 58224, but people file it as 75356, so 58224 now lists 75356 in `also`.
+    status: fail
+    description: smoke/basic/{clusters/{fixed-3-cephfs} objectstore/bluestore-bitmap supported-random-distro$/{rpm_latest} tasks/{0-install test/kclient_workunit_suites_dbench}}
+    reason: '500 Server Error: Internal Server Error for url: https://2.chacra.ceph.com/repos/ceph/wip-rocky10-branch-of-the-day-2026-03-04-1772633736/ed3b19d231df1ddad45c9e95b328a8c12776aa5d/rocky/10/flavors/default/repo'

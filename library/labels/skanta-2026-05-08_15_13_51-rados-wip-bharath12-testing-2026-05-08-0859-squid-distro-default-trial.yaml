@@ -1,0 +1,18 @@
+run: skanta-2026-05-08_15:13:51-rados-wip-bharath12-testing-2026-05-08-0859-squid-distro-default-trial
+jobs:
+  '199239':
+    problem: '74774'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 1 jobs that the tool placed in no known problem in 74774, this one among them.
+    summary: 'trial171 was locked for sibling job 199240, so two jobs ran yum on it at once and ''yum install -y kernel'' failed: the double-lock race of tracker 74774, not a new failure.'
+    status: fail
+    description: rados/thrash-erasure-code-shec/{ceph clusters/{fixed-4 openstack} mon_election/connectivity msgr-failures/few objectstore/bluestore-bitmap rados recovery-overrides/{more-partial-recovery} supported-random-distro$/{centos_latest} thrashers/default thrashosds-health workloads/ec-rados-plugin=shec-k=4-m=3-c=2}
+    reason: 'Command failed on trial171 with status 1: ''sudo yum install -y kernel'''
+  '199305':
+    problem: '76942'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 76942, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: 'Job 199305 is tracker #76942: a retried erasure-code-profile rm ran after the profile was set, so LibRadosIoEC''s pool create failed with -22, and the test then segfaulted.'
+    status: fail
+    description: rados/monthrash/{ceph clusters/9-mons mon_election/connectivity msgr-failures/few msgr/async objectstore/bluestore-hybrid rados supported-random-distro$/{centos_latest} thrashers/force-sync-many workloads/rados_api_tests}
+    reason: 'Command failed (workunit test rados/test.sh) on trial095 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=29958bd14536c408ad17d9f3fe663c684d4332a6 TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test.sh'''

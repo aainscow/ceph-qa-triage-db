@@ -3,9 +3,11 @@
 > **Preview, not in use.** This is what the upstream DB of qa_triage and bug_scrub will
 > hold once the tools are split from their data, as the core's
 > [docs/repositories.md](https://github.com/aainscow/ceph-qa-triage/blob/main/docs/repositories.md)
-> plans. The tree and the records are not here: until the swap they stay in the
-> repository the tools use now, which then becomes this DB. Comments are welcome as
-> issues on [the core](https://github.com/aainscow/ceph-qa-triage/issues).
+> plans. `library/` is a copy of qa_triage's tree and records as they were on
+> 2026-12-14 (aainscow/qa-triage d753ffb); `bug_scrub_library/` comes at the swap. Until
+> then the tools learn into the repository they use now, which then becomes this DB.
+> Comments are welcome as issues on
+> [the core](https://github.com/aainscow/ceph-qa-triage/issues).
 
 
 The records, the decision trees and the settings that qa_triage and bug_scrub use for

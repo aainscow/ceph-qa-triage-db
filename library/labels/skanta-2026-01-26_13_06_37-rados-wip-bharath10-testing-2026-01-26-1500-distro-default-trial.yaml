@@ -1,0 +1,10 @@
+run: skanta-2026-01-26_13:06:37-rados-wip-bharath10-testing-2026-01-26-1500-distro-default-trial
+jobs:
+  '18565':
+    problem: '59335'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 3 jobs in 59335, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are skanta-2026-02-06_03:29:50-rados-wip-bharath16-testing-2026-02-05-1716-distro-default-trial/37469, yuriw-2026-03-04_23:45:39-rados-wip-yuri8-testing-2026-03-04-1838-distro-default-trial/85120.'
+    summary: sqlite3 segfaulted at exit in test_libcephsqlite.sh after a 'disk I/O error' (tracker 59335); the tool left it as new for a judge.
+    status: fail
+    description: rados/basic/{ceph clusters/{fixed-2} mon_election/classic msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{stupid} base mem$/{normal-2} onode-segment$/{512K-onoff} write$/{v2/{compr$/{yes$/{snappy}} v2}}}} rados supported-random-distro$/{ubuntu_latest} tasks/libcephsqlite}
+    reason: Found coredumps on ubuntu@trial149.front.sepia.ceph.com

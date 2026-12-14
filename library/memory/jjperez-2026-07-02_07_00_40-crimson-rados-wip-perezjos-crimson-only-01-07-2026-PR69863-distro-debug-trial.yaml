@@ -1,0 +1,23 @@
+jobs:
+  timeout/unexplained | snap_trimming:
+    '76469':
+    - '336037'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '335941'
+    - '335999'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629':
+    - '336057'
+normalisation: 1
+run: jjperez-2026-07-02_07:00:40-crimson-rados-wip-perezjos-crimson-only-01-07-2026-PR69863-distro-debug-trial
+signatures:
+  timeout/unexplained | snap_trimming:
+    '76469': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629': 1
+titles:
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '

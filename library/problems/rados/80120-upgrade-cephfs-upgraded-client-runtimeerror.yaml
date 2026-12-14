@@ -1,0 +1,26 @@
+id: "80120"
+tracker: https://tracker.ceph.com/issues/80120
+title: "upgrade/cephfs/upgraded_client: RuntimeError: ceph version 19.2.6-294.ga0744dc1 was not installed, found 19.2.6-269.gb1314b03.el9"
+kind: infra
+tree: infra/other
+facts:
+  task: '^install$'
+match:
+  reason: 'ceph version \S+ was not installed, found \S+'
+confirm:
+  - file: teuthology.log
+    pattern: 'RuntimeError: ceph version \S+ was not installed, found \S+'
+notes: |
+  The install task fails in verify_package_version: the ceph version found on the
+  hosts differs from the one it expects. When the install config gives a branch or ref
+  (such as 1-install/umbrella, or squid in the upgrade suites), teuthology ignores the
+  sha1 ("More than one of ref, tag, branch, or sha1 supplied; using branch") and asks
+  shaman for the latest ready build of that ref, once to install and again to verify,
+  about 90 seconds later. The log does not print the second answer; the expected version
+  is newer than the installed one in the jobs seen, so a new build of the ref was most
+  likely published in between. The hosts have a consistent older build and the install
+  itself succeeds. A rerun normally passes. Tracker #80120 is open without a cause or fix.
+examples:
+  - aainscow-2026-11-10_21:59:51-rados-wip-aainscow-poolmig-rerun-261110-distro-default-gibba/744131
+learned:
+- "2026-11-11 Bob, from aainscow-2026-11-10_21:59:51-rados-wip-aainscow-poolmig-rerun-261110-distro-default-gibba/744131, as qa_triage (bob+files) said"

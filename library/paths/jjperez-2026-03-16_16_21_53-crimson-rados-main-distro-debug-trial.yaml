@@ -1,0 +1,10 @@
+run: jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '102517':
+    tree: command/timed-out
+    facts:
+      task: admin_socket
+      command: ceph osd dump
+      status: '124'
+      host: trial025

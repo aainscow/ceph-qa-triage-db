@@ -1,0 +1,39 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '70501':
+    - '104191'
+    - '104214'
+    - '104238'
+    - '104243'
+    - '104266'
+    '73314':
+    - '104321'
+    '75598':
+    - '104212'
+    - '104319'
+    '75599':
+    - '104181'
+    - '104215'
+    - '104264'
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '75599':
+    - '104325'
+    '75600':
+    - '104273'
+normalisation: 1
+run: jjperez-2026-03-17_09:55:31-crimson-rados-wip-perezjos-crimson-only-16-03-2026-PR66993-distro-default-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '70501': 5
+    '73314': 1
+    '75598': 2
+    '75599': 3
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '75599': 1
+    '75600': 1
+titles:
+  '70501': 'Backfill: PeeringState::Recovered assert !ps->needs_recovery()'
+  '73314': PeeringState::PeeringMachine abort(we got a bad state machine event)
+  '75598': 'crimson::unthrowable_wrapper() , abort() unexpected enospc: No space left on device'
+  '75599': crimson::os::seastore::SegmentCleaner::allocate_segment(), abort(seastore device size setting is too small)
+  '75600': ' seastar::net::packet::impl::operator new(size_t, size_t): Assertion `nr_frags == uint16_t(nr_frags)` failed.'

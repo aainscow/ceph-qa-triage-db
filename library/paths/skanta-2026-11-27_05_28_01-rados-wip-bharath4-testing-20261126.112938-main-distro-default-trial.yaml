@@ -1,0 +1,15 @@
+run: skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '799391':
+    tree: infra/build
+    facts:
+      task: install
+  '799689':
+    tree: hung/command/osd-revive-systemd-spawn-failed
+    facts:
+      task: full_sequential
+      hung_task: full_sequential
+      command: cephadm --image quay.ceph.io/ceph-ci/ceph:c28fa359b5b487bf03ea1a1312216a091d76f0c6 shell --fsid 12390dab-ea34-11f1-8fd5-d404e6e7d460 -- ceph
+      systemd_error: 'Failed to spawn executor: Device or resource busy'
+      osd: osd.1

@@ -1,0 +1,40 @@
+id: "84451"
+tracker: https://tracker.ceph.com/issues/84451
+title: 'crimson/osd: MOSDBoot is not resent after the mon session resets, so the OSD stays in "booting" forever (wait_until_osds_up timeout)'
+kind: product
+tree: timeout/unexplained/crimson-osd-boot-not-resent
+notes: |
+  A crimson OSD sends its MOSDBoot once, from OSD::_preboot (_send_boot logs the heartbeat
+  and cluster messengers' addresses at INFO just before it). If its mon session resets
+  before the mon has taken the boot, the boot is lost: crimson's MonClient resends after a
+  new session only what it queued while it had none, and the OSD has no ms_handle_connect
+  hook. The classic OSD::ms_handle_connect resends the boot ("resend boot message") on
+  every new mon connection; crimson does not, and it has no boot retry timer. The OSD then
+  takes every new osdmap and logs "osd.N: now booting" for the rest of the job, is never
+  marked up, and the wait for it times out: in the ceph task's create_rbd_pool,
+  wait_until_osds_up gives up with MaxWhileTries (90 tries, 540 s) with "15 of 16 OSDs
+  are up".
+  In 845172 (rados/thrash-erasure-code, 16 crimson OSDs, ms inject socket failures: 2500)
+  osd.7 sent its boot on its mon.a session at 07:47:26,529. mon.a (a peon) injected a
+  socket failure on that connection, removed osd.7's session and logged "_ms_dispatch
+  dropping stray message osd_boot(osd.7 ...)" at 07:47:26.534. osd.7's monc logged
+  "active conn reset" at 07:47:26,535, found mon.a again (and mon.c at 07:50:55), took
+  osdmaps 23 to 27 and was still "now booting" at 07:57:22; its log has no second
+  _send_boot. osd.3 on the same host had its session reset before its boot and came up.
+  The tree answers this at timeout/unexplained/crimson-osd-boot-not-resent: for a crimson
+  job that failed in wait_until_osds_up (or wait_for_all_osds_up), it takes the OSDs the
+  last osd dump before the failure has down, and in each one's own log needs its last
+  _send_boot, a "monc - active conn reset" within 5 s after it, "now booting" after the
+  reset, and no "now active" and no crash at all; it cites the mon's "dropping stray
+  message osd_boot(osd.N" line when a mon log has it. The OSD's lines are enough where the
+  boot was lost before reaching the mon, which then logs nothing.
+  Not 84452 (crimson jobs that need msgr v1 and other classic-only features): there the
+  OSDs reject every mon address and never reach preboot, so they never send a boot. Not
+  84438 (the startup temp mon client stuck on a down mon): there the OSD never gets past
+  populating its config. An OSD that crashed while booting is not placed here. Not fixed
+  yet; the suggested fix is a session-opened hook that resends the boot while booting
+  (and starts it while preboot).
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845172
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845172, as Claude Code for aainscow, as the reviewer said"

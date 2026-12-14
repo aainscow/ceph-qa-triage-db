@@ -1,0 +1,50 @@
+run: skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial
+jobs:
+  '753820':
+    problem: '72888'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: In the tracker we have test_mon_tell_help_command:  rm -fr /tmp/cephtool.P0E immediately before the remote process exits with 124. In this test, we have something else; this is the analyst''s answer, not theirs'
+    summary: 'The result was right: the job hung in test_mds_messenger_dump with the AUTH_BAD_CAPS key left behind by test_mon_caps, which is the cause tracker 72888 and its open PR 72164 name for hangs ''on various tests''.'
+    status: fail
+    description: rados/singleton-bluestore/{all/cephtool mon_election/connectivity msgr-failures/many msgr/async-v1only objectstore/bluestore/{alloc$/{bitmap} base mem$/{normal-1} onode-segment$/{512K} write$/{v2/{compr$/{no$/{no}} v2}}} rados supported-random-distro$/{rocky_10}}
+    reason: 'Command failed (workunit test cephtool/test.sh) on trial033 with status 124: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=d3720a1bac74ad93ba22e09cd5801adcbe8bb4f8 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephtool/test.sh'''
+  '753827':
+    problem: '72462'
+    by: a reviewer
+    why: Its duplicated against https://tracker.ceph.com/issues/72462
+    summary: 'The warning is the false ''stuck peering'' report of tracker 72462: the PG had been peering for about a second but the mon said 2m. 82998 is a duplicate of 72462 and should be listed under its `also`.'
+    status: fail
+    description: rados/singleton-nomsgr/{all/read-balancer-operations mon_election/classic rados supported-random-distro$/{rpm_latest}}
+    reason: '"2026-11-12T12:42:20.315886+0000 mon.a (mon.0) 449 : cluster [WRN] Health check failed: Reduced data availability: 1 pg inactive, 1 pg peering (PG_AVAILABILITY)" in cluster log'
+  '753924':
+    problem: '71506'
+    by: a reviewer
+    why: '753924 gives the error "Failed to connect to localhost port 3000 after 0 ms: Couldn''t connect to server", which doesn''t match https://tracker.ceph.com/issues/52109, making it more likely to be https://tracker.ceph.com/issues/71506, where it matches the error messages in the ticket completely. 754063 however does seem to be 52109 as it has the error message as exactly "Failed to connect to localhost port 3000: Connection refused". Therefore 753924 should be 71506 and 754063 should be 52109. They should not be classified under the same issue.'
+    summary: Job 753924 failed because grafana.a never started (grafana-apiserver rejects 'localhost'). Its log has the dashboard 'Port 8443 not free' error that tracker 71506 reports, so it belongs in 71506 and not in 52109.
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_24.04 agent/on mon_election/classic task/test_cephadm}
+    reason: 'Command failed (workunit test cephadm/test_cephadm.sh) on trial006 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=d3720a1bac74ad93ba22e09cd5801adcbe8bb4f8 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_cephadm.sh'''
+  '754063':
+    problem: '52109'
+    by: a reviewer
+    why: and https://tracker.ceph.com/issues/71506 754063 is https://tracker.ceph.com/issues/52109. 753924 is https://tracker.ceph.com/issues/71506. They need to be seperated out from being grouped together and matched to the individual trackers.
+    summary: Job 754063 failed because grafana.a never started (grafana-apiserver rejected 'localhost' as an invalid IP address). Its curl polls say 'Connection refused' on port 3000, which is TR 52109's own title. The tool put it in TR 71506 because 52109's dashboard-error exclude pushed it there.
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_22.04 agent/on mon_election/classic task/test_cephadm}
+    reason: 'Command failed (workunit test cephadm/test_cephadm.sh) on trial001 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=d3720a1bac74ad93ba22e09cd5801adcbe8bb4f8 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_cephadm.sh'''
+  '753929':
+    problem: '79946'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: I see nothing about handle_auth_bad_method in the logs; this is the analyst''s answer, not theirs'
+    summary: 'Right: this is the mon-log form of TR 79946, reached through ticket 81913, which duplicates it. The mons did not know client.0 after rebuild_mondb, and the 79946 ticket''s mgr handle_auth_bad_method error is absent here.'
+    status: fail
+    description: rados/singleton/{all/rebuild-mondb mon_election/classic msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{avl} base mem$/{low} onode-segment$/{none} write$/{v1/{compr$/{no$/{no}} v1}}}} rados supported-random-distro$/{rocky_10}}
+    reason: 'Command failed on trial022 with status 1: "/bin/sh -c ''adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage rados --no-log-to-stderr --name=client.0 --pool=unique_pool_1 bench --concurrent-ios=16 --object-size=65536 --block-size=65536 30 write''"'
+  '754078':
+    problem: '77248'
+    by: a reviewer
+    why: Looks like https://tracker.ceph.com/issues/77248
+    summary: cephadm/test_repos.sh failed on Ubuntu 24.04 (noble) because debian-quincy has no Release file on download.ceph.com
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_24.04 agent/off mon_election/connectivity task/test_cephadm_repos}
+    reason: 'Command failed (workunit test cephadm/test_repos.sh) on trial008 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=d3720a1bac74ad93ba22e09cd5801adcbe8bb4f8 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_repos.sh'''

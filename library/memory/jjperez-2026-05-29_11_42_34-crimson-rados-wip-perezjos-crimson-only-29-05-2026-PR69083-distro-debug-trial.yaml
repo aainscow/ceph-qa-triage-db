@@ -1,0 +1,52 @@
+jobs:
+  cluster-log/health | WRN SLOW_OPS:
+    '76469':
+    - '246742'
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving sourceforge.net (sourceforge.net)... failed: Name or service not known.'
+  : '76927':
+    - '246704'
+  'command/timed-out | ceph osd dump: timed out':
+    '75957':
+    - '246673'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '246633'
+  'hung/command | rados: tar c -f - -C /var/log/ceph -- .':
+    '76469':
+    - '246795'
+  'timeout/slow-ops | snap_trimming: slow ops':
+    '76469':
+    - '246681'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '246651'
+    - '246703'
+    - '246759'
+    - '246789'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75957':
+    - '246737'
+normalisation: 1
+run: jjperez-2026-05-29_11:42:34-crimson-rados-wip-perezjos-crimson-only-29-05-2026-PR69083-distro-debug-trial
+signatures:
+  cluster-log/health | WRN SLOW_OPS:
+    '76469': 1
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving sourceforge.net (sourceforge.net)... failed: Name or service not known.'
+  : '76927': 1
+  'command/timed-out | ceph osd dump: timed out':
+    '75957': 1
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'hung/command | rados: tar c -f - -C /var/log/ceph -- .':
+    '76469': 1
+  'timeout/slow-ops | snap_trimming: slow ops':
+    '76469': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 4
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75957': 1
+titles:
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'

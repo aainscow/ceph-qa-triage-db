@@ -1,0 +1,48 @@
+id: "84440"
+tracker: https://tracker.ceph.com/issues/84440
+title: "crimson/osd: SIGSEGV in SnapMapper::add_oid() when an EC shard receives a clone push: PG::on_local_recover() drops the future, so PGRecovery::on_local_recover() uses a freed ObjectRecoveryInfo and Transaction"
+kind: product
+tree: crash/signal/no-backtrace/crimson-clone-push-snap-mapper-garbled-oid
+facts:
+  function: '^PGRecovery::on_local_recover$'
+notes: |
+  On an EC pool, a crimson OSD that receives an MOSDPGPush of a clone, to recover its shard,
+  faults with SIGSEGV in SnapMapper::add_oid. ECCommon::RecoveryBackend::handle_recovery_push
+  calls crimson's PG::on_local_recover (the ECListener hook), which discards the future of
+  PGRecovery::on_local_recover (std::ignore). That runs in a seastar thread
+  (interruptor::async) and holds the push's ObjectRecoveryInfo and the RecoveryMessages
+  transaction by reference. For a clone it calls SnapMapper::remove_oid, whose omap read
+  yields; meanwhile ECRecoveryBackend::handle_push commits the transaction, replies and
+  returns, and the message is freed. When the thread resumes, add_oid reads the freed
+  recovery_info.soid and clone_snaps, and writes into the destroyed transaction.
+  The OSD's debug log shows it on one shard, within about a hundred lines:
+  'PGRecovery::on_local_recover: 3:843bc543:::trial03333983-30:b', then 'snap_mapper [...]
+  remove_oid 3:843bc543:::trial03333983-30:b' with the right name (remove_oid got the object
+  by value), then 'snap_mapper add_oid 3:843bc543::: 5%00%00%10`%00%0033983-30:b
+  9,a,601000345b00' and set_snaps with the same garbage: the name's first 8 bytes are a
+  seastar free-list pointer (NUL bytes, escaped %00), and a snap is a heap address. Then
+  'Aborting Got SIGSEGV on shard N - Stopping all shards'. The backtrace has
+  SnapMapper::clear_snaps < set_snaps < add_oid under a frame 0 that is mis-symbolized
+  (ECBackend::getxattr on one OSD, pg_missing_set::rmissing_erase on another): do not match
+  on it.
+  A crimson OSD writes its crash only to its own log, so teuthology.log shows only the
+  watchdog's reports, its bark and the core files. The tree follows the core that teuthology
+  names to crash/signal/no-backtrace. That node's crimson-clone-push-snap-mapper-garbled-oid
+  branch reads that OSD's own log, and that of the first OSD the watchdog reported dead. It
+  looks for a SIGSEGV timed before the job failed, then, before it on the same shard, an
+  add_oid or set_snaps line with a garbled name or snap, then before that the
+  on_local_recover line of the same object (pool, hash and snap). It gives the fact
+  function=PGRecovery::on_local_recover, which this record matches.
+  In job 844843 (rados/thrash-erasure-code-big, isa k=6 m=3 with ec_optimizations off, 12
+  crimson OSDs on BlueStore, rados-default workload with snapshots), recovery ran after the
+  thrasher marked osd.4 and osd.1 out. osd.8 (PG 3.1s6, clone trial03333983-30:b) faulted at
+  05:14:42,979, and osd.6 (PG 3.3s4, clone trial03333983-38:2) 1 ms later. The watchdog
+  reported both failed at 05:14:50 and barked at 05:19:55; the failure reason names osd.8.
+  osd.3's SIGABRT a second later was never reported by the watchdog.
+  Not 84439: that is handle_rep_read_op walking a freed extent list, with garbage
+  maybe_chunked_read extents and no snap_mapper lines. Not 74203: no OSD log here has the
+  enter_maybe_sync stage.core assert. The tracker is New, and no fix is known.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844843
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844843, as Claude Code for aainscow, as the reviewer said"

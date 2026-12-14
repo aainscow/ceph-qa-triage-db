@@ -1,0 +1,29 @@
+run: skanta-2026-11-22_06:55:25-rados-wip-bharath24-testing-20261121.060642-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '782877':
+    tree: other/cbt-cpu-cycles-not-supported
+  '782961':
+    tree: crash/assert/specific/shard-reset-without-backfill-target
+    facts:
+      task: full_sequential
+      source: osd/PrimaryLogPG.cc
+      line: '618'
+      message: FAILED ceph_assert(is_backfill_target(peer))
+      function: virtual bool PrimaryLogPG::should_send_op(pg_shard_t, const hobject_t&)
+      frames: ECCommon::RMWPipeline::cache_ready(ECCommon::RMWPipeline::Op&) < ECExtentCache::cache_maybe_ready() < ECBackend::submit_transaction(hobject_t const&, object_stat_sum_t const&, eversion_t const&, std::unique_ptr<PGTransaction, std::default_delete<PGTransaction> >&&, eversion_t const&, eversion_t const&, std::vector<pg_log_entry_t, std::allocator<pg_log_entry_t> >&&, std::optional<pg_hit_set_history_t>&, Context*, unsigned long, osd_reqid_t, boost::intrusive_ptr<OpRequest>)
+      daemon: osd.8
+      daemon_type: osd
+      host: trial033
+      top: ECCommon::RMWPipeline::cache_ready < ECExtentCache::cache_maybe_ready < ECBackend::submit_transaction < ECSwitch::submit_transaction < PrimaryLogPG::issue_repop
+      function_name: PrimaryLogPG::should_send_op
+      caller: ECCommon::RMWPipeline::cache_ready
+      pg: 7.as10
+      peer: osd.6(0)
+  '783138':
+    tree: cluster-log/message/laggy-socket-failures
+    facts:
+      task: ''
+      level: WRN
+      message: PG 2.9 marked LAGGY; acting [1,4,0]
+      reporter: osd.1

@@ -1,0 +1,43 @@
+jobs:
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '305979'
+    - '306033'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75957':
+    - '305915'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957':
+    - '305892'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '77652':
+    - '305970'
+    - '305998'
+    - '306028'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '305899'
+    - '305957'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629':
+    - '306015'
+normalisation: 1
+run: jjperez-2026-06-22_14:33:06-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69520-distro-debug-trial
+signatures:
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 2
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75957': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957': 1
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '77652': 3
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629': 1
+titles:
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '
+  '77652': 'Crimson: possible regression in test rados/test.sh?'

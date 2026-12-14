@@ -1,0 +1,19 @@
+run: yuriw-2026-10-30_15:01:41-rados-wip-yuri16-testing-20261026.172747-main-distro-default-trial
+jobs:
+  '694771':
+    problem: null
+    by: a reviewer
+    why: this is a new problem, no existing tracker
+    summary: 'PR #61202 caused ceph-mgr to crash at Mgr.cc:494'
+    pr: 'PR #61202'
+    status: fail
+    description: rados/standalone/{supported-random-distro/{centos_9.stream} workloads/osd}
+    reason: 'Command failed (workunit test osd/divergent-priors.sh) on trial113 with status 124: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=9ab9989a1208b96df39693242a32b666d758438a TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/standalone/osd/divergent-priors.sh'''
+  '694973':
+    problem: '70669'
+    by: a reviewer
+    why: or 81857 possibly 70669 or 81857
+    summary: Tool placed job in 75358, but should be 70669 (older, actively-used issue for same dashboard port reset failure)
+    status: fail
+    description: rados/dashboard/{0-single-container-host debug/mgr mon_election/classic random-objectstore$/{bluestore-comp-lz4} tasks/dashboard}
+    reason: 'Test failure: test_list_enabled_module (tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module)'

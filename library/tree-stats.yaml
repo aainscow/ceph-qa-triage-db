@@ -1,0 +1,1383 @@
+# For each path of the tree: the jobs of the answered runs that went through
+# it, ended at it, and conclusively; the last run one did; the issues people
+# placed those ending there in, and its signatures placed in more than one
+# (mixed). From qa_triage remember: breadth.STATS.
+? ''
+: conclusive: 0
+  ended: 294
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 13805
+cluster-log:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 2810
+cluster-log/health:
+  conclusive: 945
+  ended: 945
+  issues: 31
+  last: '2026-11-19'
+  mixed: 7
+  through: 1237
+cluster-log/health/cephadm-failed-daemon-transient:
+  conclusive: 141
+  ended: 141
+  issues: 5
+  last: '2026-10-07'
+  mixed: 1
+  through: 141
+cluster-log/health/cephadm-refresh-failed-transient:
+  conclusive: 3
+  ended: 3
+  issues: 1
+  last: '2026-06-11'
+  mixed: 0
+  through: 3
+cluster-log/health/cephadm-stray-daemon-transient:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-01-28'
+  mixed: 0
+  through: 9
+cluster-log/health/dead-ping-not-retried:
+  conclusive: 12
+  ended: 12
+  issues: 2
+  last: '2026-10-16'
+  mixed: 1
+  through: 12
+cluster-log/health/discard-queue-overload:
+  conclusive: 13
+  ended: 13
+  issues: 2
+  last: '2026-10-12'
+  mixed: 1
+  through: 13
+cluster-log/health/max-mds-above-mds-count:
+  conclusive: 4
+  ended: 4
+  issues: 0
+  last: '2026-09-03'
+  mixed: 0
+  through: 4
+cluster-log/health/mon-restart-reconnect-delay:
+  conclusive: 101
+  ended: 101
+  issues: 1
+  last: '2026-08-24'
+  mixed: 0
+  through: 101
+cluster-log/health/radosbench-populate-overfill:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-10-23'
+  mixed: 0
+  through: 9
+cluster-log/message:
+  conclusive: 1098
+  ended: 1098
+  issues: 44
+  last: '2026-11-26'
+  mixed: 8
+  through: 1366
+cluster-log/message/backfill-reject-injected:
+  conclusive: 32
+  ended: 32
+  issues: 1
+  last: '2026-10-18'
+  mixed: 0
+  through: 32
+cluster-log/message/laggy-socket-failures:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-11-15'
+  mixed: 0
+  through: 9
+cluster-log/message/mgr-session-evicted:
+  conclusive: 118
+  ended: 118
+  issues: 3
+  last: '2026-06-10'
+  mixed: 1
+  through: 118
+cluster-log/message/out-of-order-full:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-10-16'
+  mixed: 0
+  through: 2
+cluster-log/message/pg-not-ready-to-merge:
+  conclusive: 105
+  ended: 105
+  issues: 1
+  last: '2026-07-13'
+  mixed: 0
+  through: 105
+cluster-log/message/radosbench-populate-failsafe-full:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-10-16'
+  mixed: 0
+  through: 2
+cluster-log/other:
+  conclusive: 0
+  ended: 12
+  issues: 0
+  last: '2026-07-08'
+  mixed: 0
+  through: 207
+cluster-log/other/cephadm-pull-copy-from-source:
+  conclusive: 7
+  ended: 7
+  issues: 2
+  last: '2026-06-27'
+  mixed: 1
+  through: 7
+cluster-log/other/cephadm-pull-manifest-not-found:
+  conclusive: 46
+  ended: 46
+  issues: 1
+  last: '2026-07-08'
+  mixed: 0
+  through: 46
+cluster-log/other/cephadm-pull-manifest-unknown:
+  conclusive: 142
+  ended: 142
+  issues: 3
+  last: '2026-06-24'
+  mixed: 1
+  through: 142
+command:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-15'
+  mixed: 0
+  through: 1674
+command/error:
+  conclusive: 462
+  ended: 462
+  issues: 25
+  last: '2026-11-13'
+  mixed: 4
+  through: 594
+command/error/authtool-type2-key:
+  conclusive: 50
+  ended: 50
+  issues: 2
+  last: '2026-10-23'
+  mixed: 1
+  through: 50
+command/error/jerasure-invalid-technique:
+  conclusive: 4
+  ended: 4
+  issues: 0
+  last: '2026-10-12'
+  mixed: 0
+  through: 4
+command/error/mgr-modules-not-loaded:
+  conclusive: 56
+  ended: 56
+  issues: 1
+  last: '2026-03-17'
+  mixed: 0
+  through: 56
+command/error/runc-mountpoint-moved:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-08-26'
+  mixed: 0
+  through: 1
+command/error/upgraded-daemon-keyring-malformed:
+  conclusive: 13
+  ended: 13
+  issues: 1
+  last: '2026-08-20'
+  mixed: 0
+  through: 13
+command/error/zap-device-missing:
+  conclusive: 8
+  ended: 8
+  issues: 1
+  last: '2026-06-15'
+  mixed: 0
+  through: 8
+command/not-found:
+  conclusive: 19
+  ended: 19
+  issues: 1
+  last: '2026-10-23'
+  mixed: 0
+  through: 19
+command/timed-out:
+  conclusive: 53
+  ended: 53
+  issues: 16
+  last: '2026-10-18'
+  mixed: 3
+  through: 59
+command/timed-out/thrasher-min-size-pgs-not-active:
+  conclusive: 6
+  ended: 6
+  issues: 1
+  last: '2026-08-24'
+  mixed: 0
+  through: 6
+command/unexplained:
+  conclusive: 0
+  ended: 489
+  issues: 19
+  last: '2026-11-15'
+  mixed: 4
+  through: 922
+command/unexplained/cbt-perf-keyerror-pid:
+  conclusive: 191
+  ended: 191
+  issues: 1
+  last: '2026-10-07'
+  mixed: 0
+  through: 191
+command/unexplained/crush-location-json-mismatch:
+  conclusive: 159
+  ended: 159
+  issues: 1
+  last: '2026-10-19'
+  mixed: 0
+  through: 159
+command/unexplained/download-cephadm-failed:
+  conclusive: 7
+  ended: 7
+  issues: 1
+  last: '2026-06-27'
+  mixed: 0
+  through: 7
+command/unexplained/git-clone-ci-dns-fallback-missing-tree:
+  conclusive: 11
+  ended: 11
+  issues: 2
+  last: '2026-07-13'
+  mixed: 1
+  through: 11
+command/unexplained/git-clone-dns-both-failed:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-06-02'
+  mixed: 0
+  through: 2
+command/unexplained/host-rm-crush-bucket-not-empty:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-09-17'
+  mixed: 0
+  through: 2
+command/unexplained/mgr-modules-not-loaded-upgrade-status:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-04-10'
+  mixed: 0
+  through: 1
+command/unexplained/not-found:
+  conclusive: 19
+  ended: 19
+  issues: 1
+  last: '2026-10-19'
+  mixed: 0
+  through: 19
+command/unexplained/prometheus-module-inactive:
+  conclusive: 39
+  ended: 39
+  issues: 2
+  last: '2026-03-04'
+  mixed: 1
+  through: 39
+command/unexplained/radosbench-undersized-peered:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-09-30'
+  mixed: 0
+  through: 1
+command/unexplained/registry-pull-failed:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-04-21'
+  mixed: 0
+  through: 1
+command/unnamed:
+  conclusive: 0
+  ended: 80
+  issues: 2
+  last: '2026-10-15'
+  mixed: 0
+  through: 80
+crash:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 1329
+crash/abort:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-18'
+  mixed: 0
+  through: 30
+crash/abort/bluestore-error:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-07-17'
+  mixed: 0
+  through: 2
+crash/abort/bluestore-error/error-2:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-07-17'
+  mixed: 0
+  through: 2
+crash/abort/generic:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-18'
+  mixed: 0
+  through: 14
+crash/abort/generic/error:
+  conclusive: 0
+  ended: 4
+  issues: 1
+  last: '2026-10-18'
+  mixed: 0
+  through: 4
+crash/abort/generic/unexplained:
+  conclusive: 0
+  ended: 10
+  issues: 1
+  last: '2026-10-06'
+  mixed: 0
+  through: 10
+crash/abort/specific:
+  conclusive: 10
+  ended: 10
+  issues: 3
+  last: '2026-09-20'
+  mixed: 0
+  through: 14
+crash/abort/specific/cls-2pc-queue-concurrent-op-order:
+  conclusive: 2
+  ended: 2
+  issues: 0
+  last: '2026-09-20'
+  mixed: 0
+  through: 2
+crash/abort/specific/manifest-recovery-out-of-order-op:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-06-05'
+  mixed: 0
+  through: 2
+crash/assert:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-22'
+  mixed: 0
+  through: 105
+crash/assert/generic:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-08-06'
+  mixed: 0
+  through: 7
+crash/assert/generic/unexplained:
+  conclusive: 0
+  ended: 7
+  issues: 1
+  last: '2026-08-06'
+  mixed: 0
+  through: 7
+crash/assert/specific:
+  conclusive: 95
+  ended: 95
+  issues: 16
+  last: '2026-11-22'
+  mixed: 3
+  through: 98
+crash/assert/specific/coroutine-obc-leak-on-interval-change:
+  conclusive: 1
+  ended: 1
+  issues: 0
+  last: '2026-09-03'
+  mixed: 0
+  through: 1
+crash/assert/specific/replica-ec-checksum-async-read:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-11-19'
+  mixed: 0
+  through: 2
+crash/client:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 796
+crash/client/ceph:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-09-26'
+  mixed: 0
+  through: 51
+crash/client/ceph/ping-monitor-abort:
+  conclusive: 50
+  ended: 50
+  issues: 3
+  last: '2026-09-26'
+  mixed: 1
+  through: 50
+crash/client/ceph_test_rados:
+  conclusive: 10
+  ended: 10
+  issues: 3
+  last: '2026-10-14'
+  mixed: 0
+  through: 18
+crash/client/ceph_test_rados/dispatch-delay-op-timeout:
+  conclusive: 8
+  ended: 8
+  issues: 3
+  last: '2026-10-14'
+  mixed: 0
+  through: 8
+crash/client/ceph_test_rados_api_omap_pp:
+  conclusive: 12
+  ended: 12
+  issues: 1
+  last: '2026-09-05'
+  mixed: 0
+  through: 12
+crash/client/ceph_test_rados_api_snapshots_pp:
+  conclusive: 2
+  ended: 2
+  issues: 2
+  last: '2026-10-22'
+  mixed: 1
+  through: 2
+crash/client/unexplained:
+  conclusive: 0
+  ended: 48
+  issues: 5
+  last: '2026-10-07'
+  mixed: 1
+  through: 61
+crash/client/unexplained/dispatch-delay-op-timeout:
+  conclusive: 2
+  ended: 2
+  issues: 2
+  last: '2026-10-03'
+  mixed: 0
+  through: 2
+crash/client/unexplained/gtest-failure-did-bind:
+  conclusive: 1
+  ended: 1
+  issues: 0
+  last: '2026-01-23'
+  mixed: 0
+  through: 1
+crash/client/unexplained/old-client-aes256k-keyring:
+  conclusive: 10
+  ended: 10
+  issues: 0
+  last: '2026-10-07'
+  mixed: 0
+  through: 10
+crash/client/unnamed:
+  conclusive: 0
+  ended: 57
+  issues: 11
+  last: '2026-11-26'
+  mixed: 1
+  through: 652
+crash/client/unnamed/ceph-bluestore-tool-avl-assert:
+  conclusive: 4
+  ended: 4
+  issues: 1
+  last: '2026-08-13'
+  mixed: 0
+  through: 4
+crash/client/unnamed/ceph-bluestore-tool-avl-inconsistent-tree:
+  conclusive: 5
+  ended: 5
+  issues: 1
+  last: '2026-06-27'
+  mixed: 0
+  through: 5
+crash/client/unnamed/ceph-bluestore-tool-vselector-sub-usage-assert:
+  conclusive: 5
+  ended: 5
+  issues: 1
+  last: '2026-02-21'
+  mixed: 0
+  through: 5
+crash/client/unnamed/ceph-cli-crush-rm-core:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-07-22'
+  mixed: 0
+  through: 1
+crash/client/unnamed/ceph-kvstore-tool-close-db-segfault:
+  conclusive: 580
+  ended: 580
+  issues: 3
+  last: '2026-07-26'
+  mixed: 1
+  through: 580
+crash/signal:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-22'
+  mixed: 0
+  through: 398
+crash/signal/backtrace:
+  conclusive: 0
+  ended: 84
+  issues: 5
+  last: '2026-10-19'
+  mixed: 1
+  through: 84
+crash/signal/no-backtrace:
+  conclusive: 0
+  ended: 312
+  issues: 41
+  last: '2026-10-22'
+  mixed: 1
+  through: 314
+crash/signal/no-backtrace/fixed-kv-btree-key-mismatch:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-08-03'
+  mixed: 0
+  through: 1
+crash/signal/no-backtrace/iohandler-send-segfault:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-10-19'
+  mixed: 0
+  through: 1
+hung:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-23'
+  mixed: 0
+  through: 772
+hung/command:
+  conclusive: 0
+  ended: 402
+  issues: 29
+  last: '2026-10-23'
+  mixed: 6
+  through: 723
+hung/command/apt-update-stalled:
+  conclusive: 13
+  ended: 13
+  issues: 2
+  last: '2026-08-04'
+  mixed: 0
+  through: 13
+hung/command/ceph-daemon-config-set-hang:
+  conclusive: 27
+  ended: 27
+  issues: 2
+  last: '2026-07-30'
+  mixed: 1
+  through: 27
+hung/command/cephadm-rm-cluster:
+  conclusive: 119
+  ended: 119
+  issues: 3
+  last: '2026-10-23'
+  mixed: 1
+  through: 119
+hung/command/dispatch-delay-queued-for-pg:
+  conclusive: 22
+  ended: 22
+  issues: 7
+  last: '2026-09-25'
+  mixed: 3
+  through: 22
+hung/command/host-drain-osd-not-scheduled:
+  conclusive: 9
+  ended: 9
+  issues: 2
+  last: '2026-09-14'
+  mixed: 1
+  through: 9
+hung/command/objectstore-synthetic-csum-hang:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-09-12'
+  mixed: 0
+  through: 1
+hung/command/osd-down-never-returned:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-08-25'
+  mixed: 0
+  through: 1
+hung/command/osd-start-limit-hit:
+  conclusive: 106
+  ended: 106
+  issues: 2
+  last: '2026-10-14'
+  mixed: 1
+  through: 106
+hung/command/thrasher-min-size-pgs-not-active:
+  conclusive: 14
+  ended: 14
+  issues: 2
+  last: '2026-10-16'
+  mixed: 0
+  through: 14
+hung/command/workunit-clone-git-ceph-com-504:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-03-06'
+  mixed: 0
+  through: 9
+hung/test:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-10-23'
+  mixed: 0
+  through: 49
+hung/test/rados-api-tests-valgrind-slowdown:
+  conclusive: 48
+  ended: 48
+  issues: 2
+  last: '2026-10-23'
+  mixed: 3
+  through: 48
+infra:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 1770
+infra/ansible:
+  conclusive: 50
+  ended: 50
+  issues: 2
+  last: '2026-10-03'
+  mixed: 1
+  through: 50
+infra/build:
+  conclusive: 104
+  ended: 104
+  issues: 7
+  last: '2026-11-26'
+  mixed: 1
+  through: 104
+infra/container-image:
+  conclusive: 248
+  ended: 248
+  issues: 0
+  last: '2026-06-29'
+  mixed: 0
+  through: 248
+infra/other:
+  conclusive: 494
+  ended: 494
+  issues: 21
+  last: '2026-10-19'
+  mixed: 3
+  through: 1059
+infra/other/ansible-disk-check-trial114:
+  conclusive: 4
+  ended: 4
+  issues: 1
+  last: '2026-09-24'
+  mixed: 0
+  through: 4
+infra/other/chacra-dns-failure:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-06-04'
+  mixed: 0
+  through: 1
+infra/other/chacra-http-error:
+  conclusive: 113
+  ended: 113
+  issues: 3
+  last: '2026-09-28'
+  mixed: 0
+  through: 113
+infra/other/dpkg-file-conflict:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-08-06'
+  mixed: 0
+  through: 9
+infra/other/kernel-reconnect-timeout:
+  conclusive: 66
+  ended: 66
+  issues: 3
+  last: '2026-09-25'
+  mixed: 1
+  through: 66
+infra/other/kernel-version-mismatch:
+  conclusive: 4
+  ended: 4
+  issues: 1
+  last: '2026-09-24'
+  mixed: 0
+  through: 4
+infra/other/nvme-cli-host-identity:
+  conclusive: 242
+  ended: 242
+  issues: 2
+  last: '2026-10-02'
+  mixed: 0
+  through: 242
+infra/other/nvme-list-json-failed:
+  conclusive: 119
+  ended: 119
+  issues: 2
+  last: '2026-08-13'
+  mixed: 1
+  through: 119
+infra/other/rocksdb-error-handler:
+  conclusive: 7
+  ended: 7
+  issues: 1
+  last: '2026-04-01'
+  mixed: 0
+  through: 7
+infra/packages:
+  conclusive: 228
+  ended: 228
+  issues: 5
+  last: '2026-10-03'
+  mixed: 1
+  through: 306
+infra/packages/appstream-mirror-404:
+  conclusive: 28
+  ended: 28
+  issues: 1
+  last: '2026-10-03'
+  mixed: 0
+  through: 28
+infra/packages/epel-mirror-404:
+  conclusive: 44
+  ended: 44
+  issues: 1
+  last: '2026-08-19'
+  mixed: 0
+  through: 44
+infra/packages/machine-shared:
+  conclusive: 6
+  ended: 6
+  issues: 1
+  last: '2026-09-08'
+  mixed: 0
+  through: 6
+infra/ssh:
+  conclusive: 3
+  ended: 3
+  issues: 1
+  last: '2026-07-12'
+  mixed: 0
+  through: 3
+other:
+  conclusive: 0
+  ended: 349
+  issues: 5
+  last: '2026-11-26'
+  mixed: 1
+  through: 423
+other/backfill-toofull-not-backfilling:
+  conclusive: 4
+  ended: 4
+  issues: 2
+  last: '2026-10-16'
+  mixed: 1
+  through: 4
+other/cbt-cpu-cycles-not-supported:
+  conclusive: 21
+  ended: 21
+  issues: 1
+  last: '2026-11-26'
+  mixed: 0
+  through: 21
+other/chacra-build-not-ready:
+  conclusive: 4
+  ended: 4
+  issues: 1
+  last: '2026-09-03'
+  mixed: 0
+  through: 4
+other/ec-inconsistent-hinfo-assert:
+  conclusive: 6
+  ended: 6
+  issues: 1
+  last: '2026-04-06'
+  mixed: 0
+  through: 6
+other/injected-leak-suppressed:
+  conclusive: 22
+  ended: 22
+  issues: 1
+  last: '2026-08-04'
+  mixed: 0
+  through: 22
+other/osd-recovery-incomplete-assert:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-08-08'
+  mixed: 0
+  through: 2
+other/saw-valgrind-issues:
+  conclusive: 15
+  ended: 15
+  issues: 1
+  last: '2026-01-28'
+  mixed: 0
+  through: 15
+test:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 764
+test/unexplained:
+  conclusive: 0
+  ended: 2
+  issues: 1
+  last: '2026-06-17'
+  mixed: 0
+  through: 4
+test/unexplained/daemon-stop-ssh-lost:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-02-06'
+  mixed: 0
+  through: 1
+test/unexplained/ssh-connection-lost:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-06-04'
+  mixed: 0
+  through: 1
+test/unittest:
+  conclusive: 251
+  ended: 251
+  issues: 18
+  last: '2026-11-26'
+  mixed: 4
+  through: 760
+test/unittest/dashboard-port-reset:
+  conclusive: 497
+  ended: 497
+  issues: 9
+  last: '2026-11-22'
+  mixed: 1
+  through: 497
+test/unittest/disable-stretch-mode-replay:
+  conclusive: 6
+  ended: 6
+  issues: 2
+  last: '2026-11-15'
+  mixed: 1
+  through: 6
+test/unittest/health-history-timeout:
+  conclusive: 6
+  ended: 6
+  issues: 1
+  last: '2026-06-10'
+  mixed: 0
+  through: 6
+timeout:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-19'
+  mixed: 0
+  through: 1077
+timeout/admin-socket:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-18'
+  mixed: 0
+  through: 51
+timeout/admin-socket/osd-init-deadlock:
+  conclusive: 51
+  ended: 51
+  issues: 1
+  last: '2026-10-18'
+  mixed: 0
+  through: 51
+timeout/slow-ops:
+  conclusive: 0
+  ended: 82
+  issues: 17
+  last: '2026-11-15'
+  mixed: 3
+  through: 227
+timeout/slow-ops/no-recovery-progress:
+  conclusive: 141
+  ended: 141
+  issues: 7
+  last: '2026-10-17'
+  mixed: 1
+  through: 141
+timeout/slow-ops/osd-auth-failure:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-09-20'
+  mixed: 0
+  through: 2
+timeout/slow-ops/slow-ping-time:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-06-12'
+  mixed: 0
+  through: 2
+timeout/unexplained:
+  conclusive: 0
+  ended: 681
+  issues: 40
+  last: '2026-11-19'
+  mixed: 7
+  through: 799
+timeout/unexplained/host-config-key-missing:
+  conclusive: 7
+  ended: 7
+  issues: 1
+  last: '2026-08-13'
+  mixed: 0
+  through: 7
+timeout/unexplained/osds-not-deployed:
+  conclusive: 61
+  ended: 61
+  issues: 6
+  last: '2026-07-12'
+  mixed: 1
+  through: 61
+timeout/unexplained/registry-pull-failed:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-04-21'
+  mixed: 0
+  through: 1
+timeout/unexplained/thrasher-min-size-list-remove:
+  conclusive: 6
+  ended: 6
+  issues: 2
+  last: '2026-08-26'
+  mixed: 1
+  through: 6
+timeout/unexplained/thrasher-min-size-pgs-not-active:
+  conclusive: 5
+  ended: 5
+  issues: 1
+  last: '2026-11-19'
+  mixed: 0
+  through: 5
+timeout/unexplained/thrasher-wait-for-clean-pg-down:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-06-19'
+  mixed: 0
+  through: 1
+timeout/unexplained/thrasher-wait-for-recovery-failed:
+  conclusive: 37
+  ended: 37
+  issues: 5
+  last: '2026-10-06'
+  mixed: 2
+  through: 37
+valgrind:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 288
+valgrind/InvalidRead:
+  conclusive: 8
+  ended: 8
+  issues: 1
+  last: '2026-08-24'
+  mixed: 0
+  through: 8
+valgrind/Leak_PossiblyLost:
+  conclusive: 13
+  ended: 13
+  issues: 0
+  last: '2026-08-11'
+  mixed: 0
+  through: 14
+valgrind/Leak_PossiblyLost/ec-call-coroutine-stack:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-08-11'
+  mixed: 0
+  through: 1
+valgrind/Leak_StillReachable:
+  conclusive: 10
+  ended: 10
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 220
+valgrind/Leak_StillReachable/glibc-dlopen-static-init:
+  conclusive: 3
+  ended: 3
+  issues: 1
+  last: '2026-08-10'
+  mixed: 0
+  through: 3
+valgrind/Leak_StillReachable/openssl-evp-cipher-fetch:
+  conclusive: 179
+  ended: 179
+  issues: 1
+  last: '2026-10-23'
+  mixed: 0
+  through: 179
+valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 15
+valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed:
+  conclusive: 15
+  ended: 15
+  issues: 2
+  last: '2026-11-26'
+  mixed: 1
+  through: 15
+valgrind/Leak_StillReachable/rocksdb-error-handler:
+  conclusive: 13
+  ended: 13
+  issues: 1
+  last: '2026-04-01'
+  mixed: 0
+  through: 13
+valgrind/MismatchedFree:
+  conclusive: 46
+  ended: 46
+  issues: 3
+  last: '2026-04-08'
+  mixed: 0
+  through: 46
+workunit:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-11-26'
+  mixed: 0
+  through: 2604
+workunit/gtest:
+  conclusive: 45
+  ended: 45
+  issues: 8
+  last: '2026-10-12'
+  mixed: 1
+  through: 61
+workunit/gtest/external-error-inject:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-09-18'
+  mixed: 0
+  through: 9
+workunit/gtest/omap-test-not-filtered:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-08-11'
+  mixed: 0
+  through: 1
+workunit/gtest/shard-bounced-direct-read:
+  conclusive: 6
+  ended: 6
+  issues: 1
+  last: '2026-10-12'
+  mixed: 0
+  through: 6
+workunit/set-e:
+  conclusive: 608
+  ended: 608
+  issues: 32
+  last: '2026-11-26'
+  mixed: 9
+  through: 726
+workunit/set-e/cephadm-release-mismatch:
+  conclusive: 42
+  ended: 42
+  issues: 1
+  last: '2026-06-08'
+  mixed: 0
+  through: 42
+workunit/set-e/fusermount-missing:
+  conclusive: 8
+  ended: 8
+  issues: 3
+  last: '2026-02-03'
+  mixed: 1
+  through: 8
+workunit/set-e/librados-build-libstdcxx-symbols-missing:
+  conclusive: 2
+  ended: 2
+  issues: 1
+  last: '2026-11-26'
+  mixed: 0
+  through: 2
+workunit/set-e/rbd-lock-mode-exclusive-transient:
+  conclusive: 6
+  ended: 6
+  issues: 1
+  last: '2026-05-07'
+  mixed: 0
+  through: 6
+workunit/set-e/test-repos-add-repo-gpg-404:
+  conclusive: 9
+  ended: 9
+  issues: 3
+  last: '2026-07-13'
+  mixed: 1
+  through: 9
+workunit/set-e/test-repos-add-repo-metadata-404:
+  conclusive: 24
+  ended: 24
+  issues: 4
+  last: '2026-10-18'
+  mixed: 1
+  through: 24
+workunit/set-e/test-repos-add-repo-shaman-http-error:
+  conclusive: 27
+  ended: 27
+  issues: 4
+  last: '2026-11-26'
+  mixed: 1
+  through: 27
+workunit/standalone:
+  conclusive: 272
+  ended: 272
+  issues: 20
+  last: '2026-11-26'
+  mixed: 5
+  through: 351
+workunit/standalone/mclock-overrides-sleep:
+  conclusive: 3
+  ended: 3
+  issues: 1
+  last: '2026-11-26'
+  mixed: 0
+  through: 3
+workunit/standalone/nvmeof-beacon-diff-count:
+  conclusive: 76
+  ended: 76
+  issues: 3
+  last: '2026-10-16'
+  mixed: 1
+  through: 76
+workunit/unexplained:
+  conclusive: 0
+  ended: 327
+  issues: 31
+  last: '2026-11-26'
+  mixed: 7
+  through: 1466
+workunit/unexplained/backfill-prio-not-in-progress:
+  conclusive: 194
+  ended: 194
+  issues: 2
+  last: '2026-10-19'
+  mixed: 2
+  through: 194
+workunit/unexplained/ceph-pg-query-hung:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-18'
+  mixed: 0
+  through: 82
+workunit/unexplained/ceph-pg-query-hung/osd-killed-pg-query-no-timeout:
+  conclusive: 82
+  ended: 82
+  issues: 4
+  last: '2026-10-18'
+  mixed: 1
+  through: 82
+workunit/unexplained/ceph-post-file-drop-unreachable:
+  conclusive: 263
+  ended: 263
+  issues: 1
+  last: '2026-07-08'
+  mixed: 0
+  through: 263
+workunit/unexplained/cephadm-module-resource-tracker-broken-pipe:
+  conclusive: 3
+  ended: 3
+  issues: 1
+  last: '2026-11-26'
+  mixed: 0
+  through: 3
+workunit/unexplained/cephtool-hang:
+  conclusive: 0
+  ended: 0
+  issues: 0
+  last: '2026-10-23'
+  mixed: 0
+  through: 58
+workunit/unexplained/cephtool-hang/bad-caps-key-left-behind:
+  conclusive: 58
+  ended: 58
+  issues: 2
+  last: '2026-10-23'
+  mixed: 1
+  through: 58
+workunit/unexplained/cephtool-mds-not-configured:
+  conclusive: 56
+  ended: 56
+  issues: 1
+  last: '2026-07-05'
+  mixed: 0
+  through: 56
+workunit/unexplained/cephtool-osd-epoch-race:
+  conclusive: 22
+  ended: 22
+  issues: 2
+  last: '2026-10-18'
+  mixed: 1
+  through: 22
+workunit/unexplained/cephtool-tmp-foo-rm-not-permitted:
+  conclusive: 31
+  ended: 31
+  issues: 1
+  last: '2026-02-26'
+  mixed: 0
+  through: 31
+workunit/unexplained/dencoder-decode-failure:
+  conclusive: 65
+  ended: 65
+  issues: 3
+  last: '2026-08-24'
+  mixed: 2
+  through: 65
+workunit/unexplained/ganesha-io-flusher-eperm:
+  conclusive: 18
+  ended: 18
+  issues: 2
+  last: '2026-04-10'
+  mixed: 1
+  through: 18
+workunit/unexplained/ganesha-nfsv3-tcp-register:
+  conclusive: 9
+  ended: 9
+  issues: 1
+  last: '2026-08-26'
+  mixed: 0
+  through: 9
+workunit/unexplained/ganesha-nfsv3-udp-register:
+  conclusive: 14
+  ended: 14
+  issues: 2
+  last: '2026-05-26'
+  mixed: 1
+  through: 14
+workunit/unexplained/grafana-invalid-ip-address:
+  conclusive: 249
+  ended: 249
+  issues: 6
+  last: '2026-10-19'
+  mixed: 1
+  through: 249
+workunit/unexplained/iscsi-gwcli-host-not-found:
+  conclusive: 18
+  ended: 18
+  issues: 1
+  last: '2026-10-18'
+  mixed: 0
+  through: 18
+workunit/unexplained/sys-getrefcount-assertion:
+  conclusive: 1
+  ended: 1
+  issues: 1
+  last: '2026-11-22'
+  mixed: 0
+  through: 1
+workunit/unexplained/test-librados-build-git-ceph-com-html:
+  conclusive: 7
+  ended: 7
+  issues: 1
+  last: '2026-07-26'
+  mixed: 0
+  through: 7
+workunit/unexplained/test-localpool-unrecognized-config-option:
+  conclusive: 4
+  ended: 4
+  issues: 1
+  last: '2026-06-17'
+  mixed: 0
+  through: 4
+workunit/unexplained/test-repos-gpg-404:
+  conclusive: 15
+  ended: 15
+  issues: 3
+  last: '2026-07-13'
+  mixed: 1
+  through: 15
+workunit/unexplained/test-repos-release-file-missing:
+  conclusive: 30
+  ended: 30
+  issues: 2
+  last: '2026-08-04'
+  mixed: 1
+  through: 30

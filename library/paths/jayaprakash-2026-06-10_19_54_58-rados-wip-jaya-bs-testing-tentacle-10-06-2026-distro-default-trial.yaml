@@ -1,0 +1,11 @@
+run: jayaprakash-2026-06-10_19:54:58-rados-wip-jaya-bs-testing-tentacle-10-06-2026-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '283795':
+    tree: workunit/set-e/test-repos-add-repo-metadata-404
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      command: tmp.*/tmp.* -v add-repo --release quincy
+      error: 'Traceback (most recent call last):'

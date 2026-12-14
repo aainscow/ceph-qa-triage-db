@@ -1,0 +1,8 @@
+run: aainscow-2026-10-30_16:11:21-rados-wip-aainscow-stretch-poolmig-qa-261030-distro-default-smithi
+code: 006ff75c878b
+jobs:
+  '696394':
+    tree: timeout/slow-ops/no-recovery-progress
+    facts:
+      task: print
+      wait: wait_for_recovery

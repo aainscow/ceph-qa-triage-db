@@ -1,0 +1,23 @@
+run: amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '702248':
+    tree: crash/signal/no-backtrace
+    facts:
+      task: workunit
+      signal: a core dump
+      frames: ''
+      daemon: osd.2
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+  '702390':
+    tree: crash/signal/no-backtrace
+    facts:
+      task: full_sequential
+      signal: a core dump
+      frames: ''
+      daemon: osd.3
+      daemon_type: osd
+      host: ''
+      core: ceph-osd

@@ -1,0 +1,404 @@
+id: "84452"
+tracker: https://tracker.ceph.com/issues/84452
+title: 'qa/osd_type: the rados suite runs crimson jobs that need classic-only features (msgr v1, classic ceph-objectstore-tool, tiering, valgrind, set_recovery_delay, non-optimizable EC profiles, FUSE scrub_test, autoscale at pool create)'
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/75332
+    branch: main
+  - pr: https://github.com/ceph/ceph/pull/75340
+    branch: main
+  - pr: https://github.com/ceph/ceph/pull/75356
+    branch: main
+tree:
+  - timeout/unexplained/crimson-msgr-v1-only
+  - timeout/unexplained/crimson-classic-objectstore-tool
+  - timeout/slow-ops/crimson-classic-objectstore-tool
+  - crash/signal/no-backtrace/crimson-classic-objectstore-tool
+  - command/timed-out/crimson-classic-objectstore-tool
+  - timeout/unexplained/crimson-admin-socket-invalid-command
+  - workunit/unexplained/crimson-pool-tiering-not-supported
+  - command/unexplained/crimson-osd-under-valgrind
+  - workunit/set-e/crimson-pool-ec-optimizations-unsupported
+  - command/error/crimson-pool-ec-optimizations-unsupported
+  - command/unexplained/crimson-no-objectstore-fuse
+  - workunit/set-e/crimson-pool-autoscale-mode-not-off
+  - workunit/unexplained/crimson-pool-created-autoscale-off
+facts:
+  osd_type: '^crimson$'
+confirm:
+  - file: teuthology.log
+    pattern: 'osd_type/crimson\b'
+notes: |
+  PR 74682 (tracker 83929) added the osd_type/{classic,crimson} facet to the rados
+  subsuites, so rados jobs now run crimson OSDs with facets that need features only the
+  classic OSD has. This record holds eight items of the issue: msgr v1, the thrasher's
+  classic ceph-objectstore-tool, cache tiering in a workunit, OSDs run under valgrind, an
+  admin socket command crimson does not have (set_recovery_delay), EC pools crimson
+  cannot optimize, scrub_test's objectstore FUSE mount, and a pool create that asks for, or
+  relies on, pg autoscaling. PR 75332 (open; its Fixes: line
+  names 84441) handles the first five in qa/config/crimson_osd_type.yaml: by its
+  description it drops the crimson variant of the msgr v1 jobs, of the jobs that run the
+  OSDs under valgrind (rados/verify), and of the cephtool workunit, and turns off the
+  thrasher's ceph_objectstore_tool. PR 75340 (open) replaces it with teuthology feature
+  lists ('requires' in the fragments; 'unsupported' msgr-v1, osd-valgrind, cache-tiering,
+  ... in crimson_osd_type.yaml), and needs teuthology PR 2303 deployed: without it
+  teuthology ignores the lists and these crimson jobs are scheduled as before. PR 75356
+  (open; stacked on 75332, and the PR the issue names) handles the EC item, scrub_test,
+  the tier tests of rados/test_python.sh and the pool creates with autoscaling: it drops the
+  crimson variant of the jobs whose EC profile crimson cannot optimize, of radostool, of
+  rados/basic tasks/scrub_test, and of the rados/singleton pg-autoscaler-exceed-mon-max-pg-create,
+  pg-autoscaler-exceed-mon-max-pg-size and test-noautoscale-flag jobs, and
+  makes qa/workunits/rados/test_python.sh deselect the pytest mark tier when CRIMSON_COMPAT
+  is set. So give a fixed_in only once the merged fix really stops scheduling them, or
+  running them; otherwise such jobs would be escalated as seen after the fix. All thirteen
+  tree branches set osd_type=crimson, which the facts check. The confirm checks that
+  teuthology.log shows the osd_type/crimson facet in the job's description (in the Config
+  dump at its top), the cause all eight items share: the record's checks apply to every one
+  of its paths, so they can hold only what all its items have in common. What tells each
+  item apart from other crimson failures at the same path, in particular at
+  crash/signal/no-backtrace, where many crimson OSD crashes end, is its node's own chain of
+  lines (for item 2 there: the tool's run, its superblock failure on the same host,
+  kill_osd's exception, 'OSDThrasher failed' and the bark before the failure, no daemon
+  reported dead before the exception, and no core dumped before the kill), described below.
+
+  1. msgr v1 only. qa/msgr/async-v1only.yaml sets mon_bind_msgr2: false and ms bind
+  msgr2: false, so the monmap the ceph task builds has only v1 addresses (teuthology.log:
+  'Ceph mon addresses: [('mon.a', '[v1:IP:6789]'), ...]'). crimson speaks only msgr2: its
+  MonClient's reopen_session skips every monitor. The OSD's own log says 'monc - mon.N does
+  not have an addr compatible with me' for each, then 'monc - cannot establish the
+  active_con with any mon', and it hunts again every 10 s, forever. No OSD gets its config,
+  authenticates or boots. The ceph task's wait_until_osds_up (from create_rbd_pool, or from
+  the healthy task) then counts '0 of N OSDs are up' until MaxWhileTries, 90 tries after
+  540 s. The tree finds this at timeout/unexplained/crimson-msgr-v1-only. It requires all
+  of: a crimson job; a teuthology.log monmap line with v1 and no v2 addresses; a last OSD
+  count of 0 in wait_until_osds_up before the failure; and, in the own log of the first OSD
+  the ceph task started, both monc lines, dated no later than that count. In the run of the
+  issue, 16 v1only crimson jobs failed this way; the tracker lists them all, and all are
+  examples here. The only v1only crimson job that passed (844841, rados/multimon) has no
+  OSDs.
+
+  2. The thrasher's classic ceph-objectstore-tool. OSDThrasher.kill_osd()
+  (qa/tasks/ceph_manager.py), with thrashosds' ceph_objectstore_tool on (the default),
+  runs the classic ceph-objectstore-tool on the store of the OSD it has just killed, first
+  with --op list-pgs. The tool mounts the store (BlueStore through alienstore here), then
+  reads the superblock as OSD_SUPERBLOCK_GOBJECT, with snap 0. A crimson OSD writes it as
+  OSDMeta::superblock_oid(), with CEPH_NOSNAP, so the read fails on every crimson OSD:
+  'read meta #-1:7b3f43c4:::osd_superblock:0# 0x0~0 = -2', then 'Failure to read OSD
+  superblock: (2) No such file or directory', exit status 1. kill_osd raises 'Exception:
+  ceph-objectstore-tool: exp list-pgs failure with status 1', the daemon watchdog logs
+  'OSDThrasher failed', barks, and kills every daemon. Where the job fails on the bark
+  itself ('The WatchDog barked due to Thrasher OSDThrasher threw exception
+  ceph-objectstore-tool: ...'), the tree finds this at
+  timeout/unexplained/crimson-classic-objectstore-tool (844685, and 844749 and 845326 of
+  the same run). The node requires: a crimson job; the tool's command line; its 'Failure
+  to read OSD superblock' on the same host after it; kill_osd's exception after that; then
+  'OSDThrasher failed' and the bark, all no later than the failure; and no daemon the
+  watchdog reported dead by itself before the exception. Where the cluster had slow ops
+  before the failure, the timeout node sends such a job to timeout/slow-ops instead. The
+  node there finds the same chain, with the same checks, at
+  timeout/slow-ops/crimson-classic-objectstore-tool, where the job's wait is none that its
+  other branches read (a bark on a daemon that failed, MaxWhileTries, wait_until_healthy,
+  wait_for_recovery, wait_for_clean): such as the bark on the thrasher's exception itself.
+  In 845095 (rados/thrash thrashers/careful_host workloads/redirect, whose copy_from ops
+  crimson drops without a reply, tracker 72512, so the mon raised SLOW_OPS from 07:08:44
+  on) the thrasher killed osd.3 at 07:14:51, the tool failed at 07:14:53, and the watchdog
+  barked at 07:14:57; no daemon died by itself. The slow ops would only have hung the
+  workload; the bark ended the job. There the tool's debug output on the same stderr split
+  its message: 'Failure to read OSD superblock: ' runs into a bluefs debug line, '(2) No
+  such file or directory' starts a line five lines later, and the 'read meta' line comes
+  after both; the slow-ops node reads the error from the next lines of that host.
+  Where a crimson OSD aborted first
+  (844879, 844909, 844930 of the same run, on 74203's enter_maybe_sync assert), the abort
+  is the cause, and the jobs are not placed here. Where the job instead fails later, on a
+  command that times out (status 124) because the bark killed the monitors while it waited
+  on them, the tree finds the same chain at
+  command/timed-out/crimson-classic-objectstore-tool. In 844736 the thrasher killed osd.6
+  at 04:35:12, the tool failed at 04:35:13, and the rados task's EC 'osd pool create
+  unique_pool_0 ... --num_zones 2' started at 04:35:14; mon.a queued the pool, and the
+  monitors were electing on monmap e5 when the bark (04:35:16) had them sent SIGTERM at
+  04:35:17, so no reply came and the CLI ran out its 120 s timeout. That branch requires
+  the same lines as the timeout one, and also the failed command's own start, as
+  teuthology logged it on the host the failure reason names, after the tool's run, so that
+  nothing the command waited for had gone wrong before the thrasher's failure; a command
+  that started earlier is left where it was. Where it fails later on a
+  workload's MaxWhileTries and teuthology finds cores of crimson OSDs that faulted only
+  as the bark stopped them, the root goes to crash, and crash/signal/no-backtrace finds the
+  same chain at crash/signal/no-backtrace/crimson-classic-objectstore-tool. In 844730 the
+  thrasher killed osd.7 at 04:33:46, the tool failed at 04:33:48, and the watchdog barked at
+  04:33:49. osd.6 and osd.13 logged 'Aborting Got SIGSEGV on shard 0' in their own logs at
+  04:33:56, as they were stopped, and their cores are named 1797050037.*, 04:33:57 UTC.
+  rados bench then made no progress until its 4800 s wait ran out. That branch requires
+  the same lines as the timeout one, and also no core file dumped, by its name, more than
+  10 s before the thrasher stopped the OSD the tool read. The node asks it after its other
+  checks, so a job whose OSD crashed by itself first keeps its own answer. crimson-rados
+  avoids this case with 'thrashosds: ceph_objectstore_tool: false'
+  (qa/suites/crimson-rados/thrash/thrashers/*.yaml). Tracker 84441 (Fix Under Review, PR
+  75332) is filed for exactly this item, with rados:thrash runs of 2026-12-14
+  (rfriedma-...-wip-rf-81851, xuxuehan-...-wip-osd-space-usage-aware-backfill) whose crimson
+  jobs all failed this way; it is listed under also.
+
+  3. Cache tiering in a workunit. With osd_type/crimson the ceph task sets 'osd pool
+  default crimson = True' for the mon, so every pool a workunit creates is a crimson pool.
+  The monitor (OSDMonitor::_check_become_tier) refuses to make a crimson pool part of a
+  cache tier: 'ceph osd tier add <base> <cache>' answers "Error EINVAL: pool '<cache>' is a
+  crimson pool, tiering features are not supported" (in the mon's own log:
+  'mon_command_ack([{"prefix": "osd tier add", ...}]=-22 pool '<cache>' is a crimson pool,
+  tiering features are not supported'). The tree finds this at
+  workunit/unexplained/crimson-pool-tiering-not-supported, for any workunit, in two forms,
+  and sets osd_type=crimson, since only a crimson pool draws this refusal.
+  a) A shell workunit. cephtool/test.sh (rados/singleton-bluestore all/cephtool) runs its
+  tiering tests on crimson too, although the workunit gets CRIMSON_COMPAT=1. So
+  test_tiering_1's first 'ceph osd tier add slow cache' fails, and the script exits 22
+  under set -e (844675, the job the tracker names for this item). The node requires the
+  workunit's failure with status 22, the refusal among the workunit's last 80 lines before
+  it, and no later 'Error E' line from the workunit. It names the traced command and its
+  test function.
+  b) A pytest workunit. rados/test_python.sh (rados/basic tasks/rados_python) runs
+  src/test/pybind/test_rados.py, whose TestRados.test_get_pool_base_tier (marked tier)
+  sends {"prefix":"osd tier add", "pool":"foo", "tierpool":"foo-cache"} through
+  mon_command and asserts eq(ret, 0). pytest prints only 'a = -22, b = 0' in the test's
+  FAILURES block, and the workunit exits 1 (844903, which PR 75356 names). The node requires
+  the first failed test's FAILURES block to show an 'osd tier' mon_command and, after it,
+  the -22 assertion, and the ceph task's switch of ceph-osd to ceph-osd-crimson (or the
+  mon's 'osd pool default crimson = True'); it cites the mon's own reply where a mon log
+  has it, and names pytest's later failures without explaining them. crimson-rados runs
+  test_python.sh with -m 'not (wait or tier or ec)'; PR 75356 makes the script deselect
+  tier itself under CRIMSON_COMPAT. 844903 also failed TestIoctx.test_list_ns_objects: its
+  write of 'b' to pg 25.17 (osd.6, osd.7) timed out after the 900 s 'rados osd op timeout'
+  while 5 PGs of the new pool stayed creating+peering (PG_AVAILABILITY, 05:40 to 05:54),
+  under msgr-failures/many. That is a separate crimson peering hang, with no issue yet,
+  which PR 75356 does not fix.
+  A tiering refusal inside a gtest (librados api_tier_pp) or a python task reaches other
+  paths and is not hung here yet.
+
+  4. OSDs under valgrind. rados/verify validater/valgrind runs every OSD under valgrind
+  memcheck (daemon-helper term ... valgrind ... --xml-file=/var/log/ceph/valgrind/osd.N.log
+  ... --tool=memcheck ceph-osd -f --cluster ceph -i N). With osd_type/crimson the ceph
+  task's select_osd_binary has switched ceph-osd to /usr/bin/ceph-osd-crimson
+  (update-alternatives), and that binary aborts about 0.1 s after it starts, before main.
+  The OSD's valgrind XML report (remote/<host>/log/valgrind/osd.N.log.gz) has a
+  <fatal_signal> SIGABRT whose stack, read from the bottom, is: _dl_init and call_init run
+  libp11-kit's constructor, which calls newlocale -> malloc; that malloc, and the calloc it
+  reaches through __cxa_thread_atexit, are crimson's own (obj /usr/bin/ceph-osd-crimson),
+  and crimson code under pthread_once / __pthread_once_slow then calls abort. Valgrind
+  counts 0 allocations: crimson's allocator is built into its binary, valgrind does not
+  replace it, and it fails as it initialises under valgrind. The OSD's own log has only
+  'daemon-helper: command crashed with signal 6'. Every OSD dies the same way, and the
+  ceph task's wait_until_osds_up (from create_rbd_pool) raises CommandFailedError on the
+  first OSD's valgrind command, status 1. The tree finds this at
+  command/unexplained/crimson-osd-under-valgrind. It requires: the failure reason to be an
+  OSD's valgrind command line; a <fatal_signal> in that OSD's valgrind report, with a
+  signal name and, in its stack, an allocator function (malloc, calloc, realloc, free,
+  memalign, operator new/delete) whose object is ceph-osd-crimson; and 'daemon-helper:
+  command crashed with signal N' in that OSD's own log. It sets osd_type=crimson. 845314
+  (rados/verify ... validater/valgrind) is the job the tracker names for this item. A
+  classic OSD or monitor under valgrind has no ceph-osd-crimson frame and is not placed
+  here; a crimson OSD that crashed under valgrind later, outside its allocator, is not
+  placed here either. PRs 75332 and 75340 both drop the crimson variant of rados/verify
+  validater/valgrind (75340 by the feature osd-valgrind).
+
+  5. An admin socket command crimson does not have. ceph_manager.wait_run_admin_socket()
+  (qa/tasks/ceph_manager.py) runs a command on a daemon's admin socket; while it fails it
+  logs 'waiting on admin_socket for osd-N, [<command>]', sleeps 5 s and tries again, until
+  it raises 'timed out waiting for admin_socket to appear after osd.N restart', whatever
+  the failure was. The ceph CLI says on stderr why each try failed: 'admin_socket: invalid
+  command' when the daemon's socket is up and gave its command descriptions, but has no
+  such command; 'admin_socket: exception getting command descriptions: [Errno 111]
+  Connection refused' when the daemon is not up. qa/tasks/divergent_priors2.py (and
+  divergent_priors.py and reg11184.py) wait on 'set_recovery_delay 100000', which only the
+  classic OSD has (src/osd/OSD.cc); crimson also never reads osd_recovery_delay_start, so
+  adding the command would not be enough. In 844751 (rados/singleton all/divergent_priors2,
+  osd_type/crimson) all 16 tries, 04:37:05 to 04:38:21, were answered 'invalid command',
+  and the job failed on the misleading 'timed out waiting for admin_socket to appear after
+  osd.0 restart'. The tree finds this at
+  timeout/unexplained/crimson-admin-socket-invalid-command, for any command and any crimson
+  OSD: it requires a crimson job; the give-up on an OSD no later than the failure; that
+  OSD's admin socket command line before the first wait; 'invalid command' as the CLI's
+  answer, on the same host, to the first try and to the last; and no other answer between
+  them. It sets osd_type=crimson and asok_command (set_recovery_delay here). A crimson OSD
+  that crashed, whose socket then refuses connections until the wait gives up with the same
+  message (as in jobs of 75102 and 74798), is not placed here. By its file list, PR 75340
+  drops the crimson variant of divergent_priors2 (by its ceph-objectstore-tool
+  requirement), but not that of rados/singleton all/divergent_priors, which waits on
+  set_recovery_delay too and will fail the same way on crimson.
+
+  6. EC pools crimson cannot optimize. A crimson pool's erasure coding is always optimized:
+  for a crimson pool (under osd_type/crimson the ceph task sets 'osd pool default crimson =
+  True' for the mon, so every new pool is one) OSDMonitor::prepare_new_pool() calls
+  enable_pool_ec_optimizations() and fails the create if that fails, where a classic pool
+  falls back to an unoptimized one without an error. It fails when the profile's plugin or
+  technique has no optimized support (shec, lrc, clay, and jerasure other than
+  reed_sol_van): 'Error EINVAL: ec optimizations not currently supported for pool
+  profile.'; or when the stripe_unit is not a multiple of 4096: 'Error EINVAL: stripe_unit
+  must be divisible by 4096 to enable ec optimizations'. The ec_optimizations/off facet does
+  not help: its osd_pool_default_flag_ec_optimizations false is what a classic pool obeys,
+  and a crimson pool cannot. Classic pools never draw these refusals at create.
+  a) In a workunit: rados/test_rados_tool.sh (rados/singleton all/radostool) sets profile
+  myprofile with stripe_unit=2K (plugin isa, reed_sol_van) and creates trs_pool_ec with it;
+  the monitor refuses the create and run_expect_succ dies with status 1 (845199, which PR
+  75356 names). The tree finds this at
+  workunit/set-e/crimson-pool-ec-optimizations-unsupported, for any workunit and either
+  refusal. It requires the refusal as the workunit's last error before the failure, the
+  traced 'osd pool create' it answered, and, before them, the ceph task's switch of ceph-osd
+  to ceph-osd-crimson or the mon's 'osd pool default crimson = True'. It names the pool, the
+  profile and its stripe_unit or plugin.
+  b) In a task's own pool create: the rados task (qa/tasks/rados.py, through
+  ceph_manager.create_pool_with_unique_name) creates its EC pool with the qa/erasure-code
+  profile of the job's facet. With one crimson cannot optimize (by the tracker,
+  shec-k=4-m=3-c=2: 844687 845046; lrc-k=4-m=2-l=3: 845275; jerasure technique=cauchy_good:
+  844979 845028), 'ceph osd pool create unique_pool_0 16 16 erasure <profile>' fails with
+  status 22 and the task fails with CommandFailedError. The tree finds this at
+  command/error/crimson-pool-ec-optimizations-unsupported, for any task, pool and either
+  refusal. It requires: the failed command to be an 'osd pool create' whose error is one of
+  the two refusals; the refusal on the stderr of the host the command ran on, before the
+  failure; and, before the refusal, the mon's 'osd pool default crimson: true' (in the
+  job's config, or as the ceph task writes it) or the ceph task's switch of ceph-osd to
+  ceph-osd-crimson. It sets osd_type=crimson, refused (plugin or stripe_unit), pool,
+  profile, and the plugin (with the technique or stripe_unit) of the profile's 'osd
+  erasure-code-profile set' line, and cites that line and the pool create's. In 845046
+  (rados/thrash-erasure-code ec_optimizations/off profile/shec-k=4-m=3-c=2) the rados task
+  set shec432profile (plugin=shec, k=4 m=3 c=2) at 06:41:19, and the mon refused the create
+  at 06:41:21. Its only failed daemon, osd.8, went down later: its core is named 06:41:45
+  UTC and the watchdog first saw it failed at 06:41:53, so the root sends the job to
+  command, not crash, and that crash is not the cause. A job whose crimson OSD crashed
+  before the refusal keeps its crash path and is not placed here. 845046 was first settled
+  as new on 2026-12-13, before this record existed, and re-settled as 84452 on 2026-12-14.
+  PR 75356 drops the crimson variant of the jobs whose EC profile crimson cannot optimize;
+  radostool would next hang in 'rados cppool', since crimson does not implement copy-from,
+  so a 4K stripe_unit alone would not save it.
+
+  7. scrub_test's objectstore FUSE mount. qa/tasks/scrub_test.py turns on every OSD's
+  objectstore FUSE mount ('ceph tell osd.N injectargs -- --osd-objectstore-fuse'), writes
+  data with rados bench, picks a PG, and find_victim_object() then lists the victim's
+  directory through the primary's mount, /var/lib/ceph/osd/ceph-N/fuse/<pgid>_head/all, to
+  corrupt an object's file there. Only the classic OSD has FuseStore, which mounts its store
+  at <osd data>/fuse when osd_objectstore_fuse is set. A crimson OSD accepts the injectargs
+  (each answers 0; osd.3's own log shows only the command arriving) and mounts nothing, so
+  'sudo ls /var/lib/ceph/osd/ceph-3/fuse/2.2_head/all' fails with status 2: "ls: cannot
+  access '...': No such file or directory" (844700, rados/basic tasks/scrub_test, at
+  04:21:32). The tree finds this at command/unexplained/crimson-no-objectstore-fuse, for any
+  failed command that names a path under an OSD's /var/lib/ceph/osd/<cluster>-N/fuse. It
+  requires: that path in the failure reason; 'No such file or directory' for it on the same
+  host's stderr before the failure; before that, a line that turned the FUSE mount on
+  (injectargs --osd-objectstore-fuse, a 'config set' of osd_objectstore_fuse, or a conf
+  setting of it); and the ceph task's switch of ceph-osd to ceph-osd-crimson, or else the
+  mon's 'osd pool default crimson = True'. It sets osd_type=crimson. A classic OSD whose
+  FUSE mount failed has neither crimson line and is not placed here. crimson-rados runs
+  crimson_scrub_test instead; PR 75356 drops the crimson variant of rados/basic
+  tasks/scrub_test and names 844700 and 845364.
+
+  8. A pool create that asks for, or relies on, pg autoscaling. crimson cannot change a
+  pool's pg_num or pgp_num (it neither splits nor merges PGs), so the monitor creates
+  crimson pools (under osd_type/crimson, every pool: the mon has 'osd pool default crimson =
+  True') with pg_autoscale_mode off, whatever osd_pool_default_pg_autoscale_mode says.
+  a) A create that asks for another mode is refused:
+  "Error EINVAL: crimson-osd does not support changing pg_num or pgp_num, pg_autoscale_mode
+  must be set to 'off' (--crimson specified or osd_pool_default_crimson set)", status 22.
+  mon/pg_autoscaler_exceed_mon_max_pg_create.sh (rados/singleton
+  all/pg-autoscaler-exceed-mon-max-pg-create) starts with 'ceph osd pool create bulk0
+  --bulk --size=3 --autoscale_mode=on' and dies on that refusal under set -e (845101, at
+  07:09:00; nothing failed before it). The tree finds this at
+  workunit/set-e/crimson-pool-autoscale-mode-not-off, for any workunit, pool and mode. It
+  requires: the refusal as the workunit's last error before the failure; a traced 'osd pool
+  create' as the last command traced before the refusal; no command traced after it (or
+  else, where a trap ran on exit, the workunit's status 22); and, before it, the ceph task's
+  switch of ceph-osd to ceph-osd-crimson or the mon's 'osd pool default crimson = True'. It
+  sets osd_type=crimson, pool and autoscale_mode.
+  b) A create that asks for no mode draws no error: the crimson pool is made with
+  autoscaling off, where a classic pool gets the default. mon/test_noautoscale_flag.sh
+  (rados/singleton all/test-noautoscale-flag, whose fragment sets 'osd pool default pg
+  autoscale mode: on' for the mon; the ceph task logs '[mon] osd pool default pg autoscale
+  mode = True', which overrides teuthology's own [global] osd_pool_default_pg_autoscale_mode
+  = off) sets the noautoscale flag, creates pool_a, unsets the flag (the mgr's pg_autoscaler
+  sets osd_pool_default_pg_autoscale_mode back and answers 'noautoscale is unset, all pools
+  now back to its previous mode'), creates pool_b with 'ceph osd pool create pool_b', and
+  counts the pools whose AUTOSCALE is on in 'ceph osd pool autoscale-status', expecting one,
+  pool_b. On crimson the script prints 'pool_b autoscale_mode: off', the mon's own log has
+  'queueing pool create for 2 ... autoscale_mode off last_change 16 flags
+  hashpspool,creating,crimson,supports_omap' (16 is the epoch of the create's ack, "pool
+  'pool_b' created v16"), the mgr's pg_autoscaler adds pool_b with 'autoscale False', and
+  the script fails '+ RESULT2=0', '+ test 0 -eq 1' with status 1, without printing an error
+  (845316, at 08:59:38). The tree finds this at
+  workunit/unexplained/crimson-pool-created-autoscale-off, for any workunit and pool. It
+  requires: a shell comparison (test, [ or [[) as the workunit's last traced command before
+  the failure; before it, the workunit's report of a pool's autoscale mode as off (its own
+  '<pool> autoscale_mode: off', or 'pg_autoscale_mode: off' after 'ceph osd pool get <pool>
+  pg_autoscale_mode'); the traced 'osd pool create' of that pool, without --autoscale_mode,
+  and its "pool '<pool>' created"; no 'Error E' line from the workunit after the create;
+  the noautoscale flag not set at the create (the workunit's last 'noautoscale is ...'
+  before it says unset or off, or there is none); the ceph task's '[mon]' or '[global] osd
+  pool default pg autoscale mode = True' (or on), without which every new pool is off on
+  classic OSDs too; and the ceph task's switch of ceph-osd to ceph-osd-crimson, or the mon's
+  'osd pool default crimson = True'. It cites the mon's 'queueing pool create' line for the
+  pool where the mon's log has it, and sets osd_type=crimson and pool. A classic job has
+  neither crimson line; a pool whose create asked for a mode, or that was made while
+  noautoscale was set, is not placed here.
+  PR 75356 drops the crimson variant of pg-autoscaler-exceed-mon-max-pg-create, of
+  test-noautoscale-flag (845316, which it names too) and of
+  pg-autoscaler-exceed-mon-max-pg-size, which creates its pools the same way as the first.
+  mon/pg_autoscaler.sh (pg-autoscaler, pg-autoscaler-progress-off) also asks for a mode at
+  create, but goes on after the refusal (its crimson job passed in the run of the issue): a
+  job whose script went on and failed later is not placed here, as another command ended
+  it. The same refusal in a python task's pool create would reach command/error and is not
+  hung here yet.
+
+  Nothing in the code under test is at fault: the fix is in qa.
+  Not 84451 (crimson OSD does not resend MOSDBoot after a mon session reset, also a
+  wait_until_osds_up timeout, at timeout/unexplained/crimson-osd-boot-not-resent): there
+  the OSD reached a monitor and sent a boot, and the monmap has v2 addresses. Not 84438
+  (crimson temp_mon_client stuck on one down monitor): there only the v1-only '-legacy'
+  entries are skipped, and other monitors are compatible. Not 72512 (crimson drops copy-from
+  ops without a reply), though a crimson job of this record may have its slow ops too, as
+  845095 does: a copy-from that never completes hangs the workload until the job is
+  killed, and does not make the thrasher or the watchdog fail.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844989
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844716
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844727
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844778
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844780
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844822
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844871
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844907
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844985
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845034
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845074
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845131
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845163
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845209
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845256
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845346
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844685
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844675
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845314
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844751
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845199
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844700
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844903
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845101
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845316
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844730
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844736
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845095
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845046
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844687
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844979
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845028
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845275
+also:
+  - "84441"
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844989, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844685, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844675, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845314, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844751, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845199, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844700, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844903, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845101, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845316, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844730, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844736, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845095, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845046, as Claude Code for aainscow, as the reviewer said"

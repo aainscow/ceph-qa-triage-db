@@ -1,0 +1,40 @@
+id: "75133"
+tracker: https://tracker.ceph.com/issues/75133
+title: "osd: Valgrind InvalidRead in AsyncConnection::mark_down() during MonClient destructor at shutdown"
+kind: product
+tree: valgrind/InvalidRead
+facts:
+  kind: '^InvalidRead$'
+  frames: 'AsyncConnection::mark_down\(\)'
+match:
+  reason: 'valgrind error: InvalidRead.*AsyncConnection::mark_down'
+confirm:
+  - file: teuthology.log
+    pattern: 'tasks\.ceph\.osd\.\d+\.\S+\.stderr:.*Exit program on first error'
+  - file: teuthology.log
+    pattern: 'Command failed on \S+ with status 42: .*valgrind.*ceph-osd -f'
+notes: |
+  The cause: at daemon shutdown (ceph_osd.cc main), the messenger created by
+  Messenger::create is deleted before the MonClient is destroyed. ~MonClient
+  destroys its map of MonConnection; ~MonConnection calls
+  AsyncConnection::mark_down(), which reads async_msgr->cct through
+  SubsystemMap::should_gather from the already freed messenger. Valgrind
+  reports an Invalid read of size 8, with the block freed in main and
+  allocated in Messenger::create, and with --exit-on-first-error the daemon
+  exits with status 42, failing the job when the daemons are stopped.
+  Seen mostly on tentacle and main with the valgrind validater.
+  The valgrind XML (remote/*/log/valgrind/osd.N.log.gz) is not always in the
+  archive, so the confirm checks read teuthology.log: an OSD under valgrind
+  stopped on its first error (Exit program on first error) and its
+  daemon-helper command failing with status 42. The frames in the reason
+  (AsyncConnection::mark_down) are matched by the tree's facts; the reason may
+  or may not spell out the inlined frames (should_gather, operator()), as in
+  the tracker's own example 62071.
+  Related: PR 72378 (mon/MonClient: drop the ping connection before deleting
+  its messenger, tracker 81400) may be the same family but is not confirmed
+  as the fix.
+examples:
+  - skanta-2026-07-19_00:55:49-rados-wip-bharath5-testing-2026-07-19-0500-distro-default-trial/376388
+  - yuriw-2026-02-21_00:21:18-rados-wip-yuri3-testing-2026-02-19-1610-tentacle-distro-default-trial/62071
+learned:
+- "2026-11-18 bob-analyst, from skanta-2026-07-19_00:55:49-rados-wip-bharath5-testing-2026-07-19-0500-distro-default-trial/376388, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

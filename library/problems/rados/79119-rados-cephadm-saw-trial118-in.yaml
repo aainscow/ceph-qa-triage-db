@@ -1,0 +1,29 @@
+id: "79119"
+tracker: https://tracker.ceph.com/issues/79119
+title: "rados/cephadm: Saw trial118 in CRUSH map after it should have been removed causes failure"
+kind: product
+tree: command/unexplained/host-rm-crush-bucket-not-empty
+confirm:
+  - file: teuthology.log
+    pattern: 'Failed to remove host \S+ from the CRUSH map: osd crush remove failed: \(39\) Directory not empty'
+  - file: teuthology.log
+    pattern: 'stdout:Saw \S+ in CRUSH map after it should have been removed'
+notes: |
+  rados/cephadm/workunits task/test_host_drain drains a host with
+  "ceph orch host drain $HOST_C --zap-osd-devices", waits until "ceph orch ps --hostname
+  $HOST_C" says "No daemons reported", then runs "ceph orch host rm $HOST_C
+  --rm-crush-entry", sleeps 30 s and expects the host to be gone from the CRUSH map.
+  The drain reports done while the last OSD is still being removed: its
+  "osd purge-actual" fails with "osd.5 is not `down`" (errno -16) and is retried about a
+  second later. The OSD is still an item of the host's CRUSH bucket, so
+  "host rm --rm-crush-entry" prints "Failed to remove host ... from the CRUSH map: osd
+  crush remove failed: (39) Directory not empty" and leaves an empty host bucket. The
+  test ignores that failure, and its final check prints "Saw <host> in CRUSH map after it
+  should have been removed" and exits 1. The failure is a race between the OSD purge
+  and the CRUSH bucket removal, and the cephadm.shell failure is its symptom. This
+  differs from TR 78429, where the drain loop never ends.
+examples:
+  - skanta-2026-11-04_05:01:14-rados-wip-bharath30-testing-20261103.033156-main-distro-default-trial/709752
+  - yuriw-2026-07-30_01:03:32-rados-wip-yuri13-testing-20260729.211123-tentacle-distro-default-trial/411699
+learned:
+- "2026-11-23 Bob, from skanta-2026-11-04_05:01:14-rados-wip-bharath30-testing-20261103.033156-main-distro-default-trial/709752, as qa_triage (bob+files) said"

@@ -1,0 +1,10 @@
+run: jjperez-2026-07-13_14:13:16-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69940-distro-debug-trial
+jobs:
+  '361327':
+    problem: '78199'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 38 jobs in 78199, this one among them, and no record names it yet: the tool placed them in 77417, no known problem. A record for it should place them all; others are jjperez-2026-07-13_14:13:16-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69940-distro-debug-trial/361211, jjperez-2026-07-13_14:13:16-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69940-distro-debug-trial/361241, jjperez-2026-07-13_14:13:16-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69940-distro-debug-trial/361299, jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial/361441, jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial/361471.'
+    summary: 'Crimson OSDs with seastore crash with SIGSEGV in ErasureCodeIsa during tasks/rados_api_tests due to null g_ceph_context (tracker #78199).'
+    status: fail
+    description: crimson-rados/basic/{0-crimson_install clusters/crimson-fixed-2 crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented} tasks/rados_api_tests}
+    reason: 'Command failed (workunit test rados/test.sh) on trial009 with status 124: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=690a13b8aaf9bfe1057654d9ff1b56cfdb172938 TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 CRIMSON_COMPAT=1 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test.sh --crimson'''

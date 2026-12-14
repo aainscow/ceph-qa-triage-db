@@ -1,0 +1,11 @@
+run: skanta-2026-11-04_05:01:14-rados-wip-bharath30-testing-20261103.033156-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '709752':
+    tree: command/unexplained/host-rm-crush-bucket-not-empty
+    facts:
+      task: cephadm.shell
+      command: cephadm --image quay.ceph.io/ceph-ci/ceph:d426b4f0bb8fa4ebb6cde7bad9aed7ed77d2c681 shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
+      status: '1'
+      host: trial030
+      crush_host: trial124

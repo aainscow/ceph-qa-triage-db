@@ -1,0 +1,11 @@
+jobs:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '277573'
+normalisation: 1
+run: jjperez-2026-06-08_13:22:37-crimson-rados-wip-perezjos-crimson-only-08-06-2026-PR69301-distro-debug-trial
+signatures:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+titles:
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'

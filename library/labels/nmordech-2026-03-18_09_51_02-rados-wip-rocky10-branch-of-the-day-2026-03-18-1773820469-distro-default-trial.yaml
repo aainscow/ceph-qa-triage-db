@@ -1,0 +1,19 @@
+run: nmordech-2026-03-18_09:51:02-rados-wip-rocky10-branch-of-the-day-2026-03-18-1773820469-distro-default-trial
+jobs:
+  '107441':
+    problem: '76295'
+    by: Claude Code for aainscow, as the reviewer
+    why: 'ganesha.nfsd: Cannot register NFS V3 on UDP, nfs.a exited status=2, then nfs is not available; nothing of 75358''s dashboard test'
+    summary: duplicate 76295 (explain -> prefilter -> confirm -> fix-check)
+    confirmed: false
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/rocky_10 agent/off mon_election/classic task/test_cephadm}
+    reason: 'Command failed (workunit test cephadm/test_cephadm.sh) on trial129 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=e3d705e018986108571b9ae6a0357fc99d65d7da TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_cephadm.sh'''
+  '107402':
+    problem: '69646'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 69646, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are yuriw-2026-08-31_17:58:51-rados-wip-yuri9-testing-20260831.150649-tentacle-distro-default-trial/525811.'
+    summary: 'ceph_test_objectstore aborted when BlueStore fsck failed after BlueStore/SyntheticMatrixSharding.Test/0 (store_test.cc ceph_assert(r == 0 || r == -95)): tracker 69646, zombie spanning blobs from extent-map resharding. The tool wrongly called it new.'
+    status: fail
+    description: rados/objectstore/{backends/objectstore-bluestore-a-2 supported-random-distro$/{rpm_latest}}
+    reason: 'Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn 16384 && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log --debug-bluestore 5" ceph_test_objectstore --gtest_filter=*/1:*Matrix*:-*Matrix*Compression* --gtest_catch_exceptions=0 --bluestore_write_v2=true\'''''

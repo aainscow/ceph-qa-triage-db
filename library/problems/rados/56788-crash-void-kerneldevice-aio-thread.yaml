@@ -1,0 +1,23 @@
+id: "56788"
+tracker: https://tracker.ceph.com/issues/56788
+title: "crash: void KernelDevice::_aio_thread(): abort"
+kind: infra
+tree: crash/abort/specific
+facts:
+  source: '^blk/kernel/KernelDevice\.cc$'
+  message: 'Unexpected IO error'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: '_aio_thread got r=-28 \(\(28\) No space left on device\)'
+notes: |
+  An OSD aborts in KernelDevice::_aio_thread() with ceph_abort_msg("Unexpected IO error. This may
+  suggest a hardware issue. Please check your kernel log!") after its block device returned -28
+  (ENOSPC): 'bdev(...) _aio_thread got r=-28 ((28) No space left on device)'. As Igor Fedotov
+  noted on the tracker, this is not a BlueStore bug but the test environment, with
+  thin-provisioned disks running out of space. The confirm check requires the ENOSPC line so
+  that aborts from a real hardware EIO do not match.
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738391
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738532
+learned:
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738391, as a reviewer said"

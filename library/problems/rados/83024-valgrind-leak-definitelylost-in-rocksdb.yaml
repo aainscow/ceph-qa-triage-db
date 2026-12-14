@@ -1,0 +1,35 @@
+id: '83024'
+tracker: https://tracker.ceph.com/issues/83024
+title: Valgrind Leak_DefinitelyLost in rocksdb::ThreadPoolImpl
+kind: product
+tree: valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed
+facts:
+  kind: Leak_StillReachable
+  frames: operator new\[\]\(unsigned long\) allocate allocate
+exclude:
+- file: remote/*/log/valgrind/mon.*.log.gz
+  pattern: 'OpenSSL EVP_CIPHER_fetch reachable leak via CryptoAES256KRB5'
+notes: 'the monitor''s rocksdb thread-pool queue (a ThreadPoolImpl BGItem deque node queued by the compact
+  thread) stays reachable at exit because rocksdb 9.11 never destroys Env::Default(), and qa/valgrind.supp
+  has no rule for it; it was hidden behind the OpenSSL EVP_CIPHER_fetch leak, which a suppression now
+  covers, so teuthology reports this one (remote/gibba017/log/valgrind/mon.a.log.gz:142). Issue 83417
+  (valgrind Leak_StillReachable - Rocksdb on Rocky10) files the same monitor leak (the same
+  RocksDBStore::compact_thread_entry -> CompactRange -> ThreadPoolImpl::Submit BGItem stack, seen in
+  767408 and 767417), so it is listed in also. The body of tracker 83024 pastes an OSD coroutine
+  stack (PrimaryLogPG::do_op, see 79515); that is a different leak. Jobs with the OpenSSL suppression
+  go to 83417 instead.
+
+  '
+examples:
+- lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738498
+- lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738664
+- skanta-2026-11-15_11:47:27-rados-wip-bharath11-testing-20261114.052454-main-distro-default-trial/767387
+- skanta-2026-11-15_11:50:17-rados-wip-bharath14-testing-20261114.053614-main-distro-default-trial/767408
+- skanta-2026-11-15_11:50:17-rados-wip-bharath14-testing-20261114.053614-main-distro-default-trial/767417
+also:
+- '83417'
+learned:
+- "2026-11-10 an analyst, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738498, as a reviewer said"
+- "2026-11-23 bob-analyst, from skanta-2026-11-15_11:47:27-rados-wip-bharath11-testing-20261114.052454-main-distro-default-trial/767387, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"
+- "2026-11-23 claude-analyst, from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762899, added exclude for jobs that have OpenSSL suppression (those go to 83417)"
+- "2026-11-23 Claude (sonnet), from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762899, as a reviewer said"

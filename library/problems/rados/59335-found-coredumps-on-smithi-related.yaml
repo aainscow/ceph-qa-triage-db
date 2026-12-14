@@ -1,0 +1,36 @@
+id: "59335"
+tracker: https://tracker.ceph.com/issues/59335
+title: "Found coredumps on smithi related to sqlite3"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/68125
+    branch: main
+    fixed_in: v21.0.0-330-g43a3e73f7e
+tree: crash/client/unexplained
+facts:
+  core: '^sqlite3$'
+match:
+  description: 'libcephsqlite'
+confirm:
+  - file: teuthology.log
+    pattern: '(Segmentation fault|Aborted)\s+\(core dumped\) sqlite3 .*libcephsqlite\.so'
+  - file: teuthology.log
+    pattern: 'Error: near line \d+: stepping, disk I/O error|EVP_DecryptInit_ex failed'
+notes: |
+  The cause: the sqlite3 command-line program, with libcephsqlite.so loaded by
+  rados/test_libcephsqlite.sh, dumps core at exit. After an I/O error from the
+  ceph VFS (such as the client being blocklisted) sqlite3 calls exit(3); the atexit
+  handler of libcephsqlite shuts down the RADOS handle while its threads are still
+  running, and they race with OpenSSL's cleanup (a destroyed rwlock in
+  EVP_CIPHER_fetch, or std::runtime_error EVP_DecryptInit_ex failed and abort).
+  The logs show it as 'Error: near line N: stepping, disk I/O error (10)' followed by
+  'Segmentation fault (core dumped) sqlite3 -cmd .load libcephsqlite.so' (or
+  'Aborted'), and teuthology's 'Found coredumps' with a core from 'sqlite3 ...'.
+  Fixed in PR 68125 (atexit handlers registered after openssl); builds without it
+  still show it.
+examples:
+  - skanta-2026-01-26_13:06:37-rados-wip-bharath10-testing-2026-01-26-1500-distro-default-trial/18565
+also:
+  - 63408
+learned:
+- "2026-11-30 bob-analyst, from skanta-2026-01-26_13:06:37-rados-wip-bharath10-testing-2026-01-26-1500-distro-default-trial/18565, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

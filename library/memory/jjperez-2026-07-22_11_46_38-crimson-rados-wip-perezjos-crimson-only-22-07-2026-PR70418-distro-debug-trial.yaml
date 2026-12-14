@@ -1,0 +1,49 @@
+jobs:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Connecting to cfhcable.dl.sourceforge.net (cfhcable.dl.sourceforge.net)|<ip>|:#... failed: Connection timed out.'
+  : '76927':
+    - '385984'
+    - '386015'
+    - '386026'
+    - '386028'
+    - '386034'
+    - '386070'
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78199':
+    - '386032'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '385992'
+    - '386074'
+    '76287':
+    - '386033'
+    '78199':
+    - '386051'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '385985'
+    - '386023'
+  workunit/unexplained | rados/test.sh:
+    '78199':
+    - '385972'
+    - '385993'
+normalisation: 1
+run: jjperez-2026-07-22_11:46:38-crimson-rados-wip-perezjos-crimson-only-22-07-2026-PR70418-distro-debug-trial
+signatures:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Connecting to cfhcable.dl.sourceforge.net (cfhcable.dl.sourceforge.net)|<ip>|:#... failed: Connection timed out.'
+  : '76927': 6
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78199': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 2
+    '76287': 1
+    '78199': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  workunit/unexplained | rados/test.sh:
+    '78199': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'
+  '78199': 'tasks/rados_api_tests: failing due to ErasureCodePluginISA '

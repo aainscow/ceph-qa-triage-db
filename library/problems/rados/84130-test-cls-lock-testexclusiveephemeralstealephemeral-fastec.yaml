@@ -1,0 +1,19 @@
+id: '84130'
+tracker: https://tracker.ceph.com/issues/84130
+title: 'test_cls_lock: TestExclusiveEphemeralStealEphemeral/FastEC fails with -ENOENT on unlock under OSD thrashing'
+kind: test
+tree: workunit/gtest
+facts:
+  test: 'TestClsLock\.TestExclusiveEphemeralStealEphemeral/FastEC,'
+  script: 'cls/test_cls_lock\.sh'
+notes: |
+  In qa/workunits/cls/test_cls_lock.sh (src/test/cls_lock/test_cls_lock.cc), only
+  TestClsLock.TestExclusiveEphemeralStealEphemeral/FastEC fails; the Replicated
+  variant passes. l2 takes a 3 s lock_exclusive_ephemeral lock, sleeps 1 s, and
+  expects unlock() to return 0, but it gets -ENOENT (-2): the lock is already gone.
+  The test ran 7635 ms against about 5 s of sleeps, so ops on the FastEC pool were
+  slow under OSD thrashing and the 3 s lock probably expired before the unlock.
+examples:
+- skanta-2026-11-26_06:23:16-rados-wip-bharath37-testing-20261125.115806-main-distro-default-trial/795441
+learned:
+- "2026-12-08 bob-analyst, from skanta-2026-11-26_06:23:16-rados-wip-bharath37-testing-20261125.115806-main-distro-default-trial/795441, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

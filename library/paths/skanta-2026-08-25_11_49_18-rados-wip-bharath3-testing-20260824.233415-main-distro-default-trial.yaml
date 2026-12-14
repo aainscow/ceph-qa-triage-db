@@ -1,0 +1,21 @@
+run: skanta-2026-08-25_11:49:18-rados-wip-bharath3-testing-20260824.233415-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '513109':
+    tree: crash/abort/specific
+    facts:
+      task: ''
+      source: osd/ReplicatedBackend.cc
+      line: '994'
+      message: ceph_abort_msg("Out of space (failsafe) processing push request")
+      function: void ReplicatedBackend::_do_push(OpRequestRef)
+      frames: ReplicatedBackend::_handle_message(boost::intrusive_ptr<OpRequest>) < PGBackend::handle_message(boost::intrusive_ptr<OpRequest>) < PrimaryLogPG::do_request(boost::intrusive_ptr<OpRequest>&, ThreadPool::TPHandle&)
+      daemon: osd.1
+      daemon_type: osd
+      host: trial154
+      top: ReplicatedBackend::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request < OSD::dequeue_op < ceph::osd::scheduler::PGRecoveryMsg::run
+      function_name: ReplicatedBackend::_do_push
+      caller: ReplicatedBackend::_handle_message
+      log: remote/trial154/log/ceph-osd.1.log.gz
+      thread_name: tp_osd_tp
+      before: 'bluestore(/var/lib/ceph/osd/ceph-1) _record_onode onode #-4::::temp_recovering_2.8_29''750_142_head:head# is ( bytes onod...'

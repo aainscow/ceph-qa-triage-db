@@ -1,0 +1,30 @@
+id: "82290"
+tracker: https://tracker.ceph.com/issues/82290
+title: "mon: a resent 'osd pool create' succeeds before the pool exists"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/73741
+    branch: main
+match:
+  reason: 'workunit test rados/test\.sh'
+confirm:
+  - file: remote/*/log/ceph-mon.*.log.gz
+    pattern: 'osd pool create.*\]=0 pool .* already exists'
+  - file: remote/*/log/ceph-mon.*.log.gz
+    pattern: '"var": "allow_ec_optimizations", "val": "true"\}\]=-2 unrecognized pool'
+notes: |
+  Regression of the pool-migration PR #69112 (not on main). Its create handler answers
+  "pool already exists" with rc 0 for a name that is only in pending_inc.new_pool_names, before the
+  pool is committed; on main the reply waits for the commit. With msgr failure injection or mon
+  thrashing a client resends the create, gets the early reply, and its next command finds no pool:
+  the leader mon logs the create as '=0 pool ... already exists' and then
+  'osd pool set <pool> allow_ec_optimizations true' as '=-2 unrecognized pool' at the same epoch.
+  In the EC librados API tests (rados/test.sh: api_aio, api_io_pp, api_watch_notify, ...) the
+  fast_ec test helper's error path then uses the cluster handle after 'librados: shutdown', so the
+  gtest binary segfaults (test bug tracker 83011, fix PR 73740). That crash only turns 82290 into a
+  segfault; 83011 is not a duplicate of 82290. Fix: PR 73741 (stacked on #69112).
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738433
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738574
+learned:
+- "2026-11-10 Claude (sonnet), from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738433, as Claude Code for aainscow said"

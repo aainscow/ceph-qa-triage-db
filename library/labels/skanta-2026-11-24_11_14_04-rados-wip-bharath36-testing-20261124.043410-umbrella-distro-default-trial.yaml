@@ -1,0 +1,18 @@
+run: skanta-2026-11-24_11:14:04-rados-wip-bharath36-testing-20261124.043410-umbrella-distro-default-trial
+jobs:
+  '787383':
+    problem: '79814'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: I don''t see the health check get cleared within 5 minutes like the defect descriptions says it should be; this is the analyst''s answer, not theirs'
+    summary: 'The tool was right: this is TR 79814, a mon that marked a peer dead after the mons restarted together and never pinged it again. The 5-minute clearing the doubter expected happened only because the test restarted the mons, not because the pairs recovered.'
+    status: fail
+    description: rados/singleton/{all/mon-stretch-pool mon_election/classic msgr-failures/none msgr/async objectstore/{bluestore/{alloc$/{hybrid} base mem$/{normal-2} onode-segment$/{none} write$/{v2/{compr$/{yes$/{snappy}} v2}}}} rados supported-random-distro/{ubuntu_24.04}}
+    reason: '"2026-11-24T14:00:55.126420+0000 mon.g (mon.6) 75 : cluster [WRN] Health check failed: 6 network partitions detected (MON_NETSPLIT)" in cluster log'
+  '787537':
+    problem: '81857'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: These logs are different to 787374. The failure manifests differently; this is the analyst''s answer, not theirs'
+    summary: 'test_list_enabled_module failed with ConnectionRefusedError on port 7789 after config reset deleted ssl_server_port and mgr respawn restarted dashboard on default port 8443, matching tracker #81857.'
+    status: fail
+    description: rados/dashboard/{0-single-container-host debug/mgr mon_election/connectivity random-objectstore$/{bluestore-low-osd-mem-target} tasks/dashboard}
+    reason: 'Test failure: test_list_enabled_module (tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module)'

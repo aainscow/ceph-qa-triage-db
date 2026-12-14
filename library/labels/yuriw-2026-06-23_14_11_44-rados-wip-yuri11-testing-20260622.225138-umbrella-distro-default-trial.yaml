@@ -1,0 +1,10 @@
+run: yuriw-2026-06-23_14:11:44-rados-wip-yuri11-testing-20260622.225138-umbrella-distro-default-trial
+jobs:
+  '310361':
+    problem: '77500'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 1 jobs that the tool placed in 58224 in 77500, this one among them.
+    summary: The install task got a 502 from 3.chacra.ceph.com while that host was being updated (tracker 77500); the tool's record 58224 is right but lacked 77500 in `also`.
+    status: fail
+    description: rados/encoder/{0-start 1-tasks supported-random-distro/{centos_9.stream}}
+    reason: '502 Server Error: Bad Gateway for url: https://3.chacra.ceph.com/repos/ceph/umbrella/f72d676118b34e0efa4fa3db7562a9a41e23b66a/centos/9/flavors/default/repo'

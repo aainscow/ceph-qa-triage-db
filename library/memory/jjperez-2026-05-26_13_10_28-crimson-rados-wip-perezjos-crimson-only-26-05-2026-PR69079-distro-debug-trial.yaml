@@ -1,0 +1,48 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '74018':
+    - '237818'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '237776'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '71382':
+    - '237899'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '74085':
+    - '237937'
+    '75957':
+    - '237816'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '237794'
+    - '237846'
+    - '237880'
+    - '237902'
+    - '237932'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76941':
+    - '237801'
+normalisation: 1
+run: jjperez-2026-05-26_13:10:28-crimson-rados-wip-perezjos-crimson-only-26-05-2026-PR69079-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '74018': 1
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '71382': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '74085': 1
+    '75957': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 5
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76941': 1
+titles:
+  '71382': 'crimson: OSD shutdown, memory leak during ShardServices::invoke_context_on_core()/PG::request_remote_recovery_reservation()'
+  '74018': 'crimson::osd::RecoveryBackend::get_recovering: Assertion `is_recovering(soid)'' failed.'
+  '74085': crimson::mgr::Client::ms_handle_connect assert ceph_assert_always(prv_shard == seastar::this_shard_id());
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '76941': 'io_handler.h: runtime error: member call on null pointer of type ''struct shard_states_t'''

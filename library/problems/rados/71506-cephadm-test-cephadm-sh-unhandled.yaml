@@ -1,0 +1,54 @@
+id: "71506"
+tracker: https://tracker.ceph.com/issues/71506
+title: "cephadm/test_cephadm.sh: Unhandled exception from module 'dashboard' while running on mgr.y: Timeout('Port 8443 not free on ::.')"
+kind: product
+tree:
+  - cluster-log/message
+  - workunit/unexplained/grafana-invalid-ip-address
+match:
+  reason: 'Unhandled exception from module ''dashboard''.*Port \d+ not free|workunit test cephadm/test_cephadm\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'log \[ERR\] : Unhandled exception from module ''dashboard'' while running on mgr\.\w+: (?:Timeout\(.)?Port \d+ not free on'
+  - file: teuthology.log
+    pattern: 'ChannelFailures: Timeout\(''Port \d+ not free on|portend\.Timeout: Port \d+ not free on'
+exclude:
+  - file: teuthology.log
+    pattern: 'Failed to connect to localhost port 3000 after \d+ ms: Connection refused'
+notes: |
+  The dashboard module of a ceph-mgr fails in serve() when it calls cherrypy.engine.start():
+  the engine raises ChannelFailures: Timeout('Port N not free on <ip>.'), the mgr logs
+  "[ERR] Unhandled exception from module 'dashboard' while running on mgr.X" and the mon raises
+  MGR_MODULE_ERROR "Module 'dashboard' has failed: Timeout('Port N not free ...')". The job then
+  fails on that [ERR] line in the final cluster-log scan, whatever the workload was doing. The
+  port is one the same mgr process already holds: 8443/'::' in the original report
+  (test_cephadm.sh), 8765 (cephadm's service-discovery port, shown as *:9283,8765 in
+  'ceph orch ps') in the rados/upgrade/parallel job where mgr.y restarts on the new build. The
+  dashboard (module.py Module.serve) and cephadm's http_server.py both start the process-global
+  cherrypy.engine, so one module starting the engine would start the other's server too; that is
+  the likely cause, but it was not confirmed. The tracker has no fix.
+  The test_cephadm.sh jobs of this tracker end the way its 'Finally breaking at' log shows: the
+  workunit's wait for grafana.a gives up ('grafana is not available') after systemd stopped
+  restarting it ('Start request repeated too quickly'). In the jobs seen so far, grafana-apiserver
+  rejects 'localhost' as an invalid IP address ('invalid IP address: localhost'), which is what
+  keeps grafana.a from starting; these jobs log the dashboard 'Port 8443 not free' error from
+  mgr.y too (newer builds print it as portend.Timeout: Port 8443 not free on ::.). The workunit
+  goes on after that error, so the lasting cause of the failed job is grafana never coming up,
+  the same cause as the older issue #52109 (title: Connection refused on localhost port 3000).
+  Jobs on the tree's workunit/unexplained/grafana-invalid-ip-address path that log the dashboard
+  'Port N not free' error and whose curl polls do not say 'Failed to connect to localhost port
+  3000 ...: Connection refused' are placed here (753924: curl: Couldn't connect to server). Those
+  that do say 'Connection refused' (754063) are placed in #52109, whose title names that symptom;
+  this record excludes that line. Tracker #75365 (the same invalid IP address, with a pull request
+  that sets http_addr to 0.0.0.0) is under also. The NFS ganesha jobs of 76981 and 76295 log the
+  same dashboard error as a bystander, but they are on other tree paths and stay with their
+  records. The unit-test failures with the same dashboard error are in 75358 and 70669.
+examples:
+  - lflores-2026-01-23_19:07:45-rados-wip-rocky10-branch-of-the-day-2026-01-23-1769128778-distro-default-trial/15389
+  - skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753924
+also:
+  - "52109"
+  - "75365"
+learned:
+- "2026-12-01 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753924, as a reviewer said"
+- "2026-12-01 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/754063, as a reviewer said"

@@ -1,0 +1,18 @@
+run: skanta-2026-10-12_16:15:49-rados-wip-bharath5-testing-20261012.095720-main-distro-default-trial
+jobs:
+  '628557':
+    problem: '82691'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 82691, this one among them, and no record names it yet: the tool placed them in 68649. A record for it should place them all; others are .'
+    summary: osd.2 aborted in BlueStore on ENOENT for a setattrs of clone :99 that it had removed as an unrollbackable divergent entry; its PG log was not empty, so this is tracker 82691, not 68649 (whose fix, PR 71525, is for an empty log).
+    status: fail
+    description: rados/thrash-erasure-code-overwrites/{bluestore-bitmap ceph clusters/{fixed-4} ec_optimizations/ec_optimizations_off fast/fast mon_election/classic msgr-failures/osd-delay rados recovery-overrides/{more-async-partial-recovery} supported-random-distro/{rocky_10} thrashers/fastread thrashosds-health workloads/ec-small-objects-fast-read-overwrites}
+    reason: 'Command failed on trial056 with status 124: ''sudo adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 120 ceph --cluster ceph osd dump --format=json'''
+  '628620':
+    problem: '83024'
+    by: a reviewer
+    why: It failed the way lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738498 did, which people placed in 83024.
+    summary: the monitor's rocksdb thread-pool queue (a ThreadPoolImpl BGItem deque node queued by the compact thread) stays reachable at exit because rocksdb 9.11 never destroys Env::Default(), and qa/valgrind.supp has no rule for it; it was hidden behind the OpenSSL EVP_CIPHER_fetch leak, which a suppression now covers, so teuthology reports this one (remote/gibba017/log/valgrind/mon.a.log.gz:142)
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{hybrid} base mem$/{normal-1} onode-segment$/{1M} write$/{random/{compr$/{no$/{no}} random}}}} rados read-affinity/balance rpm_latest tasks/rados_api_tests validater/valgrind}
+    reason: 'valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate'

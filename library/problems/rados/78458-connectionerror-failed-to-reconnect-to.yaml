@@ -1,0 +1,33 @@
+id: "78458"
+tracker: https://tracker.ceph.com/issues/78458
+title: "ConnectionError: Failed to reconnect to trialXXX"
+kind: infra
+tree: infra/other/kernel-reconnect-timeout
+facts:
+  task: '^kernel$'
+match:
+  reason: '^Failed to reconnect to '
+confirm:
+  - file: teuthology.log
+    pattern: "'reconnect to \\S+' reached maximum tries"
+  - file: teuthology.log
+    pattern: 'ConnectionError: Failed to reconnect to '
+exclude:
+  - file: teuthology.log
+    pattern: 'orchestra\.run\.\S+:> sudo shutdown -r now'
+notes: |
+  The kernel task installs a new kernel on the test nodes and hard-reboots them (SysRq).
+  One node never came back: teuthology logs 'Unable to connect to port 22' for the whole
+  300 s reconnect wait, then 'reconnect to <host> reached maximum tries' and
+  ConnectionError: Failed to reconnect to <host>. The other nodes of the same job
+  rebooted and reconnected normally, so the install and reboot worked. There was no console
+  output (the conserver service was down when the first job ran), so the node's own
+  reason for not returning is unknown. The Ubuntu mirror problem named in the tracker's last comment does not
+  apply to this CentOS job.
+  Jobs from before the teuthology kernel-task change, which reboot with 'sudo shutdown -r now',
+  are the older issue 74717 and are excluded here.
+examples:
+  - skanta-2026-07-12_23:07:26-rados-wip-bharath23-testing-2026-07-12-2036-distro-default-trial/359092
+learned:
+- "2026-11-18 bob-analyst, from skanta-2026-07-12_23:07:26-rados-wip-bharath23-testing-2026-07-12-2036-distro-default-trial/359092, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-11-30 bob-analyst, from skanta-2026-01-27_07:02:07-rados-wip-bharath3-testing-2026-01-26-1323-distro-default-trial/19878, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

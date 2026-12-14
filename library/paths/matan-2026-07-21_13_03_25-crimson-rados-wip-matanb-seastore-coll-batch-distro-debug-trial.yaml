@@ -1,0 +1,10 @@
+run: matan-2026-07-21_13:03:25-crimson-rados-wip-matanb-seastore-coll-batch-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '382837':
+    tree: crash/client/ceph_test_rados
+    facts:
+      task: rados
+      core: ceph_test_rados
+      program: ceph_test_rados
+      error: '/ceph/rpmbuild/BUILD/ceph-21.3.0-1169-g92fe4043/src/test/osd/RadosModel.h: 1669: ceph_abort_msg("abort() called")'

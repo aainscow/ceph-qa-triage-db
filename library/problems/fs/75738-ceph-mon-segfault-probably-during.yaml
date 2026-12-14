@@ -1,0 +1,33 @@
+id: "75738"
+tracker: https://tracker.ceph.com/issues/75738
+title: "ceph-mon segfault (probably during shutdown)"
+kind: product
+tree: crash/signal/backtrace
+facts:
+  signal: '^Segmentation fault$'
+  daemon_type: '^mon$'
+  frames: 'vtable for rocksdb::WriteBatch'
+confirm:
+  - file: teuthology.log
+    pattern: 'tasks\.ceph\.mon\.\w+\.\w+\.stderr:\*\*\* Caught signal \(Segmentation fault\)'
+  - file: teuthology.log
+    pattern: 'stderr:\s+\d+: \(vtable for rocksdb::WriteBatch\+0x'
+  - file: teuthology.log
+    pattern: 'stderr:\s+in thread \w+ thread_name:msgr-worker'
+  - file: teuthology.log
+    pattern: 'mon\.\w+@\d+\(\w+\) e\d+ \*\*\* Got [Ss]ignal Terminated'
+notes: |
+  A ceph-mon segfaults while it is being shut down (teuthology or the daemon watchdog
+  sends SIGTERM). A messenger worker thread (msgr-worker-N) uses a connection or session
+  that the shutdown has already closed and freed: in a core of a rocky10 run the
+  MonSession in Monitor::handle_auth_request had _vptr.RefCountedObject = 0x0 and nref 0.
+  The crash handler resolves only one frame, 'vtable for rocksdb::WriteBatch+0x10', a data
+  symbol: a vtable pointer into freed memory. The mon was not misbehaving: it was being
+  stopped, so the segfault comes after whatever failed the job, and teuthology only flags
+  the core. In nmordech's tentacle-release run the job's own failure was the MDS thrasher's
+  TypeError in random.randrange(0.0, ...), after which the watchdog killed all daemons.
+  The tracker issue is In Progress, with no fix yet.
+examples:
+  - nmordech-2026-03-29_13:07:38-fs:thrash:workloads-tentacle-release-distro-default-trial/124388
+learned:
+- "2026-11-18 bob-analyst, from nmordech-2026-03-29_13:07:38-fs:thrash:workloads-tentacle-release-distro-default-trial/124388, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

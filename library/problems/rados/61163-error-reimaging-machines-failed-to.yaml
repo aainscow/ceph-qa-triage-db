@@ -1,0 +1,18 @@
+id: "61163"
+tracker: https://tracker.ceph.com/issues/61163
+title: "Error reimaging machines: Failed to power on smithixxx"
+kind: infra
+match:
+  reason: 'Error reimaging machines: Failed to power on'
+confirm:
+  - file: supervisor.*.log
+    pattern: 'RuntimeError: Failed to power on \S+ in \d+s'
+notes: |
+  The supervisor tried to reimage a test machine via FOG before the job started, but
+  console.power_on failed (Failed to power on <host> in 60s), typically because the
+  machine hung after a previous job's reboot. No teuthology.log exists because the
+  failure precedes teuthology. Distinct from 74574, which is the MaxWhileTries timeout.
+examples:
+  - aainscow-2026-11-12_14:29:48-rados-wip-aainscow-stretch-poolmig-main-noqa-261112-distro-default-gibba/755418
+learned:
+- "2026-11-13 Claude (sonnet), from aainscow-2026-11-12_14:29:48-rados-wip-aainscow-stretch-poolmig-main-noqa-261112-distro-default-gibba/755418, as Claude Code for aainscow said"

@@ -1,0 +1,52 @@
+id: "74774"
+tracker: https://tracker.ceph.com/issues/74774
+title: "Multiple jobs running same host same time"
+kind: infra
+fixes:
+  - pr: https://github.com/ceph/paddles/pull/154
+    branch: main
+tree:
+  - infra/machines
+  - infra/ansible
+  - infra/ssh
+  - infra/other
+  - infra/packages/machine-shared
+match:
+  reason: 'Error reimaging machines: Expected|Cannot change VG vg_nvme|dmsetup remove hit|sudo yum install -y kernel'
+confirm:
+  - file: '*.log'
+    pattern: 'Cannot change VG vg_nvme while PVs are missing|dmsetup remove hit "Device or resource busy"|Expected \S+ OS to be .+ but found|Waiting for process with pid \d+ to finish'
+notes: |
+  Paddles had a race condition that allowed the same test machine to be locked
+  by two teuthology jobs at the same time. When a machine was reused without
+  proper cleanup, the previous job's NVMe LVM state (vg_nvme) was left behind,
+  causing ansible.cephlab to fail with LVM errors (missing PVs, failed logical
+  volume creation). Another symptom is the OS reimaging check failing with
+  "Expected <host>'s OS to be X but found Y" when the wrong OS image was
+  deployed due to concurrent reimaging. Fixed in paddles by
+  https://github.com/ceph/paddles/pull/154.
+  The reimaging symptom happens in the teuthology supervisor, before the job
+  starts; its confirm check reads any top-level log (teuthology.log or
+  supervisor.*.log). In supervisor.*.log the cause shows as the RuntimeError
+  "Expected trialNNN's OS to be centos 9.stream but found rocky 10.1" followed
+  by "Was going to unlock trialNNN but it was locked by another job", naming the
+  next job of the run, which held the same machines.
+  A third symptom is in the kernel task: 'sudo yum install -y kernel' on a
+  machine that a sibling job of the run also holds. check_lock shows the
+  machine's description naming the other job's id; yum prints "Waiting for
+  process with pid N to finish" (the other job's dnf holds the lock) and then
+  fails with "[Errno 2] No such file or directory: '/var/cache/dnf/.../*.rpm'"
+  because the other job's dnf removed the cached package. The tree explains
+  this at infra/packages/machine-shared. The record hangs on the tree paths of
+  its symptoms, so that other 'sudo yum install -y kernel' failures, such as the
+  EPEL metadata one (74708, which needs "Failed to download metadata for repo
+  'epel'"), are not candidates for it.
+  A VersionNotFoundError in internal.check_packages does not belong here: it
+  means the build was not on shaman (infra/build), which has nothing to do
+  with the machines.
+examples:
+  - skanta-2026-09-20_02:51:43-rados-wip-bharath22-testing-20260920.002814-main-distro-default-trial/570051
+  - skanta-2026-08-10_00:08:11-rados-wip-bharath10-testing-20260807.040605-main-distro-default-trial/449635
+  - skanta-2026-05-08_15:13:51-rados-wip-bharath12-testing-2026-05-08-0859-squid-distro-default-trial/199239
+learned:
+- "2026-11-12 bob-analyst, from skanta-2026-05-08_15:13:51-rados-wip-bharath12-testing-2026-05-08-0859-squid-distro-default-trial/199239, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

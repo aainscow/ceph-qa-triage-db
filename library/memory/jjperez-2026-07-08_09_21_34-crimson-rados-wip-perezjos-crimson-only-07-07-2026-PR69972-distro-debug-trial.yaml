@@ -1,0 +1,28 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '73169':
+    - '345186'
+    '74700':
+    - '345070'
+    - '345127'
+    - '345203'
+    '77022':
+    - '345149'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '345058'
+    - '345116'
+normalisation: 1
+run: jjperez-2026-07-08_09:21:34-crimson-rados-wip-perezjos-crimson-only-07-07-2026-PR69972-distro-debug-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '73169': 1
+    '74700': 3
+    '77022': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77022': Crimson seastore OSD abort in the LBA mapping btree

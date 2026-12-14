@@ -1,0 +1,10 @@
+run: jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial
+jobs:
+  '102517':
+    problem: '70501'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 17 jobs in 70501, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial/102497, jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial/102549, jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial/102572, jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial/102601, jjperez-2026-03-17_09:55:31-crimson-rados-wip-perezjos-crimson-only-16-03-2026-PR66993-distro-default-trial/104191.'
+    summary: A crimson OSD asserted ceph_assert(!ps->needs_recovery()) in PeeringState::Recovered during backfill (tracker 70501); the tool filed the resulting 'ceph osd dump' timeout as new.
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} clusters/{crimson-fixed-2} crimson-supported-all-distro/centos_latest crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented_2q} thrashers/{pggrow} thrashosds-health workloads/admin_socket_objecter_requests}
+    reason: 'Command failed on trial025 with status 124: ''sudo adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 120 ceph --cluster ceph osd dump --format=json'''

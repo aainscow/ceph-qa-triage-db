@@ -1,0 +1,29 @@
+jobs:
+  cluster-log/health | WRN OSD_DOWN:
+    '76469':
+    - '220636'
+  cluster-log/health | WRN PG_NOT_DEEP_SCRUBBED:
+    '71786':
+    - '220066'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '220358'
+  workunit/unexplained | rbd/test_librbd_python.sh:
+    '76524':
+    - '220443'
+normalisation: 1
+run: jjperez-2026-05-19_13:35:42-crimson-rados-wip-perezjos-crimson-only-19-05-2026-PR68961-distro-debug-trial
+signatures:
+  cluster-log/health | WRN OSD_DOWN:
+    '76469': 1
+  cluster-log/health | WRN PG_NOT_DEEP_SCRUBBED:
+    '71786': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  workunit/unexplained | rbd/test_librbd_python.sh:
+    '76524': 1
+titles:
+  '71786': ' Assertion `interrupt_cond.get() == ic.get()'' failed'
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76524': 'AddressSanitizer: heap-buffer-overflow in write.part.0 (seastar::logger)'

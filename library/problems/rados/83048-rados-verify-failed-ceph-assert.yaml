@@ -1,0 +1,19 @@
+id: '83048'
+tracker: https://tracker.ceph.com/issues/83048
+title: '"rados/verify: FAILED ceph_assert(!empty())" in include/interval_set.h names the check that failed'
+kind: test
+tree: crash/assert/specific
+facts:
+  source: include/interval_set\.h
+  message: FAILED ceph_assert\(!empty\(\)\)
+  function: interval_set<T, C, strict>::offset_type interval_set<T, C, strict>::range_start\(\) const
+    \[with T = long unsigned int; C = boost::container::flat_map; bool strict = false; offset_type = long
+    unsigned int\]
+  daemon_type: osd
+notes: '"FAILED ceph_assert(!empty())" in include/interval_set.h names the check that failed (teuthology.log:17970)
+
+  '
+examples:
+- pdonnell-2026-11-04_14:03:40-rados-main-distro-default-trial/713426
+learned:
+- "2026-11-11 an analyst, from pdonnell-2026-11-04_14:03:40-rados-main-distro-default-trial/713426, as a reviewer said"

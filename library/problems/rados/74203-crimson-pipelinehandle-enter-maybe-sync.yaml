@@ -1,0 +1,179 @@
+id: "74203"
+tracker: https://tracker.ceph.com/issues/74203
+title: "crimson::PipelineHandle::enter_maybe_sync(): Assertion `stage.core == seastar::this_shard_id()' failed"
+kind: product
+tree:
+  - timeout/slow-ops/crimson-pipeline-wrong-core
+  - crash/client/unexplained/crimson-pipeline-wrong-core
+  - command/timed-out/crimson-pipeline-wrong-core
+  - crash/signal/no-backtrace/crimson-pipeline-wrong-core
+  - timeout/unexplained/crimson-pipeline-wrong-core
+  - cluster-log/health/crimson-pipeline-wrong-core
+  - crash/client/unnamed/crimson-pipeline-wrong-core
+  - hung/command/crimson-pipeline-wrong-core
+facts:
+  assert_function: '^PipelineHandle::enter_maybe_sync$'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'operation\.h:\d+: .*crimson::PipelineHandle::enter_maybe_sync\('
+notes: |
+  A crimson OSD aborts in crimson::PipelineHandle::enter_maybe_sync
+  (src/crimson/common/operation.h) on the assertion stage.core == seastar::this_shard_id():
+  an op enters ConnectionPipeline::AwaitActive on a different shard than the stage's. Mostly
+  a RemotePeeringEvent from OSD::handle_peering_op (do_ms_dispatch, ms_dispatch); an
+  ECRepRequest hits the same assert at the same stage. The tracker notes it appeared after the
+  number of reactors in testing was raised. 76657 ("Crimson: wrong core") is a duplicate.
+  Several OSDs of a job often abort the same way within minutes.
+  In teuthology.log the crash is not visible: a crimson OSD writes the assert and 'Aborting
+  Got SIGABRT on shard N' only to its own log (sometimes only the assert line, when the
+  process dies before the rest is flushed). The daemon watchdog, once it runs, logs the OSD
+  as failed and barks, killing every daemon. The jobs then take one of eight tree paths:
+  - Where teuthology found no cores, the wait that follows times out (slow ops, 'no progress
+    seen'). The node at timeout/slow-ops reads the barked OSD's log for the assert, for a
+    RemotePeeringEvent, where the failure reason is the watchdog's bark. Where it is instead
+    the workload's own wait running out (MaxWhileTries: radosbench's run.wait in the
+    full_sequential task, after 4800 s), the node's MaxWhileTries branch reads the own log
+    (under the host the ceph task started it on) of the OSDs in the watchdog's first report
+    of daemons that died by themselves, and answers only if that report and the bark came
+    before the failure, the log has the assert at AwaitActive, and the abort is dated no
+    later than the report (or, where the log does not date it, the OSD was started only
+    once). In job 845072 (rados/thrash-erasure-code, rados-bench, 16 crimson OSDs, jerasure
+    k=8 m=6) the watchdog first reported osd.8 and osd.14 dead at 06:57:31, 40 s after they
+    started; osd.8 had aborted on a RemotePeeringEvent at AwaitActive, and osd.1, 4, 5, 9, 12
+    (an ECRepRequest) and 13 aborted the same way within two minutes (osd.3 only at about
+    06:57:58). The thrasher never stopped an OSD; the watchdog barked at 07:02:33, and
+    radosbench, with 5 of 21 ops done, waited until MaxWhileTries at 08:18:41.
+  - Where teuthology found the OSDs' cores, but no core line names the program (for example,
+    it ran out of disk reading them), the root takes them for a client's crash. The node at
+    crash/client/unexplained reads the barked OSD's log for the assert, with the stage
+    ConnectionPipeline::AwaitActive, where the failure reason is the watchdog's bark (job
+    844691). Where the job failed instead on a ceph CLI call made after the bark, such as
+    the ceph task's wait_for_clean timing out on ceph status and ceph pg dump (status 124),
+    the reason names neither the bark nor a daemon. The node then reads the own log (under
+    the host the ceph task started it on) of the OSDs in the watchdog's first report of
+    daemons that died by themselves, and answers only if that report came before the bark,
+    the bark before the failure, the log has the assert at AwaitActive, and the abort is
+    dated no later than the report. In job 845030 (rados/thrash-erasure-code-big, 12 crimson
+    OSDs) osd.0 aborted on a RemotePeeringEvent at 06:31:41, 18 s after it started, and was
+    reported failed at 06:31:53; osd.3 (06:32:54) and osd.9 (06:35:02) aborted the same way.
+    The watchdog barked at 06:36:53, and wait_for_clean's ceph status and ceph pg dump then
+    timed out. teuthology ran out of disk reading the three cores, which their file names
+    date a second after each abort.
+  - Where the bark killed the monitors before the task's next ceph CLI call (ceph health and
+    ceph pg dump in the ceph task's wait_until_healthy/wait_for_clean, ceph status, ceph osd
+    dump in thrashosds), the call times out with status 124 and the tree reaches
+    command/timed-out. The node there reads the log of the first daemon the watchdog reported
+    failed, which must be an OSD, for the assert at ConnectionPipeline::AwaitActive (job
+    844830: osd.0 at 05:11:01, then osd.6, 7 and 5, all on this assert; jobs 845228 and
+    845324 of the same run timed out on ceph status instead).
+  - Where teuthology's core lines name ceph-osd, the crash node follows the first core it
+    examined, finds no crash it can read in that OSD's log (a crimson OSD logs neither
+    'Caught signal' nor 'FAILED ceph_assert'), and stops at crash/signal/no-backtrace. That
+    core need not be of the OSD that died first: in job 844680 it was osd.12's, which hit the
+    same assert only at 04:15:19, while being stopped after the bark. The node there reads the
+    log of the first OSD the watchdog reported dead (there osd.13, which aborted at 04:13:26,
+    and osd.8 a second later), or, if the watchdog reported none before the failure, the
+    OSD of the followed core, and answers crimson-pipeline-wrong-core only when that OSD's
+    abort is timed before the job failed (the first of the failure reason's line, the first
+    task failure and the bark). The thrasher's failure there (timed out waiting for
+    osd.10's admin socket after its restart) is a symptom of the OSDs dying.
+  - Where the OSDThrasher, which still counts the dead OSD as live, picks it for an action
+    (inject_pause sends 'config set filestore_inject_stall' to its admin socket), it gets
+    'Connection refused' for 75 s and raises 'timed out waiting for admin_socket to appear
+    after osd.N restart'; the watchdog barks 'Thrasher OSDThrasher threw exception ...' and
+    the workload is stopped. The tree reaches timeout/unexplained, whose last branch reads the
+    own log (under the host the ceph task started it on) of the OSDs in the watchdog's first
+    report of daemons that died by themselves, before the bark and the failure, for the
+    assert (job 844859: osd.5 and osd.13 aborted on an ECRepRequest at AwaitActive and were
+    reported at 05:22:03; the thrasher killed only osd.8, and picked osd.13 for inject_pause
+    at 05:22:11).
+  - Where the OSD dies while the ceph task is still setting the cluster up, or while it
+    deep-scrubs the PGs at the end, nothing fails until the teardown, and the job fails on
+    the cluster-log scan: the mon raised a health check that a dead OSD causes and the test
+    does not ignore. In job 844697 (rados/singleton all/admin-socket, two crimson OSDs)
+    osd.1 aborted at 04:20:38, ten seconds after it booted, on a RemotePeeringEvent for the
+    new rbd pool's PGs; those PGs (last acting [1,0]) stayed creating+peering, so mon.a
+    raised PG_AVAILABILITY at 04:21:37, and with only two OSDs nothing marked osd.1 down
+    until 'no beacon for 900 seconds' at 04:50:28. The tree reaches cluster-log/health, whose
+    crimson-pipeline-wrong-core branch, for a crimson job whose check is one a dead OSD
+    raises (PG_AVAILABILITY, PG_DEGRADED, OSD_DOWN, OSD_HOST_DOWN, OSD_ROOT_DOWN), reads the
+    own log of the OSDs in the watchdog's first report (or of the OSD the mon held a failure
+    report of) for the assert at AwaitActive, and answers only when the abort is timed
+    before the warning's own time in the cluster log. SLOW_OPS counts as such a check only
+    where the slow ops are the mon's own ('mon.a has slow ops') and the mon logged them as
+    failure reports of an OSD ('oldest is osd_failure(failed timeout osd.N ...'): it held the
+    dead OSD's failure reports without marking it down. In job 844929 (rados/singleton
+    all/mon-auth-caps, three crimson OSDs on one host) osd.1 and osd.0 aborted on a
+    RemotePeeringEvent at AwaitActive at about 05:51:14, while the ceph task deep-scrubbed
+    the PGs before its teardown; the watchdog reported both failed at 05:51:24, mon.a kept
+    failure reports of osd.0 pending (osdmap still e13) and raised SLOW_OPS at 05:52:19; the
+    watchdog barked at 05:56:26 and the ceph task's ceph pg dump then timed out. An OSD's own
+    slow ops ('osd.N has slow ops') are not taken: the crimson jobs people placed in 75598
+    and 76469 failed on those, after other aborts. Not 72462: the PGs were stuck
+    creating+peering because their primary was dead, not falsely reported stuck after they
+    had peered.
+  - Where the job fails on such a cluster-log check too, but teuthology found the OSDs'
+    cores and could not say whose they were, the root takes the cores for the cause and
+    the crash node takes them for a client's; the failure reason, a cluster-log line, names
+    no program, so the tree reaches crash/client/unnamed. The node there has the same
+    crimson-pipeline-wrong-core branch as cluster-log/health (the same checks, the same
+    own logs, the abort timed before the warning), for jobs where no core names a program.
+    In job 844959 (rados/singleton all/mon-config-key-caps, three crimson OSDs) osd.0
+    aborted on a RemotePeeringEvent (an MLease from osd.2) at 06:00:43, the watchdog
+    reported it failed at 06:00:48 and mon.a raised OSD_DOWN at 06:01:10; osd.2 aborted the
+    same way at 06:04:35, the watchdog barked at 06:05:50, and the ceph task's
+    wait_for_clean then timed out on ceph status (status 124). teuthology ran out of disk
+    ('No space left on device') reading the two cores, dumped at 06:00:44 and 06:04:36 by
+    their file names.
+  - Where the OSD dies while one of the ceph task's own commands waits on it, before the
+    ceph task starts the daemon watchdog (it does so only once it has set the cluster up),
+    nothing barks and nothing fails: the command waits on the dead OSD's PGs, and the job
+    hangs until the max job timeout, at hung/command. The node there, for a crimson job
+    whose hung task is ceph and whose watchdog reported no daemon failed, reads the own log
+    of the first OSD the mon marked down in the cluster log ('cluster [INF] osd.N failed
+    (root=...)') for the assert at AwaitActive, and answers only if the abort is dated no
+    later than that mark-down and no more than ten minutes after the hung command started.
+    In job 845020 (rados/singleton all/mon-stretch-ec-pool, six crimson OSDs on one host)
+    the ceph task created the rbd pool and ran 'rbd pool init rbd' at 06:30:44; osd.1
+    aborted on a RemotePeeringEvent at 06:30:45, and the mon marked it down at 06:31:14
+    (osd.4 at 06:31:44); osd.2 (06:32:14) and osd.0 (06:32:45) aborted the same way, and
+    osd.3's and osd.4's logs have the same assert. rbd's write of rbd_info to PG 1.2 (acting
+    [0,4,1,3,5,2]) stayed laggy, and the job was killed at 12:26:20. The
+    boost::bad_any_cast rethrow frame in the 'Got SIGABRT' backtrace logged after each
+    assert is part of the same abort, not another crash.
+  Only jobs whose abort came before their failure belong here. An OSD that hits the assert
+  while it is being stopped, after the job already failed for another reason, did not fail
+  the job: 845046 failed at 06:41:21 on EINVAL creating a FastEC pool, and its abort came at
+  06:41:44, so it is not placed here; nor is 844700, whose OSD aborted after its failure.
+  Later crashes in the same job, such as osd.1's ceph_assert(r == 0) in
+  ClientReadCompleter::finish_single_request (ECCommon.cc) 30 s after osd.13 and osd.8 died
+  in 844680, follow from the lost OSDs and are not the cause.
+  Not 76196: there is no repop to an unbackfilled replica, and the OSD died before anything
+  stalled. Not 83365 (rados-bench cleanup slower than 4800 s): there no OSD died, and its
+  'total clean up time' line shows the cleanup finished late.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844794
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844691
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844830
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844859
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844680
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844697
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844959
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845072
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845030
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844929
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845020
+also:
+  - "76657"
+learned:
+- "2026-12-12 bob-analyst, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844794, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-12 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844691, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-12 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844830, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844859, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844680, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844697, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844959, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845072, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845030, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-13 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844929, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845020, as Claude Code for aainscow, as the reviewer said"

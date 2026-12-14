@@ -1,0 +1,33 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '70501':
+    - '102517'
+    '73314':
+    - '102599'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501':
+    - '102497'
+    - '102601'
+  timeout/unexplained | MaxWhileTries:
+    '70501':
+    - '102549'
+    - '102572'
+  timeout/unexplained | snap_trimming:
+    '75273':
+    - '102531'
+normalisation: 1
+run: jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '70501': 1
+    '73314': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501': 2
+  timeout/unexplained | MaxWhileTries:
+    '70501': 2
+  timeout/unexplained | snap_trimming:
+    '75273': 1
+titles:
+  '70501': 'Backfill: PeeringState::Recovered assert !ps->needs_recovery()'
+  '73314': PeeringState::PeeringMachine abort(we got a bad state machine event)
+  '75273': failed to complete snap trimming before timeout

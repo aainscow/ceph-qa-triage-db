@@ -1,0 +1,10 @@
+run: jjperez-2026-09-24_14:34:52-crimson-rados-wip-perezjos-crimson-only-24-09-2026-PR71993-distro-debug-trial
+jobs:
+  '579637':
+    problem: '80846'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 3 jobs in 80846, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559472, jjperez-2026-09-24_14:34:52-crimson-rados-wip-perezjos-crimson-only-24-09-2026-PR71993-distro-debug-trial/579653.'
+    summary: osd.1 aborted in _handle_dups after its PG log disagreed with its on-disk log (76287, SeaStore omap_rm_keys); build predates the fix, and people also file this under 80846.
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-16GB} clusters/{crimson-fixed-2} crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented_2q} thrashers/{default} thrashosds-health workloads/radosbench}
+    reason: Found coredumps on ubuntu@trial007.front.sepia.ceph.com

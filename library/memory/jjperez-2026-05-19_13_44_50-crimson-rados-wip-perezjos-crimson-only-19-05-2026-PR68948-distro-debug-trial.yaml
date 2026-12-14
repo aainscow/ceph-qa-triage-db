@@ -1,0 +1,11 @@
+jobs:
+  workunit/unexplained | rbd/test_librbd_python.sh:
+    '71382':
+    - '220962'
+normalisation: 1
+run: jjperez-2026-05-19_13:44:50-crimson-rados-wip-perezjos-crimson-only-19-05-2026-PR68948-distro-debug-trial
+signatures:
+  workunit/unexplained | rbd/test_librbd_python.sh:
+    '71382': 1
+titles:
+  '71382': 'crimson: OSD shutdown, memory leak during ShardServices::invoke_context_on_core()/PG::request_remote_recovery_reservation()'

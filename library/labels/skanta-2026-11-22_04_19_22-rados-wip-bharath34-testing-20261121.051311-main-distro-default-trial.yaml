@@ -1,0 +1,35 @@
+run: skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial
+jobs:
+  '780949':
+    problem: '83356'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 83356, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: osd.12 aborted on ceph_assert(len > 0) in interval_set::insert, called from ECCommon::RecoveryBackend::continue_recovery_op. This is tracker 83356, which had no record.
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_off num_zones/1/{1 profile/jerasure-k=3-m=1} on} fast/fast} mon_election/connectivity msgr-failures/osd-delay objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{1M} write$/{random/{compr$/{yes$/{zlib}} random}}}} pool-migration$/{enabled} rados recovery-overrides/{default} supported-random-distro/{rocky_10} thrashers/default thrashosds-health workloads/rados-snaps-overwrites}
+    reason: The WatchDog barked due to Daemon ceph.osd.12 has failed
+  '780960':
+    problem: '83505'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 83505, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780944. Doubts about how this was taught before, to weigh: An earlier lesson found the cause and was right: every cephadm agent fails its TLS handshake with the mgr''s agent endpoint ("[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Authority Key Identifier"), so the cluster log gets CEPHADM_AGENT_DOWN. Its change failed only on checks that were broken, now mended: the tool''s test test_checkout_in_a_ceph_clone, and an example of 77459 whose archive has been pruned. Make it again: a record 83505 that confirms on the certificate line, hung where the tree puts the CEPHADM_AGENT_DOWN cluster-log failure.'
+    summary: 'CEPHADM_AGENT_DOWN because every cephadm agent fails its TLS handshake with the mgr (CERTIFICATE_VERIFY_FAILED: Missing Authority Key Identifier) on Ubuntu 26.04; tracker 83505 has no record yet.'
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_26.04 agent/on mon_election/connectivity task/test_rgw_multisite}
+    reason: '"2026-11-22T04:58:46.265889+0000 mon.a (mon.0) 282 : cluster [WRN] [WRN] CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting. Hosts may be offline" in cluster log'
+  '780946':
+    problem: '83506'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 83506, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are . Doubts about how this was taught before, to weigh: An earlier lesson''s change failed only on checks that were broken, now mended: the tool''s test test_checkout_in_a_ceph_clone, and examples of 76470 (165994, 197883) whose archives have been pruned. Make the change again, and keep 76470''s jobs (the rados/test_crash.sh failure on the older distro) where they are: tell 83506 apart from 76470 by what this job''s own log shows, such as its distro, not by widening 76470.'
+    summary: test_librados_build.sh on Ubuntu 26.04 forces gcc-11 (and g++-11), whose libstdc++ is older than the one the 26.04 librados.so was built against, so the link fails with undefined GLIBCXX/CXXABI symbols (TR 83506).
+    status: fail
+    description: rados/singleton-nomsgr/{all/librados_hello_world mon_election/classic pool-migration$/{none-2} rados rados_op_timeout supported-random-distro/{ubuntu_26.04}}
+    reason: 'Command failed (workunit test rados/test_librados_build.sh) on trial109 with status 2: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=22164e7814881b60685c8d80ef68c5e8a3260cc6 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test_librados_build.sh'''
+  '780941':
+    problem: '83503'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 7 jobs in 83503, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780940, skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780943, skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780945, skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780948, skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780953. Doubts about how this was taught before, to weigh: An earlier lesson found the cause and was right: qa/tasks/cbt_performance.py''s read_total_cpu_cycles passes perf''s ''<not supported>'' cpu-cycles text to int(), which raises ValueError in the cbt task''s end() after the benchmark completed. Its
+      node under "other" and record 83503 failed only on checks that were broken, now mended: the tool''s test test_checkout_in_a_ceph_clone (it read the host''s git settings), and examples of 76473 whose archives have been pruned (a job wrong before the change too no longer fails it). Make that change again; keep it narrow to this failure reason.'
+    summary: 'The cbt task''s end() crashed in qa/tasks/cbt_performance.py: read_total_cpu_cycles passed perf''s ''<not supported> cpu-cycles'' text to int(). No record covered it, so the tool called the job new.'
+    status: fail
+    description: rados/perf/{ceph mon_election/connectivity objectstore/bluestore-basic-min-osd-mem-target scheduler/dmclock_1Shard_16Threads settings/optimized ubuntu_latest workloads/radosbench_4K_seq_read}
+    reason: 'invalid literal for int() with base 10: ''<not supported> cpu-cycles # nan GHz'''

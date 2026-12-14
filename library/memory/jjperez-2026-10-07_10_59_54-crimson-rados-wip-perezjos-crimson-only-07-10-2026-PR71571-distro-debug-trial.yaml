@@ -1,0 +1,60 @@
+jobs:
+  ? 'command/unexplained/cbt-perf-keyerror-pid | cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml: # | cbt perf_monitoring.py: KeyError: pid'
+  : '81515':
+    - '614074'
+    - '614077'
+    - '614084'
+    - '614088'
+    - '614094'
+    - '614096'
+    - '614106'
+    - '614113'
+    - '614118'
+    - '614122'
+    - '614125'
+    - '614134'
+    - '614136'
+    - '614144'
+    - '614151'
+    - '614155'
+    - '614163'
+    - '614168'
+    - '614173'
+    - '614175'
+    - '614183'
+    - '614187'
+    - '614194'
+    - '614197'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287':
+    - '614150'
+    '80729':
+    - '614131'
+    '80920':
+    - '614086'
+    - '614127'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '614072'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '80729':
+    - '614090'
+normalisation: 1
+run: jjperez-2026-10-07_10:59:54-crimson-rados-wip-perezjos-crimson-only-07-10-2026-PR71571-distro-debug-trial
+signatures:
+  ? 'command/unexplained/cbt-perf-keyerror-pid | cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml: # | cbt perf_monitoring.py: KeyError: pid'
+  : '81515': 24
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287': 1
+    '80729': 1
+    '80920': 2
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '80729': 1
+titles:
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '80729': test_pg_merging.sh - osd-pg-merging - ceph_abort("unexpected extent type")
+  '80920': 'seastore: Assertion `extent->get_last_committed_crc() == extent->calc_crc32c()'' failed'
+  '81515': 'CBT: KeyError in monitoring/perf_monitoring.py Line 41: perf_cmd = f"{self._perf_cmd} {self._args_template} &".format(perf_dir=perf_dir)'

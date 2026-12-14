@@ -1,0 +1,35 @@
+id: "82998"
+tracker: https://tracker.ceph.com/issues/82998
+title: "tentacle: qa/suites/rados/singleton-nomsgr: read-balancer-operations fails on cluster log check due to unignored PG_AVAILABILITY health warning"
+kind: test
+tree: cluster-log/health
+facts:
+  check: '^PG_AVAILABILITY$'
+match:
+  description: 'read-balancer-operations'
+confirm:
+  - file: teuthology.log
+    pattern: 'cluster \[WRN\] Health check failed: Reduced data availability: .*\(PG_AVAILABILITY\)'
+exclude:
+  - file: remote/*/log/ceph-mon.*.log.gz
+    pattern: '"message": "pg \S+ is stuck peering for \d+[smh], current state peering'
+notes: |
+  The rados/singleton-nomsgr/all/read-balancer-operations suite runs the
+  rados/test_read_balancer.sh workunit, which creates pools and scales pg_num up and down
+  with the autoscaler bulk flag. While PGs split, merge and peer, mon.a logs
+  '[WRN] Health check failed: Reduced data availability: N pg(s) inactive[, M pg(s) peering]
+  (PG_AVAILABILITY)', which clears shortly afterwards. The workunit finishes with PASS, but the
+  suite yaml has no log-ignorelist for \(PG_AVAILABILITY\) (unlike the sibling balancer.yaml
+  and osd_stale_reads.yaml), so the teardown cluster-log scan in tasks.ceph fails the job.
+  Workaround: add \(PG_AVAILABILITY\) to log-ignorelist in read-balancer-operations.yaml.
+  Seen in tentacle runs.
+  Tracker 82998 is marked Duplicate of 72462: where mon.a's own log says a PG was 'stuck
+  peering' (a false report from a stale last_peered; the tentacle backport PR 71776 is
+  missing from the build), the job belongs to record 72462, and the exclude keeps it out of
+  this one. This record keeps only the read-balancer-operations jobs whose mon log has no
+  such line.
+examples:
+  - skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706698
+learned:
+- "2026-11-10 Bob, from skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706698, as a reviewer said"
+- "2026-11-30 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753827, as a reviewer said"

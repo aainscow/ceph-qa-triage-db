@@ -1,0 +1,23 @@
+id: "84243"
+tracker: https://tracker.ceph.com/issues/84243
+title: "rados/thrash-erasure-code: wait_for_recovery times out because a pool created mid-thrash with fewer OSDs in than k stays creating+incomplete (rados-bench + wide EC profiles, min_in 4)"
+kind: test
+tree: timeout/slow-ops/new-pool-creating-incomplete
+facts:
+  stuck_state: '^creating\+incomplete$'
+match:
+  description: 'thrash-erasure-code'
+notes: |
+  In rados/thrash-erasure-code, workloads/rados-bench sets use-pool-config, so each
+  of radosbench's sequential unique_pool creations uses the job's EC profile. That
+  profile can be wide (k=8 m=6, k=10 m=4, ...), while thrashers/*.yaml keep min_in: 4.
+  If a pool is created while the thrasher has fewer OSDs in than k, CRUSH cannot
+  place its shards, and all its PGs stay creating+incomplete. The thrasher's
+  wait_for_recovery then fails with only that pool's PGs in its "dumping pgs not
+  recovered yet" list, the daemon watchdog kills the cluster, and radosbench ends
+  with MaxWhileTries (800 tries / 4800s). No PG is recovery_unfound, unlike #82013,
+  #78378 and #57600. The fix is in QA: min_in of at least k+1 for wide profiles.
+examples:
+  - skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial/781122
+learned:
+- "2026-12-09 Claude, from skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial/781122, as qa_triage (claude+files) said"

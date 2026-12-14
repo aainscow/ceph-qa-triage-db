@@ -1,0 +1,34 @@
+id: "75212"
+tracker: https://tracker.ceph.com/issues/75212
+title: "Rocky10 - MismatchedFree leak coming from ceph::common::CephContext via ceph-mon"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/67230
+    branch: main
+    fixed_in: v20.3.0-6292-ga4afb10007
+tree: valgrind
+facts:
+  kind: '^MismatchedFree$'
+  frames: '__cxa_finalize'
+match:
+  reason: 'valgrind error: MismatchedFree'
+confirm:
+  - file: teuthology.log
+    pattern: '^operator delete\[\]\(void\*, std::align_val_t\)\s*$'
+  - file: teuthology.log
+    pattern: '^__cxa_finalize\s*$'
+notes: |
+  Valgrind reports Mismatched free() / delete / delete [] for a delete of a std::map node
+  made in a static destructor that runs at process exit (__cxa_finalize, _dl_fini, exit).
+  GCC 14 folds the identical aligned delete operators into one symbol, so valgrind flags
+  the plain delete as a delete[] (align_val_t). The daemon exits with status 42 under
+  valgrind (mon.a in this job). The fix is PR 67230 (qa/valgrind.supp), merged and fixed in
+  v20.3.0-6292-ga4afb10007; the suppression for this __cxa_finalize stack was added to that PR.
+  The build of this job predates the merge and has no __cxa_finalize suppression. The sibling
+  stack under ceph-osd global_init_prefork is tracker 74604, with the same cause, and is not
+  placed here. The mon.a valgrind log is not in the archive; the confirm checks read the stack
+  lines in teuthology.log.
+examples:
+  - yuriw-2026-03-07_15:37:55-rados-wip-rocky10-branch-of-the-day-2026-03-06-1772840606-distro-default-trial/93243
+learned:
+- "2026-11-12 bob-analyst, from yuriw-2026-03-07_15:37:55-rados-wip-rocky10-branch-of-the-day-2026-03-06-1772840606-distro-default-trial/93243, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

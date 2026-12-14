@@ -1,0 +1,102 @@
+run: lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba
+jobs:
+  '738363':
+    problem: '81748'
+    by: a reviewer
+    why: This is already tracked.
+    summary: cephadm bootstrap failed when the mon restart hit a docker container-name conflict (tracker 81748); the 'systemctl stop ... not loaded' error is only the cleanup after the rollback.
+    status: fail
+    description: rados/cephadm/smoke/{0-distro/ubuntu_22.04 0-nvme-loop agent/on fixed-2 mon_election/classic start}
+    reason: 'Command failed on gibba038 with status 5: ''sudo systemctl stop ceph-6e0f0bb3-dcb7-11f1-b932-d404e6e7d460@mon.a'''
+  '738352':
+    problem: '83018'
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the tree explained it conclusively, so the tool calls it new: "systemctl stop ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033" failed with status 5: Failed to stop ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033.service: Unit ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033.service not loaded.. Nobody has looked for its cause. Find it, beyond the symptom where the tree stopped: read the logs around the failure, the daemons'' logs and the source. Search the tracker: if an issue describes this failure, add a record for it. If none does, leave "problem" null, and say in the summary what failed and why, for a person to file. If the explanation stops at a symptom, teach the tree the cause, with a node at "": it is asked after the tree''s answer, and answers done with the cause, or unknown to leave the explanation as it is.'
+    summary: 'cephadm bootstrap on Docker failed at ''systemctl restart'' of the mon, because docker found the container name still in use. The ''systemctl stop ... not loaded'' failure is only the teardown''s follow-up (tracker #83018, same cause as #81748).'
+    status: fail
+    description: rados/cephadm/osds/{0-distro/ubuntu_24.04 0-nvme-loop 1-start 2-ops/repave-all}
+    reason: 'Command failed on gibba033 with status 5: ''sudo systemctl stop ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033'''
+  '738364':
+    problem: '83013'
+    by: a reviewer
+    why: This is already tracked.
+    summary: The install task could not find Rocky 10 packages on shaman for the v20.2.0 tag. This is tracker 83013, and no record for it existed.
+    status: fail
+    description: rados/upgrade/cephx/release-X/{conf ignore_health ms_bind/v1 rocky_10 roles tasks/{00-from/v20.2.0 01-debug 02-workload/none 03-upgrade 04-allow-aes256k 05-service-auth-keys 06-insecure-create 07-client-auth-keys/all 08-allowed-ciphers/aes256k 09-cephx-service-upgrade 10-wipe-service-keys/sleep 11-daemon-restart/yes 12-workload-after-rotate/radosbench 13-healthy}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=rocky%2F10%2Fx86_64&sha1=69f84cc2651aa259a15bc192ddaabd3baba07489
+  '738372':
+    problem: '83019'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: I want to make sure again that this issue is not related to the PR getting tested.; this is the analyst''s answer, not theirs'
+    summary: 'Right: the rebuild-stats active-rebuild onset armed by osd.1 was never passed to osd.2 before osd.1 went down, so osd.2 armed its own. This matches tracker 83019 (product bug from PR #72144''s rebuild-latch code), and the pool-migration branch under test is not the cause.'
+    status: fail
+    description: rados/standalone/{supported-random-distro/{rocky_10} workloads/osd}
+    reason: 'Command failed (workunit test osd/osd-recovery-stats.sh) on gibba022 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=89e00bc9e1ed2bf8c649a810d34fbd74f4bc5cd5 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/standalone/osd/osd-recovery-stats.sh'''
+  '738391':
+    problem: '56788'
+    by: a reviewer
+    why: This is already tracked.
+    summary: 'osd.4 aborted in KernelDevice::_aio_thread() after its block device returned ENOSPC (-28). That is the known #56788, which had no record, so the tool called the job new.'
+    status: dead
+    description: rados/upgrade/cephx/X/{conf ignore_health ms_bind/v2 rocky_10 roles tasks/{00-install 01-ceph 02-debug 03-workload/radosbench 04-allow-aes256k 05-service-auth-keys 06-insecure-create 07-client-auth-keys/admin 08-allowed-ciphers/insecure 09-cephx-service-upgrade 10-wipe-service-keys/yes 11-daemon-restart/no 12-workload-after-rotate/radosbench 13-healthy}}
+    reason: hit max job timeout
+  '738498':
+    problem: '83024'
+    by: a reviewer
+    why: ''
+    summary: the monitor's rocksdb thread-pool queue (a ThreadPoolImpl BGItem deque node queued by the compact thread) stays reachable at exit because rocksdb 9.11 never destroys Env::Default(), and qa/valgrind.supp has no rule for it; it was hidden behind the OpenSSL EVP_CIPHER_fetch leak, which a suppression now covers, so teuthology reports this one (remote/gibba017/log/valgrind/mon.a.log.gz:142)
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{avl} base mem$/{normal-2} onode-segment$/{256K} write$/{v1/{compr$/{no$/{no}} v1}}}} rados read-affinity/balance rpm_latest tasks/rados_api_tests validater/valgrind}
+    reason: 'valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate'
+  '738604':
+    problem: '78179'
+    by: a reviewer
+    why: This one is tracked.
+    summary: cephadm add-repo on Ubuntu 24.04 fetched release.asc but apt ignored the key, so apt-get update failed with NO_PUBKEY; this is tracker 78179, which had no record.
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_24.04 agent/on mon_election/connectivity task/test_cephadm_repos}
+    reason: 'Command failed (workunit test cephadm/test_repos.sh) on gibba039 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=89e00bc9e1ed2bf8c649a810d34fbd74f4bc5cd5 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_repos.sh'''
+  '738405':
+    problem: '82976'
+    by: a reviewer
+    why: This one is tracked.
+    summary: ceph_test_objectstore BlueStore DeferredReplayTest fails, then aborts in BlueStore::umount on ceph_assert(alloc); this is tracker 82976's failure, which no record covered
+    status: fail
+    description: rados/objectstore/{backends/objectstore-memstore supported-random-distro/{ubuntu_24.04}}
+    reason: 'Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn 16384 && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log" ceph_test_objectstore --gtest_filter=*/0 --gtest_catch_exceptions=0\'''''
+  '738582':
+    problem: '81661'
+    by: Claude Code for aainscow
+    why: '81661 (fix PR 72673). The abort is on EC shard pg 4.1s0 (''pg[4.1s0( ... bad op order, already applied N > this M'', teuthology.log:245483) during TestCls2PCQueue/FastEC: on an allow_ec_optimizations pool, CALL ops run in a coroutine, and ops requeued from obc waiters land behind newer ops on waiting_for_coro_op, which is 81661. The crash/abort/specific node sends every TestCls2PCQueue bad op order to cls-2pc-queue-concurrent-op-order, but that branch''s example (570014) aborted on a replicated pg (pg[3.7( ...); an abort on an EC shard pg (pg[N.Xs<shard>( ...) belongs to 81661. A main bug, not caused by PR #69112.'
+    summary: 'Result is right: the abort is the Fast EC coroutine requeue-ordering bug, 81661; the record and node already cover it.'
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-2 d-thrash/default/{default thrashosds-health} mon_election/classic msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{bitmap} base mem$/{normal-1} onode-segment$/{512K-onoff} write$/{v2/{compr$/{no$/{no}} v2}}}} rados read-affinity/default rpm_latest tasks/rados_cls_all validater/lockdep}
+    reason: The WatchDog barked due to Daemon ceph.osd.1 has failed
+  '738433':
+    problem: '82290'
+    by: Claude Code for aainscow
+    why: '82290, a regression in pool-migration PR #69112, which this batch tests. The client resent ''osd pool create'' (msgr failure injection / mon thrash). With #69112, OSDMonitor answers a create for a pool that is only in pending_inc.new_pool_names with ''already exists'' (rc 0) before the pool is committed; main waits for the commit. The leader mon''s log shows the create ''=> 0 ... already exists'', then ''osd pool set <pool> allow_ec_optimizations true'' ''=> -2 ... unrecognized pool'' at the same epoch, and the pool created an epoch later. The fast_ec EC-pool test helper''s error path then uses the cluster handle after ''librados: shutdown'', so the gtest binary segfaults instead of failing cleanly: that crash is test bug tracker 83011 (fix PR 73740), which only turns 82290 into a segfault. Put the job in 82290 and mention 83011 in the notes; 83011 is not a duplicate of 82290, so it does not belong under also. The fix for 82290 is PR 73741. Job 738574 of the same run (rados/monthrash:
+      api_aio, api_io_pp, api_watch_notify) failed the same way and the same record should place it.'
+    summary: 'Resent ''osd pool create'' got an early ''already exists'' reply (PR #69112 regression, tracker 82290), so ''allow_ec_optimizations'' failed with ENOENT and the EC test helper segfaulted (83011); the tool called it new.'
+    status: fail
+    description: rados/basic/{ceph clusters/{fixed-2} mon_election/connectivity msgr-failures/many msgr/async-v1only objectstore/{bluestore/{alloc$/{avl} base mem$/{normal-2} onode-segment$/{none} write$/{random/{compr$/{no$/{no}} random}}}} pool-migration$/{none-3} rados rados_op_timeout supported-random-distro/{ubuntu_24.04} tasks/rados_api_tests}
+    reason: 'Command failed (workunit test rados/test.sh) on gibba002 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=89e00bc9e1ed2bf8c649a810d34fbd74f4bc5cd5 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test.sh'''
+  '738431':
+    problem: '81748'
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the judge (bob) said new : test_cephadm.sh: mon.a restart fails, docker container name already in use; no known record matches. If a tracker issue already describes this failure, find it and add a record for it, so that the checks place jobs like this one. If none does, say so: a person will file one. Searching the tracker for "cephadm mon.a restart docker Conflict", "test_cephadm.sh systemctl restart mon.a failed", "container name already in use ceph mon" found: #81748 Bug #81748 (New): cephadm bootstrap on Docker: systemctl restart ceph-<fsid>@mon.a fails with "container name  already in use" (possible race); #82883 Bug #82883 (Fix Under Review): ceph-orchestrator-rook-e2e fails on every PR: Rook master''s CRDs need a newer Kubernetes than the builders'' minikube; #82459 Bug #82459 (New): rgw: GET ?layout crashes radosgw on an object whose head has no manifest attribute, and the handler sends 200 before building the layout; #82444 Bug #82444 (New):
+      rgw: a bucket whose entry point is from before version 8 answers NoSuchBucket since Octopus, although radosgw still decodes its embedded bucket info; #82441 Bug #82441 (New): rgw: bucket check --check-objects --fix retries a failed listing page without end, so the CLI never returns and the admin API request keeps listing; #82428 Bug #82428 (New): rgw: HEAD/GET of an Object Lock object aborts radosgw when its stored retention attribute has trailing bytes; #81372 Bug #81372 (New): CephFS kernel client leaks inode references on file-lock rollback, causing busy-inode WARN/BUG on unmount; #81282 Bug #81282 (New): main: rados/basic/rados_workunit_loadgen_mix Wanted 2 disks of ~1700 GB (rotational=False), but only matched 1: [''nvme2n1'']; #80926 Feature #80926 (New): mgr/cephadm: staged switch — stage the new deployment while the daemons serve, then switch a whole group with one restart each (MDS behind fail_fs first); #80441 Bug #80441 (New): ceph-volume activate probes every block device
+      (including /dev/rbdN) with show-label before trying LVM; it hangs in D state when that RBD''s PGs are inactive, deadlocking OSD start on hosts with krbd mappings. The first 5 are in tracker-<number>.txt.'
+    summary: 'test_cephadm.sh: cephadm bootstrap''s `systemctl restart ceph-<fsid>@mon.a` fails on Docker, bootstrap rolls back, workunit exits 1 (#81748)'
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_24.04 agent/on mon_election/connectivity task/test_cephadm}
+    reason: 'Command failed (workunit test cephadm/test_cephadm.sh) on gibba035 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=89e00bc9e1ed2bf8c649a810d34fbd74f4bc5cd5 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cephadm/test_cephadm.sh'''
+  '738457':
+    problem: '83026'
+    by: Claude Code for aainscow
+    why: '83026, a race in the QA thrasher itself (qa/tasks/ceph_manager.py OSDThrasher.test_pool_min_size), not in the Ceph code under test. The pulpito reason ''reached maximum tries (800) after waiting for 4800 seconds'' is only the aftermath: radosbench waits 4800 s on a cluster the daemonwatchdog already killed. The real failure is earlier: ''tasks.thrashosds.thrasher:Choosing PG 5.b with acting set []'' (teuthology.log:4189276) followed by ''assert most_killable < len(acting_set)'' / AssertionError, then ''daemonwatchdog: OSDThrasher failed'' and ''BARK! unmounting mounts and killing all daemons''. Sequence: radosbench (workloads/rados-bench, unique_pool) removed its pool while the thrasher was in wait_for_recovery, so recovery ''completed'' (07:42:11 ''recovered!''), the loop logged ''No pools yet, waiting'' and slept 5 s, radosbench created the next pool (07:42:12), and 5 s later pg dump still listed most of the new pool''s PGs as ''unknown'' with an empty acting set, so get_rand_pg_acting_set
+      returned []. The same happened in job 744198 of run aainscow-2026-11-10_21:59:51-rados-wip-aainscow-poolmig-rerun-261110-distro-default-gibba (''Choosing PG 4.b with acting set []''); the same record should place it. Keep the record tight to the empty acting set: sibling forms of this thrasher race have their own trackers and must NOT be placed under 83026: 70818 (''No pgs; doing nothing'' then TypeError on None, fixed by PR 64016), 72578 (''No pgs; trying again'' when the pool is deleted under the pick) and 70519 (acting set containing 2147483647, e.g. main job vallariag-2026-11-06_10:24:14-rados-wip-vallari-testing-20261105.122008-main-distro-default-trial/722091). Not caused by pool-migration PR #69112 (its QA change only touches wait_for_clean, and pool migration is disabled in this job); main runs reach the same pick and usually win the race.'
+    summary: Thrasher race in test_pool_min_size (empty acting set for a just-created radosbench pool) killed the thrasher; the MaxWhileTries timeout is only the aftermath. Belongs to 83026.
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{on profile/isa-k=2-m=1} fast/normal} mon_election/connectivity msgr-failures/osd-delay objectstore/{bluestore/{alloc$/{avl} base mem$/{low} onode-segment$/{none} write$/{random/{compr$/{no$/{no}} random}}}} pool-migration$/{none-2} rados recovery-overrides/{more-partial-recovery} supported-random-distro/{ubuntu_24.04} thrashers/minsize_recovery thrashosds-health workloads/rados-bench}
+    reason: reached maximum tries (800) after waiting for 4800 seconds

@@ -1,0 +1,9 @@
+run: yuriw-2026-07-24_14:18:54-rados-wip-yuri15-testing-20260723.210930-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '397081':
+    tree: hung/command
+    facts:
+      task: ''
+      hung_task: cephadm.shell
+      command: ceph cephadm osd activate $HOST; while ! ceph orch ps | grep $OSD | grep running ; do sleep 5 ; done

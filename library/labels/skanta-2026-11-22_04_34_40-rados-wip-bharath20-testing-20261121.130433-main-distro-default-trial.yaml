@@ -1,0 +1,34 @@
+run: skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial
+jobs:
+  '781023':
+    problem: '82999'
+    by: qa_triage (bob+files)
+    why: 'The tool decided this job by itself: duplicate 82999 (explain -> prefilter -> confirm -> fix-check). Its judge (bob), asked to check that, disagrees: it says new : rados/encoder on Ubuntu 26.04: shaman has no ready tentacle packages, so the install failed with VersionNotFoundError. Find out from the logs which is right. If the judge is, change the records, or the tree (mend a node on its path that answered it wrongly, or add one where it stopped), so that the tool gets jobs like this one right by itself; if the tool is, say why.'
+    summary: The tool was right. The install of tentacle packages for Ubuntu 26.04 failed with VersionNotFoundError, which is what TR 82999 covers. The judge's "new" is wrong.
+    status: fail
+    description: rados/encoder/{0-start 1-tasks supported-random-distro/{ubuntu_26.04}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=ubuntu%2F26.04%2Fx86_64&ref=tentacle
+  '781122':
+    problem: '84243'
+    by: qa_triage (claude+files)
+    why: 'No record placed this job, and the judge (claude) said unsure : EC k=8 m=6 thrash: wait_for_recovery timed out after unfound objects, then radosbench MaxWhileTries; 82013 unconfirmed. If a tracker issue already describes this failure, find it and add a record for it, so that the checks place jobs like this one. If none does, say so: a person will file one. Searching the tracker for "wait_for_recovery recovery_unfound erasure", "thrash-erasure-code rados-bench unfound", "isa k=8 m=6 wait_for_recovery" found: #84243 Bug #84243 (New): rados/thrash-erasure-code: wait_for_recovery times out because a pool created mid-thrash with fewer OSDs in than k stays creating+incomplete (rados-bench + wide EC profiles, min_in 4); #78378 Bug #78378 (New): EC thrash test: 1 pg recovery_unfound; #57600 Bug #57600 (New): thrash-erasure-code: AssertionError: wait_for_recovery timeout due to "active+recovery_unfound+degraded+remapped" pg. The first 3 are in tracker-<number>.txt.'
+    summary: 'TR 84243: radosbench created a k=8 m=6 EC pool mid-thrash with only 7 OSDs in, its 16 PGs stayed creating+incomplete, wait_for_recovery timed out, then radosbench hit MaxWhileTries. Not #82013 or any recovery_unfound issue.'
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_off num_zones/1/{1 profile/isa-k=8-m=6-technique=cauchy} on} fast/fast} mon_election/connectivity msgr-failures/fastclose objectstore/{bluestore/{alloc$/{stupid} base mem$/{low} onode-segment$/{none} write$/{random/{compr$/{yes$/{lz4}} random}}}} pool-migration$/{none-1} rados recovery-overrides/{more-async-recovery} supported-random-distro/{rocky_10} thrashers/default thrashosds-health workloads/rados-bench}
+    reason: reached maximum tries (800) after waiting for 4800 seconds
+  '781267':
+    problem: '76294'
+    by: adam
+    why: agreed with claude+files's response to their doubt
+    summary: 'osd.7 reported a slow request: a client read on rbd PG 1.2 waited for peering while mon-stretch-ec-mode-5-mons-8-osds.sh moved OSDs in CRUSH. That is TR 76294 in the EC variant of the stretch job, not TR 84243, which is a thrash-erasure-code wait_for_recovery timeout.'
+    status: fail
+    description: rados/singleton/{all/stretch-ec-mode-5-mons-8-osds balance_reads/balance_reads_off mon_election/classic msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{stupid} base mem$/{low} onode-segment$/{256K} write$/{v1/{compr$/{yes$/{snappy}} v1}}}} pool-migration$/{enabled} rados supported-random-distro/{rocky_10}}
+    reason: '"2026-11-22T06:53:07.529971+0000 osd.7 (osd.7) 3 : cluster [WRN] 1 slow requests (by type [ ''delayed'' : 1 ] most affected pool [ ''rbd'' : 1 ])" in cluster log'
+  '781214':
+    problem: '84244'
+    by: qa_triage (claude+files)
+    why: 'No record placed this job, and the judge (claude) said new : test_extra_daemon_features (rocky_10): container.foo/bar systemctl start failed on trial007, wait_for_service timed out. If a tracker issue already describes this failure, find it and add a record for it, so that the checks place jobs like this one. If none does, say so: a person will file one. Searching the tracker for "test_extra_daemon_features systemctl start", "container.foo systemctl start failed", "test_extra_daemon_features rocky" found: #84244 Bug #84244 (New): podman pull from quay.io fails with "happened during read: unexpected EOF" in trial lab (recurrence of #78448): test_extra_daemon_features custom containers fail to start. It is in tracker-<number>.txt.'
+    summary: 'test_extra_daemon_features (rocky_10): cephadm could not start the custom containers container.foo/container.bar on trial007 ("systemctl start" failed), so wait_for_service for container.bar timed out at 1/2. Tracker #84244 was filed from this job and says a quay.io image pull broke off with "unexpected EOF". The job is a duplicate of #84244, not new.'
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/rocky_10 agent/off mon_election/classic task/test_extra_daemon_features}
+    reason: reached maximum tries (300) after waiting for 300 seconds

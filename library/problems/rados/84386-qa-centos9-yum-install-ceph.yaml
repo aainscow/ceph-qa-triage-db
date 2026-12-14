@@ -1,0 +1,38 @@
+id: "84386"
+tracker: https://tracker.ceph.com/issues/84386
+title: 'qa: centos9 "yum install ceph-radosgw" fails — EPEL thrift-0.25.0 obsoletes thrift-0.15.0, breaks squid/19.2.8 el9 package deps'
+kind: infra
+tree: infra/packages/obsoletes-conflict
+facts:
+  obsoleting: '^thrift0\.25-'
+notes: |
+  The cause: EPEL's security update FEDORA-EPEL-2026-c1e705f044 (libarrow-9.0.0-17.el9,
+  thrift0.25-0.25.0-2.el9; pushed stable 2026-12-12 00:48 UTC) ships thrift0.25, which
+  obsoletes thrift <= 0.25.0-2.el9, so it replaces thrift-0.15.0-4.el9, and it rebuilds
+  parquet-libs-9.0.0-17.el9 against libthrift-0.25.0.so. Ceph el9 builds made before that
+  (reef 18.2.8, squid 19.2.2 / 19.2.7 and the 19.2.8 candidate, tentacle 20.2.0 / 20.2.5)
+  link librados2 against libthrift-0.15.0.so and ceph-radosgw against libparquet.so.900.
+  'sudo yum -y install ceph-radosgw', or the install task's whole package list, then fails
+  with exit 1. dnf prints the conflict: 'Problem: package thrift0.25-... from epel obsoletes
+  thrift <= 0.25.0-2.el9 provided by thrift-0.15.0-4.el9.x86_64 from epel', then 'package
+  librados2-... from ceph requires libthrift-0.15.0.so()(64bit), but none of the providers
+  can be installed', then 'conflicting requests'. The tree's infra/packages node reads
+  these two lines and answers obsoletes-conflict, with the obsoleting package as the fact
+  obsoleting. This record takes the ones where that package is thrift0.25, whatever ceph
+  release is being installed.
+  Hit by every centos 9 job that installs such a build with yum: in rados runs on main
+  this means the suites that install an older release (thrash-old-clients 1-install/*,
+  upgrade/cephx/release-X, upgrade/parallel). In the squid 19.2.8 validation runs it hit
+  rados, fs, orch, rgw, smoke and upgrade-clients. Run
+  yuriw-2026-12-12_01:25:32-rados-wip-yuri3-testing-20261211.211735-umbrella had 14 such
+  jobs (844764 844770 844856 844872 844938 844954 845037 845043 845136 845144 845223
+  845250 845303 845311).
+  It is repository drift, not the code under test. It clears when ceph's own el9
+  builds of those releases are rebuilt against thrift0.25, or when teuthology pins or
+  preinstalls the old thrift and libarrow before installing ceph. Other install failures, such as
+  mirror 404s (74708, 24347), a missing package (75730) or a shared machine (74774), print
+  no obsoletes conflict.
+examples:
+  - yuriw-2026-12-12_01:25:32-rados-wip-yuri3-testing-20261211.211735-umbrella-distro-default-trial/844764
+learned:
+- "2026-12-14 claude-opus, from yuriw-2026-12-12_01:25:32-rados-wip-yuri3-testing-20261211.211735-umbrella-distro-default-trial/844764, as Claude Code for aainscow said"

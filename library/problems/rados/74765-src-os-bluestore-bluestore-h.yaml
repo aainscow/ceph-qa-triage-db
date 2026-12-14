@@ -1,0 +1,27 @@
+id: "74765"
+tracker: https://tracker.ceph.com/issues/74765
+title: "./src/os/bluestore/BlueStore.h: 4588: FAILED ceph_assert(cur >= size_less)"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/67312
+    branch: main
+    fixed_in: v20.3.0-5515-ga83528d62e
+tree: crash/client/unnamed/ceph-bluestore-tool-vselector-sub-usage-assert
+confirm:
+  - file: teuthology.log
+    pattern: "BlueStore\\.h: \\d+: FAILED ceph_assert\\(cur >= size_less\\)"
+  - file: teuthology.log
+    pattern: "BlueFS::_drop_link_DF"
+notes: |
+  ceph-bluestore-tool bluefs-bdev-expand (BlueStore::expand_devices -> _open_db_and_around ->
+  _open_db -> rocksdb DB::Open -> DeleteObsoleteFiles -> BlueRocksEnv::DeleteFile ->
+  BlueFS::unlink -> _drop_link_DF) aborts in RocksDBBlueFSVolumeSelector::sub_usage with
+  ceph_assert(cur >= size_less). The volume selector's usage was not updated properly after
+  enveloped WAL recovery, an incomplete fix for #74091, so deleting a file subtracts more
+  than the selector has recorded. Hits osd-bluefs-volume-ops.sh TEST_bluestore at the
+  bluefs-bdev-expand step. Fixed by PR 67312 (os/bluestore: fix vselector update after
+  enveloped WAL recovery).
+examples:
+  - skanta-2026-02-07_05:16:09-rados-wip-bharath5-testing-2026-02-06-2052-distro-default-trial/39432
+learned:
+- "2026-11-30 bob-analyst, from skanta-2026-02-07_05:16:09-rados-wip-bharath5-testing-2026-02-06-2052-distro-default-trial/39432, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

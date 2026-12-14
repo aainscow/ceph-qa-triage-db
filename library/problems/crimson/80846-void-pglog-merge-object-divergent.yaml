@@ -1,0 +1,32 @@
+id: "80846"
+tracker: https://tracker.ceph.com/issues/80846
+title: "void PGLog::_merge_object_divergent_entries(const IndexedLog&,..) , ceph_assert(i->prior_version == last || i->is_error())"
+kind: product
+tree: crash/signal
+facts:
+  daemon_type: '^osd$'
+match:
+  description: 'crimson'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: "In function 'static void PGLog::_merge_object_divergent_entries.*ceph_assert\\(i->prior_version == last \\|\\| i->is_error\\(\\)\\)"
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: 'Got SIGABRT on shard \d+'
+notes: |
+  A crimson OSD (seastore) aborts while peering, in PGLog::_merge_object_divergent_entries
+  (src/osd/PGLog.h), on ceph_assert(i->prior_version == last || i->is_error()); the backtrace
+  runs through PGLog::proc_replica_log < PeeringState::GetMissing::react(MLogRec). The cause is
+  a mismatch between the PG's log and its info, as in tracker 67366 (an older, still open issue
+  for a different assert in the same function, objiter->second->version > last_divergent_update,
+  whose analysis is the same PG log and info mismatch after an OSD restart). It is not 76287
+  (the _handle_dups assert, ceph_assert(i->version > other.tail)).
+  The crimson OSD logs the assert and 'Got SIGABRT on shard N' only in its own log, not
+  'Caught signal', so the tree finds no crash in teuthology.log and stops at
+  crash/signal/no-backtrace: teuthology only reports a core of 'ceph-osd -i N', the daemon
+  watchdog reporting that OSD failed while the thrasher was not killing it, and the workload
+  (radosbench) timing out with MaxWhileTries. The cause is therefore taken from the OSD's own
+  log, which the confirm checks read. The tracker is open and has no fix.
+examples:
+  - jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559472
+learned:
+- "2026-11-30 bob-analyst, from jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559472, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

@@ -1,0 +1,39 @@
+id: "78983"
+tracker: https://tracker.ceph.com/issues/78983
+title: "Runtime Error: Exiting scrub checking -- not all pgs scrubbed."
+kind: product
+tree: other
+match:
+  reason: 'Exiting scrub checking -- not all pgs scrubbed'
+confirm:
+  - file: teuthology.log
+    pattern: "raise RuntimeError\\('Exiting scrub checking -- not all pgs scrubbed\\.'\\)"
+  - file: teuthology.log
+    pattern: 'qa/tasks/ceph\.py", line \d+, in osd_scrub_pgs'
+notes: |
+  At teardown the ceph task (qa/tasks/ceph.py osd_scrub_pgs) deep-scrubs every OSD and polls
+  until every PG's last_scrub_stamp is newer than the time it started. It re-sends
+  'pg deep-scrub <pgid>' every sixth poll for PGs that have not advanced and raises
+  RuntimeError('Exiting scrub checking -- not all pgs scrubbed.') after 40 polls with no
+  progress. In the jobs seen, one PG (a replicated-pool PG such as 2.3, 2.4 or 2.6) stays
+  without a newer last_scrub_stamp (in the tracker's jobs, in active+clean+scrubbing+deep)
+  while all others scrub within seconds.
+  The root cause (why that PG's deep scrub stalls, or why its new stamp is not reported) is
+  not yet known; only the OSD logs of the PG's primary and replicas can show it. The tracker
+  notes it is not exclusive to EC tests and relates it to #68770.
+  Tracker 68770 ("PG scrub timing out") is the same failure: the same osd_scrub_pgs
+  traceback, and people file these jobs there too, so it is listed under `also`. Its
+  reviewers list nmordech-2026-02-25_11:36:23-rados-wip-rocky10-branch-of-the-day-2026-02-24-1771941190-distro-default-trial/70026
+  (rados/thrash, thrashers/mapgap_host, dedup-io-snaps), where only PG 2.4 never got a newer
+  stamp for 14 minutes and nothing crashed. 68770's latest theory (2026-06-03) is the mgr
+  accepting newer reported_seq stats with a stale last_scrub_stamp from a fenced OSD in
+  osd_stale_read (src/mgr/ClusterState.cc); a job without that test does not show it.
+  The tool's tree stops at the failure reason (path 'other').
+examples:
+  - skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial/703413
+  - nmordech-2026-02-25_11:36:23-rados-wip-rocky10-branch-of-the-day-2026-02-24-1771941190-distro-default-trial/70026
+also:
+  - "68770"
+learned:
+- "2026-11-11 Bob, from skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial/703413, as a reviewer said"
+- "2026-11-12 bob-analyst, from nmordech-2026-02-25_11:36:23-rados-wip-rocky10-branch-of-the-day-2026-02-24-1771941190-distro-default-trial/70026, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

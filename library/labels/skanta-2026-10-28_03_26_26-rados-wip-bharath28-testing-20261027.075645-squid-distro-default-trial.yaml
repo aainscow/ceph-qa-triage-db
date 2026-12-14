@@ -1,0 +1,34 @@
+run: skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial
+jobs:
+  '685092':
+    problem: '77735'
+    by: aainscow
+    why: 'A rados/mgr job: people place these evictions of the mgr session (after a mgr respawn) in 77735, "rados/mgr - cluster [WRN] evicting unresponsive client", which is open. 73278 is the fs/full one: its fix, PR 65693 (squid backport 66126), only adds the ignore to qa/suites/fs/full/tasks/mgr-osd-full.yaml, which rados/mgr jobs do not run.'
+    summary: mds.b evicted the mgr's leftover libcephfs session about 300 s after the test restarted the mgr. The tree's cause is right, but this rados/mgr job belongs in open tracker 77735, not 73278, whose fix only covers fs/full.
+    status: fail
+    description: rados/mgr/{clusters/{2-node-mgr} debug/mgr distro/{ubuntu_latest} mgr_ttl_cache/enable mon_election/classic random-objectstore$/{bluestore-comp-lz4} tasks/{1-install 2-ceph 3-mgrmodules 4-units/prometheus}}
+    reason: '"2026-10-28T07:22:57.644749+0000 mds.b (mds.0) 1 : cluster [WRN] evicting unresponsive client trial119:z (4816), after 303.284 seconds" in cluster log'
+  '685105':
+    problem: '63192'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: The time between the rbd pool being created and POOL_APP_NOT_ENABLED being detected is more than 5 minutes, so I''m not sure this would fix this problem?; this is the analyst''s answer, not theirs'
+    summary: The job failed on a transient POOL_APP_NOT_ENABLED warning raised for a brand-new pool and cleared about 2 s later. This is tracker 63192, fixed by PR 57836 on main but not yet backported to squid. The tool wrongly called it new.
+    status: fail
+    description: rados/singleton-nomsgr/{all/read-balancer-operations mon_election/classic rados supported-random-distro$/{centos_latest}}
+    reason: '"2026-10-28T07:14:31.557923+0000 mon.a (mon.0) 101 : cluster [WRN] Health check failed: 1 pool(s) do not have an application enabled (POOL_APP_NOT_ENABLED)" in cluster log'
+  '685166':
+    problem: '77737'
+    by: a reviewer
+    why: 'It looks similar to this: https://tracker.ceph.com/issues/77737'
+    summary: test_mon_osdmap_prune.sh failed because the duplicate-command check found the monitor returning inconsistent data for pruned epoch 247 under monthrash (TR 77737), but the node only checked for 3822-byte monmap-payload responses and missed this DUP-inconsistency variant
+    status: fail
+    description: rados/monthrash/{ceph clusters/3-mons mon_election/classic msgr-failures/few msgr/async-v1only objectstore/bluestore-bitmap rados supported-random-distro$/{ubuntu_latest} thrashers/force-sync-many workloads/rados_mon_osdmap_prune}
+    reason: 'Command failed (workunit test mon/test_mon_osdmap_prune.sh) on trial089 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=0fa63de0b47e3dc03d6d58b786253338c68b05ea TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/mon/test_mon_osdmap_prune.sh'''
+  '685220':
+    problem: '83287'
+    by: a reviewer
+    why: 'I''ve raised this tracker: https://tracker.ceph.com/issues/83287 - can this be recorded as a new problem with this tracker?'
+    summary: osd_recovery's second `rados bench` hangs because osd.2 was killed and is only revived after the bench returns. The tree explained this correctly, but no record held it, so it came out as new. I added a record under the reviewer's tracker 83287.
+    status: dead
+    description: rados/singleton/{all/osd-recovery mon_election/classic msgr-failures/none msgr/async-v1only objectstore/bluestore-hybrid rados supported-random-distro$/{ubuntu_latest}}
+    reason: hit max job timeout

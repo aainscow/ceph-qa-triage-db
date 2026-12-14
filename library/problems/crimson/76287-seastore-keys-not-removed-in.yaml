@@ -1,0 +1,41 @@
+id: "76287"
+tracker: https://tracker.ceph.com/issues/76287
+title: "SeaStore: keys not removed in omap_rm_keys"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/72668
+    branch: main
+    fixed_in: v21.3.0-4771-ga0bc160856
+tree: crash/signal
+facts:
+  daemon_type: '^osd$'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: "In function 'void _handle_dups.*ceph_assert\\(i->version > other\\.tail\\)"
+notes: |
+  In Crimson SeaStore, when omap_rm_keys was called during PG log trimming, keys were not
+  properly removed on disk in seastore's remove_kvs. When an OSD restarted and loaded its
+  PG log from disk, older trimmed entries were still present on disk, causing a divergence
+  between the expected in-memory PG log bounds and the on-disk state (leading to
+  "log bound mismatch"). Later, when PeeringState::fulfill_log constructed duplicate entries
+  via _handle_dups during peering, it encountered PG log entries with versions older than the
+  log tail and failed with ceph_assert(i->version > other.tail). Fixed by PR #72668.
+  In a job the crimson OSD's crash is only in its own log (the tree stops at
+  crash/signal/no-backtrace, "core dump, no crash logged"), where it reads
+  "In function 'void _handle_dups ... ceph_assert(i->version > other.tail)" and, earlier,
+  "(log bound mismatch, actual=[...])" for the PG. Builds older than v21.3.0-4771 do not have
+  the fix, so such jobs are duplicates, not seen-after-fix. People also place these jobs in
+  80846 (a related assert in _merge_object_divergent_entries, linked to 67366, whose analysis
+  is the same PG log and info mismatch after an OSD restart), so it is listed in `also`.
+examples:
+  - amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691672
+  - amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691639
+  - amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691801
+  - amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/702390
+  - jjperez-2026-09-24_14:34:52-crimson-rados-wip-perezjos-crimson-only-24-09-2026-PR71993-distro-debug-trial/579637
+also:
+  - "80846"
+learned:
+- "2026-11-20 bob-analyst, from amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691672, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"
+- "2026-11-20 bob-analyst, from amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691672, as the Crimson reviewers, via qa_triage (bob-analyst) said"
+- "2026-11-23 bob-analyst, from jjperez-2026-09-24_14:34:52-crimson-rados-wip-perezjos-crimson-only-24-09-2026-PR71993-distro-debug-trial/579637, as the Crimson reviewers, via qa_triage (bob-analyst) said"

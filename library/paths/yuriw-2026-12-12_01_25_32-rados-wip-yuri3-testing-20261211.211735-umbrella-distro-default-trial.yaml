@@ -1,0 +1,11 @@
+run: yuriw-2026-12-12_01:25:32-rados-wip-yuri3-testing-20261211.211735-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '844764':
+    tree: infra/packages/obsoletes-conflict
+    facts:
+      task: install
+      obsoleting: thrift0.25-0.25.0-2.el9.x86_64
+      obsoleted: thrift-0.15.0-4.el9.x86_64
+      needed_by: librados2-2:18.2.8-3.g0f9a110b.el9.x86_64
+      needs: libthrift-0.15.0.so()(64bit)

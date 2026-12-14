@@ -1,0 +1,19 @@
+run: aainscow-2026-11-11_22:19:05-rados-wip-aainscow-stretch-poolmig-main-261111c-distro-default-gibba
+code: 006ff75c878b
+jobs:
+  '749181':
+    tree: cluster-log/message/osd-teardown-queued-op
+    facts:
+      task: sequential
+      level: WRN
+      message: '1 slow requests (by type [ ''queued for pg'' : 1 ] most affected pool [ ''rbd'' : 1 ])'
+      reporter: osd.2
+      op: client.4130.0:13
+      pg: '2.2'
+  '749213':
+    tree: command/not-found
+    facts:
+      task: exec
+      command: grep disallowing boot of OSD osd.3 .*require_osd_release /var/log/ceph/ceph.log
+      status: '1'
+      host: gibba019

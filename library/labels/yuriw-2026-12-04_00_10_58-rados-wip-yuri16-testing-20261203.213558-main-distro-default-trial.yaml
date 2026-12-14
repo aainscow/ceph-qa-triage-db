@@ -1,0 +1,10 @@
+run: yuriw-2026-12-04_00:10:58-rados-wip-yuri16-testing-20261203.213558-main-distro-default-trial
+jobs:
+  '818810':
+    problem: '84069'
+    by: qa_triage (claude:sonnet+files)
+    why: 'The tool decided this job by itself: new (explain -> prefilter -> explained). Its judge (claude:sonnet), asked to check that, disagrees: it says duplicate 84069: LibRadosSplitOpZoneStats LocalizeReads gtests fail in rados-api-zones (split_op_cxx.cc:774); matches open tracker 84069. Find out from the logs which is right. If the judge is, change the records, or the tree (mend a node on its path that answered it wrongly, or add one where it stopped), so that the tool gets jobs like this one right by itself; if the tool is, say why.'
+    summary: 'LibRadosSplitOpZoneStats LocalizeReads gtest fails in rados-api-zones: known tracker 84069, which had no record.'
+    status: fail
+    description: rados/singleton/{all/rados-api-zones balance_reads/balance_reads_off mon_election/classic msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{bitmap} base mem$/{normal-1} onode-segment$/{256K} write$/{v2/{compr$/{yes$/{snappy}} v2}}}} pool-migration$/{none-3} rados supported-random-distro/{ubuntu_24.04}}
+    reason: 'Command failed (workunit test rados/test_rados_api_zones.sh) on trial104 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=190efe9d44433083d44abf3d17d79d38eb799a3f TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test_rados_api_zones.sh'''

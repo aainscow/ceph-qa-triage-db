@@ -1,0 +1,31 @@
+id: "76030"
+tracker: https://tracker.ceph.com/issues/76030
+title: "upgrade/squid-p2p: NeoRadosCls.RemoteReads fails post-upgrade"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/68526
+    branch: squid
+    fixed_in: v19.2.3-817-g975b709ba5
+tree: workunit/gtest
+facts:
+  test: '^NeoRadosCls\.RemoteReads$'
+match:
+  reason: 'workunit test rados/test\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'C\+\+ exception with description "\(95\) Operation not supported \[osd:\d+\]" thrown in the test body'
+  - file: teuthology.log
+    pattern: 'Ceph deb upgrade from 19\.2\.0-\S+ to '
+notes: |
+  In the upgrade:squid-p2p suites (squid-p2p-parallel, squid-p2p-stress-split) the cluster is
+  installed at v19.2.0, which lacks the fix from tracker 66019. After the upgrade steps the
+  workload_squid pass of rados/test.sh (and cls) runs the squid NeoRadosCls.RemoteReads, which
+  throws "(95) Operation not supported [osd:N]" in the test body, failing the workunit. The
+  first pass of the same test, run while the cluster is still at 19.2.0, passes. The failed
+  workunit and the gtest FAILED line are symptoms; the cause is the v19.2.0 starting version,
+  shown by the 'Ceph deb upgrade from 19.2.0-... to' line. PR 68526 fixes the suites by starting
+  at v19.2.1 (v19.2.1 -> v19.2.3 -> squid-latest); builds before v19.2.3-817 do not have it.
+examples:
+  - yuriw-2026-04-11_14:18:59-upgrade:squid-p2p-squid-release-distro-default-trial/145813
+learned:
+- "2026-11-12 bob-analyst, from yuriw-2026-04-11_14:18:59-upgrade:squid-p2p-squid-release-distro-default-trial/145813, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

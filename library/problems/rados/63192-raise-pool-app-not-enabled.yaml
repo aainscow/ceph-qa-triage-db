@@ -1,0 +1,26 @@
+id: "63192"
+tracker: https://tracker.ceph.com/issues/63192
+title: "raise POOL_APP_NOT_ENABLED only after a new pool has had no app for some time"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/57836
+    branch: main
+    fixed_in: v19.3.0-5259-gac5b3f950b
+tree: cluster-log/health
+facts:
+  check: '^POOL_APP_NOT_ENABLED$'
+confirm:
+  - file: remote/*/log/ceph.log.gz
+    pattern: 'Health check cleared: POOL_APP_NOT_ENABLED'
+notes: |
+  A new pool is created and `rbd pool init` / the workload enables its application a moment later. In that gap the mon raises
+  [WRN] POOL_APP_NOT_ENABLED, then logs [INF] Health check cleared: POOL_APP_NOT_ENABLED about 2 s later. The suite does not ignore
+  the warning, so the teardown scan of the cluster log fails the job. The time stamp in teuthology.log is when the teardown grep ran,
+  not when the warning was raised. PR 57836 (merged on main) raises the warning only after a pool has had no app for a while;
+  the squid and reef backports are pending. Tracker 70467 is a duplicate.
+examples:
+  - skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685105
+also:
+  - "70467"
+learned:
+- "2026-11-16 Bob, from skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685105, as a reviewer said"

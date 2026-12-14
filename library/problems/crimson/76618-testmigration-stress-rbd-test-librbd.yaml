@@ -1,0 +1,28 @@
+id: "76618"
+tracker: https://tracker.ceph.com/issues/76618
+title: "TestMigration.Stress rbd/test_librbd.sh failed"
+kind: product
+tree: workunit/gtest
+facts:
+  test: '^TestMigration\.Stress$'
+match:
+  reason: 'workunit test rbd/test_librbd\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'after commit snap: \S+, block \d+~\d+ differs'
+  - file: teuthology.log
+    pattern: 'src/test/librbd/test_Migration\.cc:\d+: Failure'
+notes: |
+  In the crimson-rados rbd suite (seastore), rbd/test_librbd.sh runs the librbd gtests and
+  all pass except TestMigration.Stress. After migration_commit the test reads the source and
+  the migrated image block by block (test_Migration.cc, the contents_equal check), and for
+  a snapshot (snap3 here) a 4 MiB block differs: the source block is all zeros, the
+  destination holds written data. The failed workunit and the gtest FAILED line are
+  symptoms; the data mismatch is the first error. No OSD asserted or crashed (the tracker
+  says so too), and the job's archive has only teuthology.log, so why the data differs
+  (crimson/seastore, or a race in the test) is not known yet. The tracker is open, with no
+  fix. Related issues: 77652 and 76462.
+examples:
+  - jjperez-2026-05-14_14:24:14-crimson-rados-wip-perezjos-crimson-only-13-05-2026-PR68796-distro-debug-trial/211911
+learned:
+- "2026-11-30 bob-analyst, from jjperez-2026-05-14_14:24:14-crimson-rados-wip-perezjos-crimson-only-13-05-2026-PR68796-distro-debug-trial/211911, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

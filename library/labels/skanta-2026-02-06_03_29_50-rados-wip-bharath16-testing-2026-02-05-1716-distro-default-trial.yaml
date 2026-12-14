@@ -1,0 +1,10 @@
+run: skanta-2026-02-06_03:29:50-rados-wip-bharath16-testing-2026-02-05-1716-distro-default-trial
+jobs:
+  '37380':
+    problem: '75048'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 75048, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: ClusterTest.setUpClass timed out stopping mgr.y because teuthology lost its SSH connection to trial169 (same host as the NIC RMA issue 77416); the tool left it unmatched.
+    status: fail
+    description: rados/dashboard/{0-single-container-host debug/mgr mon_election/connectivity random-objectstore$/{bluestore-comp-lz4} tasks/dashboard}
+    reason: 'Test failure: setUpClass (tasks.mgr.dashboard.test_cluster.ClusterTest)'

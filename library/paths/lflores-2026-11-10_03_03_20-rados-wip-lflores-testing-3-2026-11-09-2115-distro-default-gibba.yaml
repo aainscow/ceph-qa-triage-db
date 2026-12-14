@@ -1,0 +1,136 @@
+run: lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba
+code: 006ff75c878b
+jobs:
+  '738352':
+    tree: command/error
+    facts:
+      task: cephadm
+      error: 'Failed to stop ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033.service: Unit ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033.service not loaded.'
+      command: systemctl stop ceph-e40f14b5-dcb4-11f1-b662-d404e6e7d460@mon.gibba033
+      status: '5'
+      host: gibba033
+  '738363':
+    tree: command/error
+    facts:
+      task: cephadm
+      error: 'Failed to stop ceph-6e0f0bb3-dcb7-11f1-b932-d404e6e7d460@mon.a.service: Unit ceph-6e0f0bb3-dcb7-11f1-b932-d404e6e7d460@mon.a.service not loaded.'
+      command: systemctl stop ceph-6e0f0bb3-dcb7-11f1-b932-d404e6e7d460@mon.a
+      status: '5'
+      host: gibba038
+  '738364':
+    tree: infra/build
+    facts:
+      task: install
+  '738372':
+    tree: workunit/standalone/rebuild-onset-not-inherited
+    facts:
+      workunit: osd/osd-recovery-stats.sh
+      task: workunit
+      test: TEST_rebuild_perf_active_rebuild_handover
+      check: osd-recovery-stats.sh:3118
+      script: osd/osd-recovery-stats.sh
+  '738391':
+    tree: crash/abort/specific
+    facts:
+      task: ''
+      source: blk/kernel/KernelDevice.cc
+      line: '743'
+      message: ceph_abort_msg("Unexpected IO error. This may suggest a hardware issue. Please check your kernel log!")
+      function: void KernelDevice::_aio_thread()
+      frames: KernelDevice::_aio_thread()
+      daemon: osd.4
+      daemon_type: osd
+      host: gibba020
+      top: KernelDevice::_aio_thread
+      function_name: KernelDevice::_aio_thread
+      log: remote/gibba020/log/ceph-osd.4.log.gz
+      thread_name: bstore_aio
+      before: bdev( /var/lib/ceph/osd/ceph-4/block) _aio_thread got r=-28 ((28) No space left on device)
+  '738405':
+    tree: crash/client/unnamed
+    facts:
+      task: exec
+  '738431':
+    tree: workunit/unexplained/bootstrap-mon-restart-failed
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+  '738433':
+    tree: crash/client/ceph_test_rados_api_aio
+    facts:
+      task: workunit
+      core: ceph_test_rados_api_aio
+      program: ceph_test_rados_api_aio
+      error: '+ echo ''ERROR: Test api_aio (PID 16949) failed with non-zero exit status'''
+  '738457':
+    tree: timeout/slow-ops
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries
+  '738498':
+    tree: valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed
+    facts:
+      task: workunit
+      kind: Leak_StillReachable
+      frames: operator new[](unsigned long) allocate allocate
+      daemons: ''
+  '738532':
+    tree: crash/abort/specific
+    facts:
+      task: ceph.healthy
+      source: blk/kernel/KernelDevice.cc
+      line: '743'
+      message: ceph_abort_msg("Unexpected IO error. This may suggest a hardware issue. Please check your kernel log!")
+      function: void KernelDevice::_aio_thread()
+      frames: KernelDevice::_aio_thread()
+      daemon: osd.4
+      daemon_type: osd
+      host: gibba019
+      top: KernelDevice::_aio_thread
+      function_name: KernelDevice::_aio_thread
+      log: remote/gibba019/log/ceph-osd.4.log.gz
+      thread_name: bstore_aio
+      before: bdev( /var/lib/ceph/osd/ceph-4/block) _aio_thread got r=-28 ((28) No space left on device)
+  '738574':
+    tree: crash/client/ceph_test_rados_api_io_pp
+    facts:
+      task: workunit
+      core: ceph_test_rados_api_io_pp
+      program: ceph_test_rados_api_io_pp
+      error: '+ echo ''ERROR: Test api_aio (PID 20061) failed with non-zero exit status'''
+  '738582':
+    tree: crash/abort/specific/cls-2pc-queue-concurrent-op-order/ec-optimized-out-of-order-op
+    facts:
+      task: workunit
+      source: osd/PrimaryLogPG.cc
+      line: '4705'
+      message: ceph_abort_msg("out of order op")
+      function: void PrimaryLogPG::execute_ctx(OpContext*)
+      frames: PrimaryLogPG::do_op_impl(boost::intrusive_ptr<OpRequest>, ThreadPool::TPHandle*)
+      daemon: osd.1
+      daemon_type: osd
+      host: gibba013
+      top: PrimaryLogPG::do_op_impl
+      function_name: PrimaryLogPG::execute_ctx
+      caller: PrimaryLogPG::do_op_impl
+      log: remote/gibba013/log/ceph-osd.1.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.1 pg_epoch: pg[4.1s0( v '' (0''0,''] local-lis/les=/ n=1 ec=42/42 lis/c=/ les/c/f=//0 sis=) [1,5,6]p1(0) r=0 lpr= crt=''...'
+      test: TestCls2PCQueue.MultiProducerConsumer/FastEC
+      pg: '4.1'
+  '738604':
+    tree: workunit/set-e
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      command: tmp.*/tmp.* -v add-repo --release tentacle
+      error: 'apt-get: stderr W: GPG error: https://download.ceph.com/debian-tentacle noble InRelease: The following signatures couldn''t be verified because the public key is not available: NO_PUBKEY E84AC2C0460F39...'
+  '738664':
+    tree: valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed
+    facts:
+      task: mon_recovery
+      kind: Leak_StillReachable
+      frames: operator new[](unsigned long) allocate allocate
+      daemons: ''

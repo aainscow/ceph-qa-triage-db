@@ -1,0 +1,17 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74800':
+    - '127306'
+  ? 'workunit/unexplained/test-librados-build-git-ceph-com-html | rados/test_librados_build.sh | test_librados_build.sh: Makefile missing separator (git.ceph.com HTML)'
+  : '68669':
+    - '127161'
+normalisation: 1
+run: skanta-2026-03-30_23:35:19-rados-wip-bharath13-testing-2026-03-30-1730-tentacle-distro-default-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74800': 1
+  ? 'workunit/unexplained/test-librados-build-git-ceph-com-html | rados/test_librados_build.sh | test_librados_build.sh: Makefile missing separator (git.ceph.com HTML)'
+  : '68669': 1
+titles:
+  '68669': 'rados/test_librados_build.sh: Makefile:1: *** missing separator'
+  '74800': 'qa/standalone/osd/divergent-priors.sh: Core dump generated from call to OSDService::maybe_share_map'

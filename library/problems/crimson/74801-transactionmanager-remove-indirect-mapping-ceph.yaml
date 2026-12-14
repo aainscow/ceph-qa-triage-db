@@ -1,0 +1,30 @@
+id: "74801"
+tracker: https://tracker.ceph.com/issues/74801
+title: "TransactionManager::_remove_indirect_mapping ceph_assert"
+kind: product
+tree: command/error
+facts:
+  command: '^ceph tell osd\.\d+ flush_pg_stats$'
+  error: '^Error ENXIO: problem getting command descriptions from osd\.\d+$'
+match:
+  description: 'crimson'
+confirm:
+  - file: teuthology.log
+    pattern: 'Error ENXIO: problem getting command descriptions from osd\.\d+'
+  - file: teuthology.log
+    pattern: 'WARNING: the following dangerous and experimental features are enabled: crimson'
+exclude:
+  - file: teuthology.log
+    pattern: 'heartbeat_check: no reply from \S+ osd\.\d+'
+notes: |
+  In Crimson SeaStore (segmented objectstore), TransactionManager::_remove_indirect_mapping
+  asserts on ceph_assert(remove_direct == (direct_result.refcount == 0)) in transaction_manager.cc:340
+  when removing an indirect LBA mapping. When the assertion fails, Crimson catches SIGABRT and stops
+  all shards. Because stderr was directed to the daemon log, teuthology only catches the downstream
+  failure when the thrashosds teardown executes 'ceph tell osd.N flush_pg_stats', which fails with
+  'Error ENXIO: problem getting command descriptions from osd.N' (status 6) because the OSD process
+  is already dead.
+examples:
+  - jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35198
+learned:
+- "2026-11-21 bob-analyst, from jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35198, as the Crimson reviewers, via qa_triage (bob-analyst) said"

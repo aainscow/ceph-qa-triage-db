@@ -1,0 +1,66 @@
+run: lflores-2026-07-17_23:28:16-rados-wip-lflores-testing-3-2026-07-17-1417-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '374619':
+    tree: workunit/unexplained/cephtool-osd-epoch-race
+    facts:
+      workunit: cephtool/test.sh
+      task: workunit
+      script: cephtool/test.sh
+  '374634':
+    tree: crash/abort/bluestore-error/error-2
+    facts:
+      task: rados
+      source: os/bluestore/BlueStore.cc
+      line: '16539'
+      message: ceph_abort_msg("unexpected error")
+      function: void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)
+      frames: BlueStore::queue_transactions(boost::intrusive_ptr<ObjectStore::CollectionImpl>&, std::vector<ceph::os::Transaction, std::allocator<ceph::os::Transaction> >&, boost::intrusive_ptr<TrackedOp>, ThreadPool::TPHandle*) < ECBackend::handle_sub_write(pg_shard_t, boost::intrusive_ptr<OpRequest>, ECSubWrite&, ZTracer::Trace const&, ECListener&) < ECBackend::_handle_message(boost::intrusive_ptr<OpRequest>)
+      daemon: osd.15
+      daemon_type: osd
+      host: trial188
+      top: BlueStore::queue_transactions < ECBackend::handle_sub_write < ECBackend::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request
+      function_name: BlueStore::_txc_add_transaction
+      caller: ECBackend::handle_sub_write(pg_shard_t, boost::intrusive_ptr<OpRequest>, ECSubWrite&, ZTracer::Trace const&, ECListener&)
+      error: '2'
+      op: OP_SETATTR
+      object: ''
+  '374644':
+    tree: infra/other/nvme-list-json-failed
+    facts:
+      task: nvme_loop
+  '374651':
+    tree: test/unittest/dashboard-port-reset
+    facts:
+      task: cephfs_test_runner
+      test: tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module
+      error: 'ConnectionRefusedError: [Errno 111] Connection refused'
+  '374652':
+    tree: infra/build
+    facts:
+      task: install
+  '374705':
+    tree: hung/test/rados-api-tests-valgrind-slowdown
+    facts:
+      task: ''
+      test: io
+      hung_task: workunit
+  '374729':
+    tree: hung/command/ceph-daemon-config-set-hang
+    facts:
+      task: ''
+      hung_task: exec
+      command: sudo TESTDIR=/home/ubuntu/cephtest bash -c 'for f in 0 1 2 3 ; do sudo ceph daemon osd.$f config set osd_recovery_sleep 0 ; sudo ceph daemon osd.$f config set osd_recovery_max_active 20 ; done'
+  '374749':
+    tree: workunit/set-e
+    facts:
+      intended_crash: osd.0
+      workunit: rados/test_crash.sh
+      task: workunit
+      script: rados/test_crash.sh
+      command: '[ 0 = 4 ]'
+  '374853':
+    tree: timeout/slow-ops/no-recovery-progress
+    facts:
+      task: rados
+      wait: wait_for_recovery

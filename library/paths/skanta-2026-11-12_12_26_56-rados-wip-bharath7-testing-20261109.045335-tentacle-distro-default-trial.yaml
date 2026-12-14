@@ -1,0 +1,47 @@
+run: skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '753820':
+    tree: workunit/unexplained/cephtool-hang/bad-caps-key-left-behind
+    facts:
+      workunit: cephtool/test.sh
+      task: workunit
+      script: cephtool/test.sh
+  '753827':
+    tree: cluster-log/health
+    facts:
+      task: ''
+      level: WRN
+      check: PG_AVAILABILITY
+      message: 'Health check failed: Reduced data availability: 1 pg inactive, 1 pg peering (PG_AVAILABILITY)'
+      reporter: mon.a
+  '753924':
+    tree: workunit/unexplained/grafana-invalid-ip-address
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+      address: localhost
+  '753929':
+    tree: command/error
+    facts:
+      task: full_sequential
+      error: failed to fetch mon config (--no-mon-config to skip)
+      command: rados --no-log-to-stderr --name=client.0 --pool=unique_pool_1 bench --concurrent-ios=16 --object-size=65536 --block-size=65536
+      status: '1'
+      host: trial022
+  '754063':
+    tree: workunit/unexplained/grafana-invalid-ip-address
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+      address: localhost
+  '754078':
+    tree: workunit/set-e
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      command: tmp.*/tmp.* -v add-repo --release quincy
+      error: 'Traceback (most recent call last):'

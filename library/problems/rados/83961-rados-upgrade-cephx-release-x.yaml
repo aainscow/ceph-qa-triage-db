@@ -1,0 +1,46 @@
+id: "83961"
+tracker: https://tracker.ceph.com/issues/83961
+title: "rados/upgrade/cephx/release-X: Failed to find Rocky10 packages"
+kind: test
+tree: infra/build
+match:
+  reason: 'VersionNotFoundError|Failed to fetch package version'
+confirm:
+  - file: teuthology.log
+    pattern: 'VersionNotFoundError: Failed to fetch package version from .*distros=rocky%2F10%2Fx86_64&sha1='
+  - file: teuthology.log
+    pattern: 'teuthology\.packaging:tag: v\d+\.\d+\.\d+'
+exclude:
+  - file: teuthology.log
+    pattern: 'VersionNotFoundError.*rocky%2F10.*ref=(?:quincy|reef|squid)'
+  - file: teuthology.log
+    pattern: 'wip-lflores-testing-3-2026-11-09-2115'
+notes: |
+  The install task dies with teuthology.exceptions.VersionNotFoundError when it asks
+  shaman for status=ready packages of a release tag on distros=rocky/10/x86_64. In
+  rados/upgrade/cephx/release-X rocky_10 jobs the first install is the upgrade's
+  starting release, 'install ceph/tentacle v20.2.0': teuthology resolves the tag with
+  git ls-remote (v20.2.0 -> 69f84cc2...) and queries shaman for that sha1. v20.2.0 was
+  never built for Rocky 10 (shaman has that sha1 for CentOS 9, Ubuntu 22.04/24.04 and
+  Debian only, and download.ceph.com/rpm-20.2.0 has el9 only), so the job dies at the
+  start, before any Ceph code runs. The branch under test is not at fault: its own
+  Rocky 10 build is queried first, by ref, and is found. The suite moved to Rocky 10 in
+  80ff2b80ac ("qa: drop CentOS 9 Stream in favor of Rocky 10", 2026-11-03); the fix
+  belongs in qa/suites/rados/upgrade/cephx/release-X, which must start from a release
+  that has Rocky 10 builds or run on another distro, so kind is test, not infra (David
+  Galloway, 83013 note-12 and 2026-12-01).
+  This failure was first collected in 83013, "Failed to find Rocky10 packages despite
+  building successfully". That issue is now closed (Resolved) and Aishwarya Mathuria
+  re-filed the open qa problem as 83961, so jobs go here and 83013 is listed in `also`
+  for the people who answered with it. The second exclude check leaves the one run
+  83013 was filed from (branch wip-lflores-testing-3-2026-11-09-2115) to that record,
+  where a reviewer placed its jobs by hand. The first exclude keeps the rados/encoder
+  ref=quincy/reef/squid case (80294, 75763) with those records.
+examples:
+  - skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780787
+  - skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial/799391
+also:
+  - "83013"
+learned:
+- "2026-12-03 bob-analyst, from skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780787, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"
+- "2026-12-04 Claude, from skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial/799391, as a reviewer said"

@@ -1,0 +1,10 @@
+run: yuriw-2026-04-11_14:18:59-upgrade:squid-p2p-squid-release-distro-default-trial
+jobs:
+  '145813':
+    problem: '76030'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 76030, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: upgrade:squid-p2p job starting from v19.2.0 failed NeoRadosCls.RemoteReads with (95) Operation not supported; this is tracker 76030, which had no record, so the tool wrongly called it new.
+    status: fail
+    description: upgrade:squid-p2p/squid-p2p-parallel/{point-to-point-upgrade supported-all-distro/ubuntu_latest}
+    reason: 'Command failed (workunit test rados/test.sh) on trial171 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.1/client.1/tmp && cd -- /home/ubuntu/cephtest/mnt.1/client.1/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=squid TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="1" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.1 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.1 CEPH_MNT=/home/ubuntu/cephtest/mnt.1 CLS_RBD_GTEST_FILTER=\''*:-TestClsRbd.mirror_snapshot\'' adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.1/qa/workunits/rados/test.sh'''

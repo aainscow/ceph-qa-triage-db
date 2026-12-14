@@ -1,0 +1,30 @@
+id: "76600"
+tracker: https://tracker.ceph.com/issues/76600
+title: "qa/suites/upgrade: `cluster [WRN] daemon osd.5 on trial179 is in unknown state\" in cluster log'"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/68936
+    branch: main
+    fixed_in: v21.0.0-1828-g44fa2a5d85
+tree: crash/signal/backtrace
+facts:
+  signal: '^Aborted$'
+  frames: 'ReplicatedBackend::do_repop'
+confirm:
+  - file: teuthology.log
+    pattern: "terminate called after throwing an instance of 'ceph::buffer::\\S+::malformed_input'"
+  - file: teuthology.log
+    pattern: "Decoder at 'void ceph::os::Transaction::decode\\(ceph::buffer::\\S+::list::const_iterator&\\)' v=9 cannot decode v=10"
+notes: |
+  During an upgrade (such as squid to umbrella), an upgraded primary OSD encodes a RepOp
+  transaction message in the new v=10 format and sends it to downlevel peers (still running
+  squid). In PeeringState::GetInfo::get_infos(), when peer info was already cached, apply_peer_features
+  was skipped, leaving min_peer_features set to the primary's default supported features.
+  When the downlevel peer attempts to decode the v=10 transaction, Transaction::decode throws
+  ceph::buffer::malformed_input and aborts. Fixed by PR #68936.
+examples:
+  - pdonnell-2026-05-14_00:04:32-upgrade-wip-pdonnell-testing-20260513.183829-main-distro-default-trial/210940
+also:
+  - 76987
+learned:
+- "2026-11-18 bob-analyst, from pdonnell-2026-05-14_00:04:32-upgrade-wip-pdonnell-testing-20260513.183829-main-distro-default-trial/210940, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

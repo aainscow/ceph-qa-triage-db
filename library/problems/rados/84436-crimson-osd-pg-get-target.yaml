@@ -1,0 +1,49 @@
+id: "84436"
+tracker: https://tracker.ceph.com/issues/84436
+title: 'crimson/osd: PG::get_target_pg_log_entries() aborts in std::clamp ("!(__hi < __lo)") when osd_min_pg_log_entries > osd_max_pg_log_entries; rados/singleton lost-unfound hangs'
+kind: product
+tree: hung/command/crimson-pg-log-entries-clamp
+facts:
+  caller: '(^|::)PG::get_target_pg_log_entries$'
+  assertion: '__hi < __lo'
+notes: |
+  crimson::osd::PG::get_target_pg_log_entries() (src/crimson/osd/pg.cc) returns
+  std::clamp(target / num_pgs, osd_min_pg_log_entries, osd_max_pg_log_entries). std::clamp
+  requires lo <= hi, and libstdc++ checks that where _GLIBCXX_ASSERTIONS is defined (the
+  Rocky/RHEL RPM build's flags, and Debug builds). Once a test sets osd_min_pg_log_entries
+  above osd_max_pg_log_entries (default 10000), the crimson OSD aborts on its next write to a
+  PG it is primary for: submit_transaction -> PeeringState::update_trim_to ->
+  calc_trim_to_aggressive -> get_target_pg_log_entries. The classic OSD computes
+  max(min(target, max), min), which lets osd_min_pg_log_entries win, and the lost_unfound qa
+  tasks rely on that ('make the pg log very long (to prevent backfill)'):
+  qa/tasks/lost_unfound.py, rep_lost_unfound_delete.py and ec_lost_unfound.py all inject
+  --osd-min-pg-log-entries 100000000.
+  Only the OSD's own log shows the crash. glibc's assert line, "/usr/include/c++/14/bits/
+  stl_algo.h:N: constexpr const _Tp& std::clamp(const _Tp&, const _Tp&, const _Tp&) [with _Tp
+  = unsigned int]: Assertion '!(__hi < __lo)' failed.", is often split over two lines by
+  another shard's output. A few lines later comes "ERROR ... [shard N:main] osd - Aborting Got
+  SIGABRT on shard N - Stopping all shards", and a couple of hundred lines on, the "Got
+  SIGABRT on shard N" backtrace, whose trustworthy frames are "crimson::osd::PG::
+  get_target_pg_log_entries() const" and "PeeringState::calc_trim_to_aggressive()". The
+  deeper frames are nearest-symbol guesses.
+  In teuthology QA the test's write then never returns: the dead OSD is often the only one up
+  (lost_unfound stops the others), and rados put has no timeout. The daemon watchdog reports
+  the OSD failed and barks after 300 s, killing every daemon, but the command keeps waiting
+  until the max job timeout, so the tree reaches hung/command. The node there answers
+  crimson-pg-log-entries-clamp for a crimson job whose OSD, the first one the watchdog
+  reported failed (or else the first one the mon marked down), has this assert in its own log
+  and get_target_pg_log_entries in the backtrace after it. The node also checks that the
+  abort is dated no later than that report and no more than ten minutes after the hung
+  command started.
+  In job 844873 (rados/singleton all/lost-unfound, three crimson OSDs on bluestore, Rocky 10)
+  the test stopped osd.2, injected osd_min_pg_log_entries 100000000 into osd.1 at
+  05:28:10.607, stopped and marked down osd.0, and wrote new_1 to pg 2.5 (acting [1]) at
+  05:28:11.639. osd.1 aborted at 05:28:12,631. The watchdog reported it failed from
+  05:28:22 and barked at 05:33:24, and the job was killed at 11:23:09. osd.0 and osd.2 did
+  not crash.
+  Not 74203 (the pipeline's stage.core == this_shard_id() assert in enter_maybe_sync): that
+  is a different assert and function.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844873
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844873, as Claude Code for aainscow, as the reviewer said"

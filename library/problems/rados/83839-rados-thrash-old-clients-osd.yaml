@@ -1,0 +1,39 @@
+id: "83839"
+tracker: https://tracker.ceph.com/issues/83839
+title: "rados/thrash-old-clients: OSD revive fails with \"Failed to spawn executor: Device or resource busy\", watchdog kills cluster, radosbench times out"
+kind: infra
+tree:
+  - timeout/unexplained/osd-revive-systemd-spawn-failed
+  - hung/command/osd-revive-systemd-spawn-failed
+facts:
+  systemd_error: 'Failed to spawn executor: Device or resource busy'
+confirm:
+  - file: teuthology.log
+    pattern: 'systemd\[1\]: \S+@osd\.\d+\.service: Failed to spawn executor: Device or resource busy'
+  - file: teuthology.log
+    pattern: "CommandFailedError: Command failed on \\S+ with status 1: 'sudo systemctl start \\S+@osd\\.\\d+'"
+notes: |
+  The OSDThrasher kills and revives OSDs. Reviving the OSD, `sudo systemctl start
+  ceph-<fsid>@osd.N` failed because systemd could not spawn the unit's start-pre task:
+  "Failed to spawn executor: Device or resource busy" / "Failed with result 'resources'".
+  revive_osd raised CommandFailedError, the OSDThrasher failed, and the daemon watchdog barked
+  and killed all daemons two seconds later. radosbench then made no progress (0 ops finished
+  per second) until the task's 3000 s MaxWhileTries, and ceph commands against the stopped mons
+  timed out. No daemon crashed and no ceph code ran. The tracker saw it once, found the old
+  conmon pid never logged as exited, noted that systemd's own restart started the OSD ten seconds
+  later, and that podman was upgraded during install (6.1.1 to 6.1.4); a podman or systemd
+  regression is possible but not shown. The MaxWhileTries, the watchdog bark and the later ceph
+  CLI timeouts are symptoms; the spawn failure is the first error.
+
+  The same cause ends in two places, so `tree` lists both. Usually the job dies with
+  "reached maximum tries" (timeout/unexplained/osd-revive-systemd-spawn-failed). Sometimes the
+  teardown wedges too: the thrasher's do_dump_ops greenlet is left in
+  `cephadm shell -- ceph daemon osd.N dump_historic_ops` against a daemon the watchdog killed,
+  that command never returns, teuthology never finishes unwinding thrashosds, and the job is
+  killed by the max job timeout (hung/command/osd-revive-systemd-spawn-failed, job 799689).
+examples:
+  - skanta-2026-11-22_04:11:52-rados-wip-bharath29-testing-20261121.045602-main-distro-default-trial/780881
+  - skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial/799689
+learned:
+- "2026-12-01 bob-analyst, from skanta-2026-11-22_04:11:52-rados-wip-bharath29-testing-20261121.045602-main-distro-default-trial/780881, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"
+- "2026-12-04 Claude, from skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial/799689, as the QA reviewers, via qa_triage (claude+files) said"

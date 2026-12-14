@@ -1,0 +1,18 @@
+run: skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261124.045808-main-distro-default-trial
+jobs:
+  '787803':
+    problem: '83357'
+    by: Claude Code for aainscow
+    why: 'osd.9 aborted on ./src/osd/PrimaryLogPG.h: 425: FAILED ceph_assert(m) in PrimaryLogPG::get_shard_missing(pg_shard_t) during OSD thrashing of an EC pool with balance_reads on; that is tracker 83357 (filed 2026-11-20 from jayaprakash-2026-11-19_17:04:34, same assert, same suite), for which the tool has no record yet. The ''timed out waiting for admin_socket to appear after osd.9 restart'' failure reason is the consequence of the crash.'
+    summary: 'Result was right: osd.9, a replica, asserted ceph_assert(m) in get_shard_missing(), tracker 83357, which the tool already had a record for.'
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_on num_zones/2/{2 profile/jerasure-k=3-m=1} on} fast/fast} mon_election/connectivity msgr-failures/osd-delay objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{256K} write$/{v1/{compr$/{no$/{no}} v1}}}} pool-migration$/{none-2} rados recovery-overrides/{more-async-partial-recovery} supported-random-distro/{ubuntu_26.04} thrashers/pggrow thrashosds-health workloads/rados-pool-snaps-overwrites}
+    reason: The WatchDog barked due to Thrasher OSDThrasher threw exception timed out waiting for admin_socket to appear after osd.9 restart
+  '787916':
+    problem: '83505'
+    by: Claude Code for aainscow
+    why: 'rados/cephadm/workunits on Ubuntu 26.04 with agent/on: mon.a logged the health check CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting, the same failure as job 787723 of this run, which the record of 83505 claims. The task differs (test_rgw_multisite instead of test_monitoring_stack_basic) but the cause is the same: on Ubuntu 26.04 (Python 3.14) the cephadm agents do not report; main''s jenkins-build-2026-11-22_06:04:46 fails three such jobs the same way (782664, 782274, 782174).'
+    summary: Job is TR 83505 (cephadm agent TLS failure on Ubuntu 26.04); the record was hung only at cluster-log/message, so a job ending at cluster-log/health never reached it.
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_26.04 agent/on mon_election/connectivity task/test_rgw_multisite}
+    reason: '"2026-11-24T17:17:11.999425+0000 mon.a (mon.0) 256 : cluster [WRN] Health check failed: 3 Cephadm Agent(s) are not reporting. Hosts may be offline (CEPHADM_AGENT_DOWN)" in cluster log'

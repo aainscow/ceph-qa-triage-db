@@ -1,0 +1,49 @@
+run: skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '706698':
+    tree: cluster-log/health
+    facts:
+      task: ''
+      level: WRN
+      check: PG_AVAILABILITY
+      message: 'Health check failed: Reduced data availability: 1 pg inactive (PG_AVAILABILITY)'
+      reporter: mon.a
+  '706725':
+    tree: infra/build
+    facts:
+      task: install
+  '706803':
+    tree: command/error
+    facts:
+      task: full_sequential
+      error: failed to fetch mon config (--no-mon-config to skip)
+      command: rados --no-log-to-stderr --name=client.0 --pool=unique_pool_1 bench --concurrent-ios=16 --object-size=65536 --block-size=65536
+      status: '1'
+      host: trial047
+  '706842':
+    tree: crash/abort/generic/error
+    facts:
+      task: ''
+      source: osd/ReplicatedBackend.cc
+      line: '916'
+      message: ceph_abort_msg("abort() called")
+      function: void ReplicatedBackend::_do_push(OpRequestRef)
+      frames: ReplicatedBackend::_handle_message(boost::intrusive_ptr<OpRequest>) < PGBackend::handle_message(boost::intrusive_ptr<OpRequest>) < PrimaryLogPG::do_request(boost::intrusive_ptr<OpRequest>&, ThreadPool::TPHandle&)
+      daemon: osd.5
+      daemon_type: osd
+      host: trial165
+      top: ReplicatedBackend::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request < OSD::dequeue_op < ceph::osd::scheduler::PGRecoveryMsg::run
+      function_name: ReplicatedBackend::_do_push
+      caller: ReplicatedBackend::_handle_message
+      log: remote/trial165/log/ceph-osd.5.log.gz
+      thread_name: tp_osd_tp
+      before: 'bluestore(/var/lib/ceph/osd/ceph-5) _record_onode onode #-4::::temp_recovering_2.2_20''114_130_head:head# is ( bytes onod...'
+      error: 'bluestore(/var/lib/ceph/osd/ceph-5) _record_onode onode #-4::::temp_recovering_2.2_20''114_130_head:head# is ( bytes onod...'
+  '706998':
+    tree: hung/command/thrasher-min-size-pgs-not-active
+    facts:
+      task: ''
+      hung_task: rados
+      command: ceph osd unset nodeep-scrub
+      thrasher_failure: test_pool_min_size

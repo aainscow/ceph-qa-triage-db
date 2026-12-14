@@ -1,0 +1,31 @@
+run: skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '685092':
+    tree: cluster-log/message/mgr-session-evicted
+    facts:
+      task: ''
+      level: WRN
+      message: evicting unresponsive client trial119:z (4816), after 303.284 seconds
+      reporter: mds.b
+  '685105':
+    tree: cluster-log/health
+    facts:
+      task: ''
+      level: WRN
+      check: POOL_APP_NOT_ENABLED
+      message: 'Health check failed: 1 pool(s) do not have an application enabled (POOL_APP_NOT_ENABLED)'
+      reporter: mon.a
+  '685166':
+    tree: workunit/unexplained/osdmap-pruned-epoch-wrong-bytes
+    facts:
+      workunit: mon/test_mon_osdmap_prune.sh
+      task: workunit
+      script: mon/test_mon_osdmap_prune.sh
+  '685220':
+    tree: hung/command/osd-recovery-bench-waits-for-dead-osd
+    facts:
+      task: ''
+      hung_task: osd_recovery
+      command: rados -p rbd bench 15 write -b 4096
+      osd: osd.2

@@ -1,0 +1,28 @@
+id: "83506"
+tracker: https://tracker.ceph.com/issues/83506
+title: "ubuntu 26.04 - rados/test_librados_build.sh failed to compile"
+kind: test
+tree: workunit/set-e/librados-build-libstdcxx-symbols-missing
+facts:
+  script: '^rados/test_librados_build\.sh$'
+match:
+  reason: 'workunit test rados/test_librados_build\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'librados\.so: undefined reference to .*@(GLIBCXX|CXXABI)_\d'
+  - file: teuthology.log
+    pattern: 'update-alternatives --install /usr/bin/g\+\+ g\+\+ /usr/bin/g\+\+-11'
+notes: |
+  qa/workunits/rados/test_librados_build.sh installs gcc-11 and g++-11 on every ubuntu
+  and makes them the default compilers, then runs `make all-system` against the
+  packaged librados-dev. On Ubuntu 26.04 (resolute) the packaged librados.so was built
+  with a newer toolchain and needs libstdc++ symbols (GLIBCXX_3.4.30-32, CXXABI_1.3.15)
+  that gcc-11's libstdc++ does not have, so the link fails with 'librados.so: undefined
+  reference to ...@GLIBCXX_...' and 'collect2: error: ld returned 1 exit status', and
+  the workunit exits 2 under bash -e. The failed workunit and the ld error are symptoms;
+  the cause is the pinned old compiler on a newer distro. Not the same as 68669 (the
+  Makefile downloaded as HTML) nor 76470 (rados/test_crash.sh).
+examples:
+  - skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780946
+learned:
+- "2026-11-24 bob-analyst, from skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780946, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

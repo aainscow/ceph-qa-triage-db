@@ -1,0 +1,11 @@
+jobs:
+  ? 'workunit/gtest/external-error-inject | rados/test.sh LibRadosIoECPPParamCombination/LibRadosIoECPP.SparseReadOpPP/#, | rados/test.sh: AssertOperateWithSplitOp counts off under thrashosds'
+  : '78294':
+    - '334577'
+normalisation: 1
+run: yuriw-2026-07-02_00:03:11-powercycle-umbrella-release-distro-default-trial
+signatures:
+  ? 'workunit/gtest/external-error-inject | rados/test.sh LibRadosIoECPPParamCombination/LibRadosIoECPP.SparseReadOpPP/#, | rados/test.sh: AssertOperateWithSplitOp counts off under thrashosds'
+  : '78294': 1
+titles:
+  '78294': Some Rados API tests can fail when the test suite is doing error inject

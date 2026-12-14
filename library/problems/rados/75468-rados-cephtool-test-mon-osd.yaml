@@ -1,0 +1,30 @@
+id: "75468"
+tracker: https://tracker.ceph.com/issues/75468
+title: "rados/cephtool: test_mon_osd_pool_set fails on wait_for_clean, slow op and PGs stuck in peering"
+kind: product
+tree: workunit/unexplained/cephtool-wait-for-clean-pgs-peering
+match:
+  reason: 'workunit test cephtool/test\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'pg \S+ is stuck peering'
+  - file: teuthology.log
+    pattern: 'ceph-helpers\.sh:\d+: wait_for_clean:\s+return 1'
+notes: |
+  In qa/workunits/cephtool/test.sh, test_mon_osd_pool_set raises a pool's pg_num and
+  pgp_num (to 106) and calls wait_for_clean. Some of the new PGs stay stuck peering,
+  with the same OSD (osd.2 in these jobs) as primary, so the clean count stops short
+  (194 of 211 in job 654262) and wait_for_clean gives up after 13 tries: it prints the
+  ceph report, with PG_AVAILABILITY and the 'stuck peering' PGs, and returns 1. The
+  workunit then exits with status 1 under set -e. The tracker's first sighting also had
+  a slow op on osd.2 and many injected socket failures (msgr-failures/many). The cause
+  of the peering stall is not known yet; the tracker is open. The failed workunit and
+  wait_for_clean are symptoms; the confirm checks look for the stuck-peering PGs in the
+  report and for the failing wait_for_clean. In job 654262 the cluster log shows
+  PG_AVAILABILITY from 23:56 to 00:07. The xtrace lines of test_mon_osd's [[ osd.N ... ]]
+  checks are logged when they pass too, so they do not make these jobs tracker 78659.
+examples:
+  - pdonnell-2026-10-18_19:34:31-rados-wip-pdonnell-testing-20261018.171440-main-distro-default-trial/654262
+  - yuriw-2026-02-24_16:22:43-rados-wip-yuri6-testing-2026-02-22-1629-squid-distro-default-trial/68650
+learned:
+- "2026-11-30 bob-analyst, from pdonnell-2026-10-18_19:34:31-rados-wip-pdonnell-testing-20261018.171440-main-distro-default-trial/654262, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

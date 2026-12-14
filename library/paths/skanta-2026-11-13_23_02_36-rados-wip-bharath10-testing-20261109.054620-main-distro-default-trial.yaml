@@ -1,0 +1,22 @@
+run: skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '762675':
+    tree: infra/build
+    facts:
+      task: install
+  '762795':
+    tree: command/error
+    facts:
+      task: cephadm.shell
+      error: 'Error EINVAL: Traceback (most recent call last):'
+      command: cephadm --image quay.ceph.io/ceph-ci/ceph:b0eb993d6ab6cf0131d1503ec8d929d952ccd99a shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
+      status: '22'
+      host: trial006
+  '762899':
+    tree: valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed
+    facts:
+      task: mon_recovery
+      kind: Leak_StillReachable
+      frames: operator new[](unsigned long) allocate allocate
+      daemons: ''

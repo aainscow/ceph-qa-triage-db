@@ -1,0 +1,11 @@
+run: yuriw-2026-11-05_15:04:03-rados-wip-yuri9-testing-20261104.182417-squid-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '719693':
+    tree: workunit/standalone
+    facts:
+      workunit: osd/repeer-on-acting-back.sh
+      task: workunit
+      test: TEST_repeer_on_down_acting_member_coming_back
+      check: repeer-on-acting-back.sh:90
+      script: osd/repeer-on-acting-back.sh

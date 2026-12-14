@@ -1,0 +1,25 @@
+run: skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '781023':
+    tree: infra/build
+    facts:
+      task: install
+  '781122':
+    tree: timeout/slow-ops/new-pool-creating-incomplete
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries
+      stuck_state: creating+incomplete
+  '781214':
+    tree: timeout/unexplained
+    facts:
+      task: cephadm.wait_for_service
+      wait: MaxWhileTries
+  '781267':
+    tree: cluster-log/message
+    facts:
+      task: ''
+      level: WRN
+      message: '1 slow requests (by type [ ''delayed'' : 1 ] most affected pool [ ''rbd'' : 1 ])'
+      reporter: osd.7

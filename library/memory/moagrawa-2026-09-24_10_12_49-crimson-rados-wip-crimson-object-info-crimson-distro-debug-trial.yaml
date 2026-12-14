@@ -1,0 +1,39 @@
+jobs:
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '8023':
+    - '579308'
+    - '579373'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287':
+    - '579347'
+    '76796':
+    - '579271'
+    - '579312'
+    '77753':
+    - '579305'
+    '80205':
+    - '579315'
+    '80729':
+    - '579275'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '80729':
+    - '579316'
+normalisation: 1
+run: moagrawa-2026-09-24_10:12:49-crimson-rados-wip-crimson-object-info-crimson-distro-debug-trial
+signatures:
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '8023': 2
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287': 1
+    '76796': 2
+    '77753': 1
+    '80205': 1
+    '80729': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '80729': 1
+titles:
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76796': assertion extent->get_last_committed_crc() == extent->calc_crc32c()
+  '77753': 'Crimson: DeleteInterupted received during WaitDeleteReserved'
+  '80205': bool PeeringState::append_log_entries_update_missing(..) ceph_assert(entries.begin()->version > info.last_update)
+  '80729': test_pg_merging.sh - osd-pg-merging - ceph_abort("unexpected extent type")

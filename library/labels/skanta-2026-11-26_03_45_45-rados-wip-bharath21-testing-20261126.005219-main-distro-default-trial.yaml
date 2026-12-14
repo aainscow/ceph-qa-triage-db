@@ -1,0 +1,11 @@
+run: skanta-2026-11-26_03:45:45-rados-wip-bharath21-testing-20261126.005219-main-distro-default-trial
+jobs:
+  '793453':
+    problem: null
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the tree explained it conclusively, so the tool calls it new: osd.4 logged Error -2 (ENOENT) reading the object during TestSDKCoverageReplay on a FastEC pool: the EC-optimized CLS CALL coroutine issues a sync_read before cls_cxx_remove, but the OSD applies the delete EC sub-write locally before the earlier sync_read EC sub-read arrives at the primary shard, so bluestore returns -2 (ENOENT) — a product bug where reads and writes in an EC-optimized CLS CALL are reordered. Nobody has looked for its cause. Find it, beyond the symptom where the tree stopped: read the logs around the failure, the daemons'' logs and the source. Search the tracker: if an issue describes this failure, add a record for it. If none does, leave "problem" null, and say in the summary what failed and why, for a person to file. If the explanation stops at a symptom, teach the tree the cause, with a node at "cluster-log/message/fastec-read-enoent": it is asked after the tree''s answer,
+      and answers done with the cause, or unknown to leave the explanation as it is.'
+    summary: 'osd.4 logged a harmless ENOENT as [ERR]: a redundant EC sub-read to the primary''s own shard ran after the CLS call had deleted the object, on a pool without fast_read. No tracker issue describes this, so a person should file one.'
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-2 d-thrash/default/{default thrashosds-health} mon_election/classic msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{btree} base mem$/{low} onode-segment$/{none} write$/{v1/{compr$/{no$/{no}} v1}}}} rados read-affinity/default rpm_latest tasks/rados_cls_all validater/lockdep}
+    reason: '"2026-11-26T05:39:53.204872+0000 osd.4 (osd.4) 3 : cluster [ERR] Error -2 reading object 33:1a7ece23:TestSDKCoverageReplay%2fFastEC_1795671593201466112::myobject:head" in cluster log'

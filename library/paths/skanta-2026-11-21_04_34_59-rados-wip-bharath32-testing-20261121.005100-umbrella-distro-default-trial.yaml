@@ -1,0 +1,29 @@
+run: skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '775911':
+    tree: test/unittest/dashboard-port-reset
+    facts:
+      task: cephfs_test_runner
+      test: tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module
+      error: 'ConnectionRefusedError: [Errno 111] Connection refused'
+  '775912':
+    tree: infra/build
+    facts:
+      task: install
+  '775926':
+    tree: workunit/gtest
+    facts:
+      workunit: cls/test_cls_refcount.sh
+      task: parallel
+      test: TestClsRefcount.owned_wildcard
+      script: cls/test_cls_refcount.sh
+  '775983':
+    tree: cluster-log/health/radosbench-populate-overfill
+    facts:
+      task: ''
+      level: WRN
+      check: OSD_NEARFULL
+      message: 'Health check failed: 1 nearfull osd(s) (OSD_NEARFULL)'
+      reporter: mon.a
+      pool: test

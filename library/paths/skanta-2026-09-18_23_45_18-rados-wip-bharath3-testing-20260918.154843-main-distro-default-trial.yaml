@@ -1,0 +1,34 @@
+run: skanta-2026-09-18_23:45:18-rados-wip-bharath3-testing-20260918.154843-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '567985':
+    tree: workunit/gtest/external-error-inject
+    facts:
+      workunit: rados/test.sh
+      task: workunit
+      test: LibRadosIoECPPParamCombination/LibRadosIoECPP.ZeroAndTruncateSameRequest/3,
+      script: rados/test.sh
+      injection: ms inject socket failures
+      check: AssertOperateWithSplitOp
+  '568120':
+    tree: crash/abort/specific
+    facts:
+      task: ''
+      source: osd/ReplicatedBackend.cc
+      line: '994'
+      message: ceph_abort_msg("Out of space (failsafe) processing push request")
+      function: void ReplicatedBackend::_do_push(OpRequestRef)
+      frames: ReplicatedBackend::_handle_message(boost::intrusive_ptr<OpRequest>) < PGBackend::handle_message(boost::intrusive_ptr<OpRequest>) < PrimaryLogPG::do_request(boost::intrusive_ptr<OpRequest>&, ThreadPool::TPHandle&)
+      daemon: osd.0
+      daemon_type: osd
+      host: trial074
+      top: ReplicatedBackend::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request < OSD::dequeue_op < ceph::osd::scheduler::PGRecoveryMsg::run
+      function_name: ReplicatedBackend::_do_push
+      caller: ReplicatedBackend::_handle_message
+      log: remote/trial074/log/ceph-osd.0.log.gz
+      thread_name: tp_osd_tp
+  '568204':
+    tree: timeout/slow-ops/no-recovery-progress
+    facts:
+      task: rados
+      wait: wait_for_recovery

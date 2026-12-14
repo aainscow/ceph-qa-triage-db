@@ -1,0 +1,17 @@
+run: skanta-2026-11-24_11:14:04-rados-wip-bharath36-testing-20261124.043410-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '787383':
+    tree: cluster-log/health/dead-ping-not-retried
+    facts:
+      task: ''
+      level: WRN
+      check: MON_NETSPLIT
+      message: 'Health check failed: 6 network partitions detected (MON_NETSPLIT)'
+      reporter: mon.g
+  '787537':
+    tree: test/unittest/dashboard-port-reset
+    facts:
+      task: cephfs_test_runner
+      test: tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module
+      error: 'ConnectionRefusedError: [Errno 111] Connection refused'

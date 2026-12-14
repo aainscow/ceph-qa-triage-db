@@ -1,0 +1,57 @@
+jobs:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving psychz.dl.sourceforge.net (psychz.dl.sourceforge.net)... failed: Name or service not known.'
+  : '76927':
+    - '361564'
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78124':
+    - '361587'
+    '78199':
+    - '361529'
+    - '361557'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '73169':
+    - '361523'
+    '74700':
+    - '361470'
+    - '361524'
+    - '361591'
+    '77022':
+    - '361526'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '77652':
+    - '361499'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '361458'
+    - '361516'
+  workunit/unexplained | rados/test.sh:
+    '78199':
+    - '361441'
+    - '361471'
+normalisation: 1
+run: jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial
+signatures:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving psychz.dl.sourceforge.net (psychz.dl.sourceforge.net)... failed: Name or service not known.'
+  : '76927': 1
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78124': 1
+    '78199': 2
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '73169': 1
+    '74700': 3
+    '77022': 1
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '77652': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  workunit/unexplained | rados/test.sh:
+    '78199': 2
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'
+  '77022': Crimson seastore OSD abort in the LBA mapping btree
+  '77652': 'Crimson: possible regression in test rados/test.sh?'
+  '78124': 'Crimson/OSD/ECBackend: ECTransaction: written_shards misses data shards 1..k-1, causing abort on EC pools with k>=2'
+  '78199': 'tasks/rados_api_tests: failing due to ErasureCodePluginISA '

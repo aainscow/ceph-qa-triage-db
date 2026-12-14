@@ -1,0 +1,38 @@
+id: "81748"
+tracker: https://tracker.ceph.com/issues/81748
+title: "cephadm bootstrap on Docker: systemctl restart ceph-<fsid>@mon.a fails with \"container name  already in use\" (possible race)"
+kind: product
+tree:
+  - command/error
+  - workunit/unexplained/bootstrap-mon-restart-failed
+match:
+  description: 'rados/cephadm/'
+confirm:
+  - file: teuthology.log
+    pattern: 'RuntimeError: Failed command: systemctl restart ceph-\S+@mon\.a:'
+notes: |
+  cephadm bootstrap (docker as the container engine) ends with 'Restarting the
+  monitor...' and runs `systemctl restart ceph-<fsid>@mon.a`. systemd stops the
+  unit (docker stop in unit.stop and unit.poststop) and starts it again in the same
+  moment; the new `docker run` fails with 'Conflict. The container name
+  "/ceph-<fsid>-mon-a" is already in use by container <id>' (the container from
+  before the restart), so the unit exits with status 125 and the restart fails.
+  Bootstrap then rolls back ('Deleting cluster with fsid ...') and exits 1 with
+  'RuntimeError: Failed command: systemctl restart ...' from finish_bootstrap_config.
+  Two paths reach this cause. In the qa cephadm task, the error handler then runs
+  `sudo systemctl stop ceph-<fsid>@mon.a`, but the rollback already removed the unit,
+  so systemd says 'Unit ... not loaded' and exits 5; that secondary error becomes the
+  job's failure_reason and the tree stops at that symptom (command/error), where the
+  log also holds the docker Conflict line. In rados/cephadm/workunits test_cephadm.sh
+  the bootstrap runs inside the workunit, which just exits 1 (workunit/unexplained,
+  node bootstrap-mon-restart-failed). In job 738431 the archive held only
+  teuthology.log, so the Conflict message itself was not visible; the job was placed by
+  the identical failing step (restart of mon.a within a second of 'Restarting the
+  monitor...') on Docker, so the confirm check is the failed restart only. If a journal
+  shows another error for such a job, split the record.
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738363
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738431
+learned:
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738363, as a reviewer said"
+- "2026-11-10 Bob, from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738431, as qa_triage (bob+files) said"

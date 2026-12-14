@@ -1,0 +1,20 @@
+run: yuriw-2026-08-19_23:14:34-rados-wip-yuri3-testing-20260819.151734-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '495072':
+    tree: crash/assert/specific
+    facts:
+      task: full_sequential
+      source: osd/PGLog.h
+      line: '1756'
+      message: FAILED ceph_assert(miter == missing.get_items().end() || (miter->second.need == i->version && miter->second.have == eversion_t()))
+      function: static void PGLog::read_log_and_missing(ceph::common::CephContext*, ObjectStore*, ObjectStore::CollectionHandle&, ghobject_t, const pg_info_t&, IndexedLog&, missing_type&, std::ostringstream&, bool, bool, bool*, const DoutPrefixProvider*, std::set<std::__cxx11::basic_string<char> >*, bool) [with missing_type = pg_missing_set<true>; ObjectStore::CollectionHandle = boost::intrusive_ptr<ObjectStore::CollectionImpl>; std::ostringstream = std::__cxx11::basic_ostringstream<char>]
+      frames: OSD::load_pgs() < OSD::init()
+      daemon: osd.1
+      daemon_type: osd
+      host: trial122
+      top: OSD::load_pgs < OSD::init
+      function_name: PGLog::read_log_and_missing
+      caller: OSD::load_pgs
+      log: remote/trial122/log/ceph-osd.1.log.gz
+      thread_name: ceph-osd

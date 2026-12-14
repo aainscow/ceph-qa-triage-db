@@ -1,0 +1,41 @@
+id: "72462"
+tracker: https://tracker.ceph.com/issues/72462
+title: "\"stuck peering for\" warning is still misleading"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/65390
+    branch: main
+    fixed_in: v20.3.0-4423-gf4e964eea6
+  - pr: https://github.com/ceph/ceph/pull/71776
+    branch: tentacle
+tree: cluster-log/health
+facts:
+  check: '^PG_AVAILABILITY$'
+confirm:
+  - file: teuthology.log
+    pattern: 'cluster \[WRN\] Health check failed: Reduced data availability: .*\(PG_AVAILABILITY\)'
+  - file: remote/*/log/ceph-mon.*.log.gz
+    pattern: '"message": "pg \S+ is stuck peering for \d+[smh], current state peering'
+notes: |
+  The mon logs '[WRN] Health check failed: Reduced data availability: N pg inactive, M pg peering
+  (PG_AVAILABILITY)' because its health dump says 'pg X is stuck peering for 2m', but the PG
+  only peered for about a second. PGMap::get_health_checks tests the PG's last_peered, which
+  only a primary updates: when an idle PG changes primary, the new primary reports state
+  peering with a last_peered from the previous interval, minutes old. The warning clears at
+  the next stats report. Seen when PGs change primary or split (rados/singleton-nomsgr
+  read-balancer-operations, upgrade tests). In the example job pg 2.66 entered Peering on
+  osd.0 at 12:42:18.314 and Active at 12:42:19.315, and the mon warned at 12:42:20 that it was
+  stuck peering for 2m; the cluster log cleared it at 12:42:24. The suite's log-ignorelist
+  lacks PG_AVAILABILITY, so the teardown cluster-log scan fails the job. Fix: PR 65390 (main)
+  uses max(last_active, last_peered), with a PeeringState change so replicas update their
+  stats; the tentacle backport is PR 71776 (tracker 80516, fixed in v20.2.5-5-g1520469d51),
+  but the example build (20.2.5-11-gd3720a1b) does not have it: its PGMap.cc still tests
+  last_peered alone. Tracker 82998 (read-balancer-operations only) is a duplicate of this
+  issue. The mon-log confirm line is only present when the mon has logged a peering PG as
+  stuck.
+examples:
+  - skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753827
+also:
+  - "82998"
+learned:
+- "2026-11-30 Bob, from skanta-2026-11-12_12:26:56-rados-wip-bharath7-testing-20261109.045335-tentacle-distro-default-trial/753827, as a reviewer said"

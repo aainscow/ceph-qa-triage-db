@@ -1,0 +1,10 @@
+run: jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial
+jobs:
+  '60483':
+    problem: '73169'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 67 jobs in 73169, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35121, jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial/60492, jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial/60499, jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial/60531, jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial/60535.'
+    summary: Crimson recovery stalled due to repops sent to unbackfilled replicas (tracker 76196 / 73169), causing OSD failure and watchdog bark.
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/normal_pg_log 2-recovery-overrides/{default} clusters/{crimson-fixed-2} crimson-supported-all-distro/centos_latest crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} thrashers/{pggrow} thrashosds-health workloads/small-objects-balanced}
+    reason: The WatchDog barked due to Daemon ceph.osd.3 has failed

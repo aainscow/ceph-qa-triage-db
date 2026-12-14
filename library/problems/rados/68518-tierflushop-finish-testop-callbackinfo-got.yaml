@@ -1,0 +1,32 @@
+id: "68518"
+tracker: https://tracker.ceph.com/issues/68518
+title: "TierFlushOp::_finish(TestOp::CallbackInfo*) - got unexpected ENOENT"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/61374
+    branch: main
+    fixed_in: v19.3.0-7265-ga79ff9a183
+tree: crash/client/ceph_test_rados
+facts:
+  program: '^ceph_test_rados$'
+match:
+  reason: 'ceph_test_rados'
+confirm:
+  - file: teuthology.log
+    pattern: 'got unexpected ENOENT'
+  - file: teuthology.log
+    pattern: 'TierFlushOp::_finish\(TestOp::CallbackInfo\*\)'
+notes: |
+  In dedup-io-snaps workloads (or tests with --op tier_flush and snapshots), ceph_test_rados
+  runs TierFlushOp. When tier_flush is called on an object while recovery of adjacent clones
+  is in progress, the tier_flush op can return -ENOENT. In RadosModel.h:TierFlushOp::_finish,
+  unless src_value.deleted() is true, -ENOENT was treated as unexpected and triggered
+  ceph_abort() after printing 'got unexpected ENOENT'. The failure manifests as ceph_test_rados
+  crashing on abort. PR 61374 fixes this in main by allowing ENOENT on tier_flush when the
+  target object has snapshots.
+examples:
+  - skanta-2026-11-03_02:28:18-rados-wip-bharath23-testing-20261102.043447-squid-distro-default-trial/706406
+also:
+  - "69011"
+learned:
+- "2026-11-14 Bob, from skanta-2026-11-03_02:28:18-rados-wip-bharath23-testing-20261102.043447-squid-distro-default-trial/706406, as a reviewer said"

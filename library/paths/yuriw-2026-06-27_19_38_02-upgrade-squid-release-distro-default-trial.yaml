@@ -1,0 +1,14 @@
+run: yuriw-2026-06-27_19:38:02-upgrade-squid-release-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '320478':
+    tree: cluster-log/message
+    facts:
+      task: ''
+      level: WRN
+      message: telemetry module includes new collections; please re-opt-in to new collections with `ceph telemetry on`
+      reporter: mon.a
+  '320507':
+    tree: cluster-log/other/cephadm-pull-copy-from-source
+    facts:
+      task: cephadm

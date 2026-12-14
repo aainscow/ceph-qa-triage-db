@@ -1,0 +1,10 @@
+run: amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial
+jobs:
+  '691672':
+    problem: '76287'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 36 jobs in 76287, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691639, amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691801, amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/702390, jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/422997, jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423113.'
+    summary: Crimson osd.2 asserted in _handle_dups (ceph_assert(i->version > other.tail)) due to untrimmed SeaStore omap keys (#76287)
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-32GB} clusters/{crimson-fixed-2} crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm} thrashers/{default} thrashosds-health workloads/radosbench}
+    reason: reached maximum tries (500) after waiting for 3000 seconds

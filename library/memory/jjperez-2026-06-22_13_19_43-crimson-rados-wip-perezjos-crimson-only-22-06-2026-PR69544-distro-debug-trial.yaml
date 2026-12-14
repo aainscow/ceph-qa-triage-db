@@ -1,0 +1,58 @@
+jobs:
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '305109'
+    - '305132'
+    - '305250'
+  timeout/unexplained | MaxWhileTries:
+    '77623':
+    - '305126'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169':
+    - '305123'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957':
+    - '305163'
+    - '305196'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469':
+    - '305187'
+    - '305215'
+    - '305245'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '305116'
+    - '305174'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629':
+    - '305232'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022':
+    - '305102'
+    - '305218'
+normalisation: 1
+run: jjperez-2026-06-22_13:19:43-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69544-distro-debug-trial
+signatures:
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 3
+  timeout/unexplained | MaxWhileTries:
+    '77623': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '73169': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957': 2
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469': 3
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging_with_radosbench failed':
+    '77629': 1
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022': 2
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77022': Crimson seastore OSD abort in the LBA mapping btree
+  '77623': 'Crimson: pg backfilled before finishing the last primary scan'
+  '77629': 'crimson: prime merge participants before map advance '

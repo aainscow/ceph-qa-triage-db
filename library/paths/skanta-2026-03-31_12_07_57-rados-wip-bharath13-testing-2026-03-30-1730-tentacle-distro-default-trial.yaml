@@ -1,0 +1,11 @@
+run: skanta-2026-03-31_12:07:57-rados-wip-bharath13-testing-2026-03-30-1730-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '127820':
+    tree: workunit/set-e/cephadm-release-mismatch
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+      command: /usr/sbin/cephadm --image quay.ceph.io/ceph-ci/ceph:main bootstrap --mon-id a --mgr-id x
+      error: 'Error: Container release umbrella != cephadm release tentacle; please use matching version of cephadm (pass --allow-mismatched-release to continue anyway)'

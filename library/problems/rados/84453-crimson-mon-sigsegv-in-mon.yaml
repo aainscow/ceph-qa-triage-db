@@ -1,0 +1,67 @@
+id: "84453"
+tracker: https://tracker.ceph.com/issues/84453
+title: "crimson/mon: SIGSEGV in mon::Connection::handle_auth_reply_more / handle_auth_done / do_auth_single: MonClient matches pending mon connections by peer address, so a closed connection's late auth step reaches the new, unauthenticated one to the same mon"
+kind: product
+tree:
+  - crash/client/unexplained/crimson-mon-client-auth-segv
+  - crash/signal/no-backtrace/crimson-mon-client-auth-segv
+facts:
+  function_name: '^crimson::mon::(Connection|Client)::(do_auth_single|handle_auth_reply_more|handle_auth_done)$'
+notes: |
+  A crimson OSD faults with SIGSEGV in its mon client while it authenticates to a monitor.
+  The fault is only in the OSD's own log ('Aborting Got SIGSEGV on shard N - Stopping all
+  shards'). The backtrace after it starts in crimson::mon::Connection::do_auth_single (from
+  renew_rotating_keyring < crimson::mon::Client::on_session_opened), in
+  crimson::mon::Connection::handle_auth_reply_more (from Client::handle_auth_reply_more), or
+  in handle_auth_done. All three are one bug. crimson::mon::Client looks its pending mon
+  connections up by peer address. A hunt restart (reopen_session(-1), from ms_handle_reset
+  or from tick()'s 'operator() continuing the hunt') closes the pending mon::Connection
+  objects and opens new ones to the same monitors. A new object's auth (AuthClientHandler)
+  is null until its own handshake reaches get_auth_request(). The closed connection's
+  handshake keeps running, and its next auth frame or its success ('monc - found mon.X')
+  is matched by address to the new object, whose null auth is dereferenced. The classic
+  MonClient matches by connection identity (MonConnection::is_con()).
+  The trigger in QA is stretch mode (num_zones/2 facets, rados/thrash-stretch,
+  thrash-erasure-code-stretch, zone thrashers). A monitor drops the session of every OSD
+  outside its zone ('discarding session MonSession(osd.N ...) and sending OSD to matched
+  zone'). The crimson mon client rehunts at once, with no backoff, up to about a thousand
+  times a second. With mon_client_hunt_parallel 3 and three mons, consecutive hunts always
+  have a pending connection to the same address.
+  In job 844948 (rados/thrash-stretch, replicated, thrashers/zone-slow-recovery, 16 crimson
+  OSDs on BlueStore), mon.c, co-located with osd.14 on trial182, discarded osd.14's session
+  about once a millisecond from 09:40:38.588, just after the thrasher revived zone1. At
+  09:40:38,681 connection 0x6009a20ca1c0 to mon.c got AuthDone. Then 'operator() continuing
+  the hunt' closed it and opened 0x600000137b60 to the same address. The client logged
+  'found mon.c' and renew_rotating_keyring, then faulted in do_auth_single. The watchdog
+  reported osd.14 failed at 09:40:46 and barked at 09:45:48.
+  In job 844693 (rados/thrash-erasure-code-stretch, EC 2+2 over two zones), mon.b, on
+  osd.1's host trial094 but placed in zone2, reset osd.1's (zone1) session right after
+  each handshake ('monc - active conn reset v2:10.20.193.94:3300/0', then 'monc -
+  reopen_session to mon.-1', every millisecond). At 04:17:58,789 osd.1 faulted in
+  crimson::mon::Connection::handle_auth_reply_more < Client::handle_auth_reply_more <
+  ProtocolV2::execute_server_wait. The watchdog reported osd.1 failed at 04:18:06, before
+  the zone thrasher's first kill could matter (04:17:59.7, zone2 only), and barked at
+  04:23:07. The tracker also names 844909 (osd.6, handle_auth_done) of the same run.
+  In 845332, osd.14 hit it only after osd.4 had aborted on 74203's assert, so that job is
+  74203's.
+  How the tree reaches it: teuthology.log does not show the crash. Two paths lead here.
+  (1) When teuthology names no core's program, the tree takes the cores for a client's, at
+  crash/client/unexplained; its crimson-mon-client-auth-segv branch reads the own log of
+  the OSD the watchdog barked about. (2) When teuthology names a ceph-osd core (often of
+  another OSD that crashed later, as osd.3's SIGABRT at 04:22:11 in 844693), the tree
+  reaches crash/signal/no-backtrace; its crimson-mon-client-auth-segv branch reads the own
+  log of the first OSD the daemon watchdog reported dead before the job failed (or, if it
+  reported none, the OSD whose core it followed). Either branch answers only if that log
+  has a SIGSEGV dated no later than the watchdog's report of the OSD, and the backtrace
+  starts (frame 0 to 2) in a crimson::mon auth function. Both give function_name, caller
+  and top, and cite the hunt restart just before the fault.
+  Not 74203 (no enter_maybe_sync stage.core assert first). Not 84439 (no garbage
+  maybe_chunked_read extents; the frames here are in the mon client). Not 84448 (an EC
+  abort on mini_flat_map's range_check in handle_rep_read_reply; check that the first dead
+  OSD's frames are in crimson::mon).
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844948
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844693
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844948, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844693, as Claude Code for aainscow, as the reviewer said"

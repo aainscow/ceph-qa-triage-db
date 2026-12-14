@@ -1,0 +1,32 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '73169':
+    - '344726'
+    '74700':
+    - '344714'
+    - '344768'
+    - '344835'
+    '75600':
+    - '344767'
+    '77629':
+    - '344818'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '344702'
+    - '344760'
+normalisation: 1
+run: jjperez-2026-07-08_09:07:01-crimson-rados-wip-perezjos-crimson-only-07-07-2026-PR69758-distro-debug-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '73169': 1
+    '74700': 3
+    '75600': 1
+    '77629': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '75600': ' seastar::net::packet::impl::operator new(size_t, size_t): Assertion `nr_frags == uint16_t(nr_frags)` failed.'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '

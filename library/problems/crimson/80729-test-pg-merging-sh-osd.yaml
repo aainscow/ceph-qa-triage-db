@@ -1,0 +1,24 @@
+id: "80729"
+tracker: https://tracker.ceph.com/issues/80729
+title: "test_pg_merging.sh - osd-pg-merging - ceph_abort(\"unexpected extent type\")"
+kind: product
+tree: crash/signal/no-backtrace
+facts:
+  daemon_type: '^osd$'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'transaction_manager\.cc:\d+ : In function .*TransactionManager::move_region\('
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'Got SIGABRT on shard \d+'
+notes: |
+  A crimson OSD (seastore) aborts in TransactionManager::move_region, transaction_manager.cc.
+  The source aborts there with ceph_abort("unexpected extent type") when the extent type of the
+  mapping being moved has no case in the switch of move_region. The job's osd log shows it moving
+  a LOG_NODE mapping (an omap log node) in BtreeLBAManager::_move_mapping, just before the ERROR.
+  The OSD's crash handler logs 'Got SIGABRT on shard N' with the backtrace, not 'Caught signal',
+  so the tree's crash reader finds no backtrace and reports a core dump with no crash logged.
+  The tracker issue is New; the same abort appears in other crimson-rados-main jobs of the same build.
+examples:
+  - jenkins-build-2026-10-07_06:06:13-crimson-rados-main-distro-debug-trial/613699
+learned:
+- "2026-11-20 bob-analyst, from jenkins-build-2026-10-07_06:06:13-crimson-rados-main-distro-debug-trial/613699, as the Crimson reviewers, via qa_triage (bob-analyst) said"

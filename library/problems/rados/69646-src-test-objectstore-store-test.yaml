@@ -1,0 +1,34 @@
+id: "69646"
+tracker: https://tracker.ceph.com/issues/69646
+title: "src/test/objectstore/store_test.cc: FAILED ceph_assert(r == 0 || r == -95)"
+kind: product
+match:
+  reason: 'ceph_test_objectstore .*--bluestore_write_v2=true'
+confirm:
+  - file: teuthology.log
+    pattern: 'store_test\.cc: \d+: FAILED ceph_assert\(r == 0 \|\| r == -95\)'
+  - file: teuthology.log
+    pattern: "store_test\\.cc: In function 'void SyntheticWorkloadState::fsck\\(bool\\)'"
+  - file: teuthology.log
+    pattern: '\[ RUN\s+\] \S*SyntheticMatrixSharding'
+notes: |
+  ceph_test_objectstore (run by rados/objectstore as '--gtest_filter=*/1:*Matrix*...') aborts in
+  SyntheticWorkloadState::fsck (store_test.cc): ceph_assert(r == 0 || r == -EOPNOTSUPP) fails
+  because BlueStore fsck of the store left by BlueStore/SyntheticMatrixSharding.Test/0 returned
+  an error. The assert and the abort are symptoms. Per the tracker (Igor Fedotov), fsck reports
+  'stray spanning blob found' / 'zombie spanning blob(s) found': when ExtentMap::reshard
+  splits a blob twice in a row, the invalid tail of the first split becomes a blob with no
+  allocated extents, which the second split turns into a spanning blob. PR 61830 (closed, not
+  merged) was the first fix attempt; PR 68798 (tracker 75698, same RCA, merged on main) is a
+  later one. teuthology.log holds only the assert; the fsck error is in the test's own log
+  (ceph_test_objectstore.log), which could not be read for the first job, so this record rests
+  on the assert, the function, the test and the tracker listing the job. The tree stops at
+  crash/client/unnamed (the failure reason names the whole bash command, not a program), where
+  no node can be added, so the record has no tree and matches on the reason. It is limited to
+  runs with --bluestore_write_v2=true, the variant seen here.
+examples:
+  - nmordech-2026-03-18_09:51:02-rados-wip-rocky10-branch-of-the-day-2026-03-18-1773820469-distro-default-trial/107402
+also:
+  - "75698"
+learned:
+- "2026-11-12 bob-analyst, from nmordech-2026-03-18_09:51:02-rados-wip-rocky10-branch-of-the-day-2026-03-18-1773820469-distro-default-trial/107402, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

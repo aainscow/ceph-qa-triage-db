@@ -1,0 +1,9 @@
+run: yuriw-2026-05-26_20:12:02-rados-wip-yuri10-testing-20260526.155424-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '238802':
+    tree: timeout/unexplained/thrasher-min-size-list-remove
+    facts:
+      task: rados
+      wait: The WatchDog barked due to Thrasher OSDThrasher threw except...
+      thrasher_failure: test_pool_min_size

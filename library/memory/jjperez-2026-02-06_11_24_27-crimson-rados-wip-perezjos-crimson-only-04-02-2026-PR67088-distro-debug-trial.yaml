@@ -1,0 +1,55 @@
+jobs:
+  'command/error | ceph tell osd.# flush_pg_stats: Error ENXIO: problem getting command descriptions from osd.#':
+    '74801':
+    - '37886'
+  'command/timed-out | ceph osd dump: timed out':
+    '72778':
+    - '37913'
+    '74797':
+    - '37893'
+    - '38008'
+    - '38014'
+    '74801':
+    - '37983'
+  'command/timed-out | ceph osd last-stat-seq osd.#: timed out':
+    '72778':
+    - '37957'
+    '74801':
+    - '38002'
+  'timeout/slow-ops | The WatchDog barked due to Thrasher ceph.osd.# threw excepti...: slow ops':
+    '74797':
+    - '37938'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '74797':
+    - '37926'
+    - '37997'
+  timeout/unexplained | The WatchDog barked due to Thrasher ceph.osd.# threw excepti...:
+    '74797':
+    - '37918'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '72778':
+    - '37923'
+normalisation: 1
+run: jjperez-2026-02-06_11:24:27-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67088-distro-debug-trial
+signatures:
+  'command/error | ceph tell osd.# flush_pg_stats: Error ENXIO: problem getting command descriptions from osd.#':
+    '74801': 1
+  'command/timed-out | ceph osd dump: timed out':
+    '72778': 1
+    '74797': 3
+    '74801': 1
+  'command/timed-out | ceph osd last-stat-seq osd.#: timed out':
+    '72778': 1
+    '74801': 1
+  'timeout/slow-ops | The WatchDog barked due to Thrasher ceph.osd.# threw excepti...: slow ops':
+    '74797': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '74797': 2
+  timeout/unexplained | The WatchDog barked due to Thrasher ceph.osd.# threw excepti...:
+    '74797': 1
+  workunit/unexplained | rbd/test_librbd.sh:
+    '72778': 1
+titles:
+  '72778': 'crimson-debug: Health check failure - SLOW_OPS (osd.0 blocked for 32s)'
+  '74797': SegmentCleaner::clean_space() abort(abort() called)
+  '74801': TransactionManager::_remove_indirect_mapping ceph_assert

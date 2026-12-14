@@ -1,0 +1,52 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '559097'
+    - '559328'
+    - '559626'
+    '76287':
+    - '559138'
+    - '559432'
+    - '559456'
+    - '559623'
+    '80205':
+    - '558938'
+    - '558947'
+    - '558987'
+    - '559236'
+    - '559550'
+    - '559669'
+    '80208':
+    - '558926'
+    - '559065'
+    - '559186'
+    '80698':
+    - '559028'
+    - '559278'
+    - '559533'
+    '80846':
+    - '559472'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '77481':
+    - '559046'
+    - '559300'
+normalisation: 1
+run: jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '76287': 4
+    '80205': 6
+    '80208': 3
+    '80698': 3
+    '80846': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '77481': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '77481': PG merge not finished in time
+  '80205': bool PeeringState::append_log_entries_update_missing(..) ceph_assert(entries.begin()->version > info.last_update)
+  '80208': ECTransaction::Generate::Generate(PGTransaction&, ceph::ErasureCodeInterfaceRef&,...)', ceph_assert(osdmap->get_pg_pool(pgid.pool())->supports_omap())
+  '80698': sparse_read is failing on Fast EC
+  '80846': void PGLog::_merge_object_divergent_entries(const IndexedLog&,..) , ceph_assert(i->prior_version == last || i->is_error())

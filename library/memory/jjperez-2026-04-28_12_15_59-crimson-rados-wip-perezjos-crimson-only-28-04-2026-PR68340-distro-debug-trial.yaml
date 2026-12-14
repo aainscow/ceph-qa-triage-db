@@ -1,0 +1,65 @@
+jobs:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Connecting to psychz.dl.sourceforge.net (psychz.dl.sourceforge.net)|<ip>|:#... failed: Connection refused.'
+  : '76927':
+    - '182425'
+  ? 'command/error | radosgw-admin -n client.# user rm --uid foo.client.# --purge-data: failed to fetch mon config (--no-mon-config to skip)'
+  : '76362':
+    - '182435'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '182374'
+    - '182493'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '182381'
+    - '182442'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '182390'
+    - '182419'
+    - '182451'
+    - '182478'
+    - '182510'
+    - '182539'
+  ? 'crash/client/ceph_test_rados | ceph_test_rados: /ceph/rpmbuild/BUILD/ceph-<pg>.#-#-ga#e#ec/src/test/osd/RadosModel.h: #: ceph_abort_msg("abort() called")'
+  : '70017':
+    - '182460'
+  'hung/command | workunit: radosgw-admin --log-to-stderr json -n client.# gc process':
+    '76475':
+    - '182501'
+  'timeout/slow-ops | snap_trimming: slow ops':
+    '75273':
+    - '182461'
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462':
+    - '182486'
+    - '182517'
+    - '182547'
+normalisation: 1
+run: jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial
+signatures:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Connecting to psychz.dl.sourceforge.net (psychz.dl.sourceforge.net)|<ip>|:#... failed: Connection refused.'
+  : '76927': 1
+  ? 'command/error | radosgw-admin -n client.# user rm --uid foo.client.# --purge-data: failed to fetch mon config (--no-mon-config to skip)'
+  : '76362': 1
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 2
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 2
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 6
+  ? 'crash/client/ceph_test_rados | ceph_test_rados: /ceph/rpmbuild/BUILD/ceph-<pg>.#-#-ga#e#ec/src/test/osd/RadosModel.h: #: ceph_abort_msg("abort() called")'
+  : '70017': 1
+  'hung/command | workunit: radosgw-admin --log-to-stderr json -n client.# gc process':
+    '76475': 1
+  'timeout/slow-ops | snap_trimming: slow ops':
+    '75273': 1
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462': 3
+titles:
+  '70017': 'thrash/localized: read returned error code -22'
+  '75273': failed to complete snap trimming before timeout
+  '76362': 3 failing tests in s3tests
+  '76462': 'crimson/test_pg_subcommands.sh: failed'
+  '76475': crimson::os::seastore::ObjectDataHandler::prepare_data_reservation(...)  ceph_assert(size <= max_object_size)
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'

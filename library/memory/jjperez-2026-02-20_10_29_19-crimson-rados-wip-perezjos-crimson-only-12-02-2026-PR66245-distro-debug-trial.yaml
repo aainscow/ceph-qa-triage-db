@@ -1,0 +1,71 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '72778':
+    - '60704'
+    '73169':
+    - '60730'
+  'command/timed-out | ceph tell osd.# flush_pg_stats: timed out':
+    '72778':
+    - '60631'
+    - '60659'
+    - '60678'
+    - '60750'
+  ? 'command/unexplained | wget -q -O admin_socket_client.#/objecter_requests -- http://git.ceph.com/?p=ceph-ci.git;a=blob_plain;f=src/test/admin_socket/objecter_requests;hb=wip-perezjos-crimson-only-#-#-#-PR# && chmod: #'
+  : '72778':
+    - '60742'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169':
+    - '60694'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169':
+    - '60664'
+    - '60684'
+    - '60708'
+    - '60737'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '72778':
+    - '60639'
+    - '60656'
+    - '60690'
+    - '60696'
+    - '60711'
+    - '60756'
+    - '60762'
+    '73169':
+    - '60744'
+  timeout/unexplained | The WatchDog barked due to Thrasher OSDThrasher threw except...:
+    '72778':
+    - '60672'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '72778':
+    - '60629'
+    - '60717'
+    '74798':
+    - '60669'
+    - '60725'
+normalisation: 1
+run: jjperez-2026-02-20_10:29:19-crimson-rados-wip-perezjos-crimson-only-12-02-2026-PR66245-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '72778': 1
+    '73169': 1
+  'command/timed-out | ceph tell osd.# flush_pg_stats: timed out':
+    '72778': 4
+  ? 'command/unexplained | wget -q -O admin_socket_client.#/objecter_requests -- http://git.ceph.com/?p=ceph-ci.git;a=blob_plain;f=src/test/admin_socket/objecter_requests;hb=wip-perezjos-crimson-only-#-#-#-PR# && chmod: #'
+  : '72778': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169': 4
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '72778': 7
+    '73169': 1
+  timeout/unexplained | The WatchDog barked due to Thrasher OSDThrasher threw except...:
+    '72778': 1
+  workunit/unexplained | rbd/test_librbd.sh:
+    '72778': 2
+    '74798': 2
+titles:
+  '72778': 'crimson-debug: Health check failure - SLOW_OPS (osd.0 blocked for 32s)'
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74798': 'SegmentCleaner:: Assertions in calc_utilization() mark_space_free() '

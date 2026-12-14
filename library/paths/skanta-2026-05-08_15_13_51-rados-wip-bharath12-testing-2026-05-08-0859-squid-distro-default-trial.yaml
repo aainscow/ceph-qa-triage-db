@@ -1,0 +1,13 @@
+run: skanta-2026-05-08_15:13:51-rados-wip-bharath12-testing-2026-05-08-0859-squid-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '199239':
+    tree: infra/packages/machine-shared
+    facts:
+      task: kernel
+  '199305':
+    tree: crash/client/unnamed
+    facts:
+      task: workunit
+      core: ceph_test_rados_api_io
+      program: ceph_test_rados_api_io

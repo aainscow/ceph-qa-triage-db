@@ -1,0 +1,50 @@
+jobs:
+  crash/client/unexplained | ceph:
+    '74700':
+    - '539559'
+  ? 'crash/client/unnamed | "<time> mon.a (mon.#) # : cluster [WRN] Health check failed: # slow ops, oldest one blocked for # sec, osd.# has slow ops (SLOW_OPS)" in cluster log'
+  : '74700':
+    - '539696'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '72342':
+    - '539684'
+    '74700':
+    - '539442'
+    '76287':
+    - '539637'
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt-venv/bin/python /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '79015':
+    - '539436'
+    - '539575'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '539515'
+    - '539589'
+    - '539634'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957':
+    - '539399'
+    - '539451'
+normalisation: 1
+run: jenkins-build-2026-09-05_06:05:31-crimson-rados-umbrella-distro-default-trial
+signatures:
+  crash/client/unexplained | ceph:
+    '74700': 1
+  ? 'crash/client/unnamed | "<time> mon.a (mon.#) # : cluster [WRN] Health check failed: # slow ops, oldest one blocked for # sec, osd.# has slow ops (SLOW_OPS)" in cluster log'
+  : '74700': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '72342': 1
+    '74700': 1
+    '76287': 1
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt-venv/bin/python /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '79015': 2
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 3
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957': 2
+titles:
+  '72342': crimson::osd::PG::log_operation ceph_assert(trim_to <= peering_state.get_pg_committed_to())
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '79015': 'tasks.cbt:benchmark: radosbench timeout waiting for pdsh to complete'

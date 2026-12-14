@@ -1,0 +1,10 @@
+run: skanta-2026-11-02_04:43:35-rados-wip-bharath18-testing-20261029.065635-main-distro-default-trial
+jobs:
+  '701987':
+    problem: '79024'
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the judge (bob) said unsure : Dead job at max timeout in EC thrash with dispatch-delay; one slow op seen, cause not shown in available logs. If a tracker issue already describes this failure, find it and add a record for it, so that the checks place jobs like this one. If none does, say so: a person will file one. Searching the tracker for "thrash-erasure-code osd-dispatch-delay slow ops", "rados-small-obj-delete max job timeout" found: #75007 Bug #75007 (Need More Info): rados/thrash-erasure-code ec_optimizations_off osd.2(0) found snap mapper error on pg 3.36s0 oid 3:6cc032a5:::trial18728466-404:30; #69481 Bug #69481 (New): Cannot _replay BlueFS log. The first 2 are in tracker-<number>.txt.'
+    summary: Job hung at max timeout dumping ops stuck 'queued for pg' under osd-dispatch-delay and morepggrow
+    status: dead
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_off on profile/isa-k=8-m=6-technique=cauchy} fast/fast} mon_election/classic msgr-failures/osd-dispatch-delay objectstore/{bluestore/{alloc$/{stupid} base mem$/{normal-2} onode-segment$/{1M} write$/{v1/{compr$/{yes$/{lz4}} v1}}}} rados recovery-overrides/{more-active-recovery} supported-random-distro/{ubuntu_24.04} thrashers/morepggrow thrashosds-health workloads/rados-small-obj-delete}
+    reason: hit max job timeout

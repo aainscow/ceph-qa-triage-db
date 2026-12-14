@@ -1,0 +1,26 @@
+run: skanta-2026-11-22_06:55:25-rados-wip-bharath24-testing-20261121.060642-main-distro-default-trial
+jobs:
+  '782961':
+    problem: '81183'
+    by: qa_triage (bob+files)
+    why: what was discussed
+    summary: 'Duplicate of 81183: osd.8 asserted is_backfill_target(peer) in PrimaryLogPG::should_send_op after peering reset osd.6(0) to empty without a backfill; the job then timed out.'
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_off num_zones/1/{1 profile/isa-k=8-m=6-technique=cauchy} on} fast/fast} mon_election/connectivity msgr-failures/fastclose objectstore/{bluestore/{alloc$/{bitmap} base mem$/{normal-2} onode-segment$/{none} write$/{random/{compr$/{yes$/{zstd}} random}}}} pool-migration$/{none-1} rados recovery-overrides/{more-async-partial-recovery} supported-random-distro/{ubuntu_26.04} thrashers/default thrashosds-health workloads/rados-bench}
+    reason: reached maximum tries (800) after waiting for 4800 seconds
+  '782877':
+    problem: '83503'
+    by: a reviewer
+    why: This issue is tracked.
+    summary: 'The tool was right: the cbt task''s end() crashed on perf''s ''<not supported> cpu-cycles'' text, which is tracker issue 83503, the issue the doubter expects.'
+    status: fail
+    description: rados/perf/{ceph mon_election/classic objectstore/bluestore-stupid scheduler/wpq_default_shards settings/optimized ubuntu_latest workloads/radosbench_4K_rand_read}
+    reason: 'invalid literal for int() with base 10: ''<not supported> cpu-cycles # nan GHz'''
+  '783138':
+    problem: '83525'
+    by: Claude Code for aainscow, as the reviewer
+    why: 'Classic job rados/singleton/{all/thrash-backfill-full ... msgr-failures/many ...} on main. It failed on the cluster log warning "osd.1 (osd.1) 3 : cluster [WRN] PG 2.9 marked LAGGY; acting [1,4,0]" (2026-11-22T09:34:42.833882). It was settled as a new problem on 2026-11-24, because tracker 79576 (resolved) only ignorelisted other singleton yamls; tracker 83525 ("PG 2.9 marked LAGGY warning from injected socket failures in rados/singleton", New) was then filed for this very job, so it is 83525, not a new problem. Job 845330 of yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial is the same test, PG and acting set, and belongs in 83525 too.'
+    summary: 'Wrong: a ''PG marked LAGGY'' warning in rados/singleton/all/thrash-backfill-full under injected socket failures is tracker 83525, which had no record; added one at cluster-log/message/laggy-socket-failures for that test.'
+    status: fail
+    description: rados/singleton/{all/thrash-backfill-full balance_reads/balance_reads_off mon_election/classic msgr-failures/many msgr/async objectstore/{bluestore/{alloc$/{stupid} base mem$/{normal-2} onode-segment$/{512K-onoff} write$/{v1/{compr$/{yes$/{zstd}} v1}}}} pool-migration$/{none-3} rados supported-random-distro/{ubuntu_24.04}}
+    reason: '"2026-11-22T09:34:42.833882+0000 osd.1 (osd.1) 3 : cluster [WRN] PG 2.9 marked LAGGY; acting [1,4,0]" in cluster log'

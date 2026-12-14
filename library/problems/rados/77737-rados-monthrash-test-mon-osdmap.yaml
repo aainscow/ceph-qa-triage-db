@@ -1,0 +1,35 @@
+id: "77737"
+tracker: https://tracker.ceph.com/issues/77737
+title: "rados/monthrash test_mon_osdmap_prune.sh: monitor returns wrong data for osd\
+  \ getmap on pruned epoch"
+kind: product
+tree: workunit/unexplained/osdmap-pruned-epoch-wrong-bytes
+facts:
+  workunit: '^mon/test_mon_osdmap_prune\.sh$'
+confirm:
+  - file: teuthology.log
+    pattern: 'monclient: _finish_command 3 = system:0 got osdmap epoch'
+notes: |
+  During monthrash (monitor elections and restarts), the monitor returns wrong or
+  inconsistent data for `osd getmap <pruned-epoch>` with rc=0.  Two observed failure modes:
+
+  1. Monmap bytes returned: reply is ~3822 bytes (monmap size, not osdmap).  osdmaptool
+     --print decodes epoch 0 / election_strategy instead of the expected epoch, so
+     test_osdmap's `grep 'epoch N'` fails with status 1.
+
+  2. DUP inconsistency: CEPH_CLI_TEST_DUP_COMMAND=1 sends the getmap twice; the monitor
+     reconstructs the pruned epoch differently each time, so the ceph binary's idempotency
+     check detects the two replies differ and exits 1.  test_osdmap hits `ceph osd getmap
+     $epoch -o $tmp_map || return 1` before osdmaptool runs (observable as `+ return 1`
+     immediately after `_finish_command 3 = system:0 got osdmap epoch N` in the log).
+
+  The bug is in OSDMonitor::preprocess_command -> get_full_from_pinned_map: under thrash,
+  the newly-elected leader has not yet written the pinned full map to its store when the
+  command arrives, and the wrong key is read or the reconstruction is non-deterministic.
+examples:
+  - skanta-2026-10-28_03:11:19-rados-wip-bharath14-testing-20261027.071324-main-distro-default-trial/684984
+  - skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685166
+learned:
+- "2026-10-30 bob-analyst, from skanta-2026-10-28_03:11:19-rados-wip-bharath14-testing-20261027.071324-main-distro-default-trial/684984"
+- "2026-11-05 Bob, from skanta-2026-10-28_03:11:19-rados-wip-bharath14-testing-20261027.071324-main-distro-default-trial/684984, as qa_triage (bob+files) said"
+- "2026-11-16 Bob, from skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685166, as a reviewer said"

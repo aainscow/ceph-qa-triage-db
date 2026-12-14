@@ -1,0 +1,50 @@
+jobs:
+  cluster-log/health | WRN SLOW_OPS:
+    '75598':
+    - '184173'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '184108'
+    - '184169'
+    - '184227'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '184115'
+    - '184176'
+    - '184235'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '184124'
+    - '184153'
+    - '184185'
+    - '184212'
+    - '184244'
+    - '184273'
+  timeout/unexplained | snap_trimming:
+    '75273':
+    - '184194'
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462':
+    - '184220'
+    - '184251'
+    - '184281'
+normalisation: 1
+run: jjperez-2026-04-29_09:18:05-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68533-distro-debug-trial
+signatures:
+  cluster-log/health | WRN SLOW_OPS:
+    '75598': 1
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 3
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 3
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 6
+  timeout/unexplained | snap_trimming:
+    '75273': 1
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462': 3
+titles:
+  '75273': failed to complete snap trimming before timeout
+  '75598': 'crimson::unthrowable_wrapper() , abort() unexpected enospc: No space left on device'
+  '76362': 3 failing tests in s3tests
+  '76462': 'crimson/test_pg_subcommands.sh: failed'

@@ -1,0 +1,19 @@
+run: jayaprakash-2026-06-05_10:50:12-rados-wip-jaya-bs-testing-03-06-2026-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '268181':
+    tree: crash/abort/specific/manifest-recovery-out-of-order-op
+    facts:
+      task: rados
+      source: osd/PrimaryLogPG.cc
+      line: '4430'
+      message: ceph_abort_msg("out of order op")
+      function: void PrimaryLogPG::execute_ctx(OpContext*)
+      frames: PrimaryLogPG::do_op_impl(boost::intrusive_ptr<OpRequest>) < PrimaryLogPG::do_op(boost::intrusive_ptr<OpRequest>&) < OSD::dequeue_op(boost::intrusive_ptr<PG>, boost::intrusive_ptr<OpRequest>, ThreadPool::TPHandle&)
+      daemon: osd.15
+      daemon_type: osd
+      host: trial191
+      top: PrimaryLogPG::do_op_impl < PrimaryLogPG::do_op < OSD::dequeue_op < ceph::osd::scheduler::PGOpItem::run < OSD::ShardedOpWQ::_process
+      function_name: PrimaryLogPG::execute_ctx
+      caller: PrimaryLogPG::do_op_impl
+      pg: '4.25'

@@ -1,0 +1,26 @@
+run: jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial
+jobs:
+  '35166':
+    problem: '74798'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 7 jobs in 74798, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35158, jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35238, jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35250, jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35256, jjperez-2026-02-20_10:29:19-crimson-rados-wip-perezjos-crimson-only-12-02-2026-PR66245-distro-debug-trial/60669.'
+    summary: osd.3 of this crimson seastore-segmented thrash job died on its own after a revive and never restarted; tracker 74798 lists this job's SegmentCleaner mark_space_free assert, but the archive has no OSD log to show it.
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} clusters/{crimson-fixed-2} crimson-supported-all-distro/centos_latest crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented_2q} thrashers/default thrashosds-health workloads/pool-snaps-few-objects}
+    reason: The WatchDog barked due to Thrasher ceph.osd.3 threw exception timed out waiting for admin_socket to appear after osd.3 restart
+  '35198':
+    problem: '74801'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 6 jobs in 74801, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35153, jjperez-2026-02-04_20:08:53-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67186-distro-debug-trial/35244, jjperez-2026-02-06_11:24:27-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67088-distro-debug-trial/37886, jjperez-2026-02-06_11:24:27-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67088-distro-debug-trial/37983, jjperez-2026-02-06_11:24:27-crimson-rados-wip-perezjos-crimson-only-04-02-2026-PR67088-distro-debug-trial/38002.'
+    summary: Crimson SeaStore OSD crashed in TransactionManager::_remove_indirect_mapping, causing ceph tell osd.2 flush_pg_stats to fail with ENXIO
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/normal_pg_log 2-recovery-overrides/{default} clusters/{crimson-fixed-2} crimson-supported-all-distro/centos_latest crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented} thrashers/default thrashosds-health workloads/small-objects-localized}
+    reason: 'Command failed on trial008 with status 6: ''sudo adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 120 ceph --cluster ceph tell osd.2 flush_pg_stats'''
+  '35158':
+    problem: '74798'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 2 jobs that the tool placed in 70501 in 74798, this one among them.
+    summary: 'Crimson seastore segmented job: an OSD died by itself (SegmentCleaner assert, tracker 74798, which names job 35158), so the result belongs in 74798, not 70501.'
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/normal_pg_log 2-recovery-overrides/{default} clusters/{crimson-fixed-2} crimson-supported-all-distro/centos_latest crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented_2q} thrashers/default thrashosds-health workloads/snaps-few-objects}
+    reason: 'Command failed on trial144 with status 124: ''sudo adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 120 ceph --cluster ceph osd dump --format=json'''

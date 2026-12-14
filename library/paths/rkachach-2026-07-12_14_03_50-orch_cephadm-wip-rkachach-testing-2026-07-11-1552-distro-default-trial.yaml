@@ -1,0 +1,9 @@
+run: rkachach-2026-07-12_14:03:50-orch:cephadm-wip-rkachach-testing-2026-07-11-1552-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '358374':
+    tree: workunit/unexplained/test-repos-gpg-404
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh

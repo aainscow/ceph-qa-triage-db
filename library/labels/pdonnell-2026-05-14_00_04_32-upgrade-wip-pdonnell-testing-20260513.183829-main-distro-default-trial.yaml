@@ -1,0 +1,10 @@
+run: pdonnell-2026-05-14_00:04:32-upgrade-wip-pdonnell-testing-20260513.183829-main-distro-default-trial
+jobs:
+  '210940':
+    problem: '76600'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 76600, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: osd.7 aborted in ReplicatedBackend::do_repop when Transaction::decode threw malformed_input decoding a v=10 repop message sent to a downlevel peer (TR 76600)
+    status: fail
+    description: upgrade/squid-x/stress-split/{0-distro/ubuntu_22.04 0-roles 1-start 2-first-half-tasks/rbd-import-export 3-stress-tasks/{radosbench rbd-cls rbd-import-export rbd_api readwrite snaps-few-objects} 4-second-half-tasks/radosbench mon_election/classic overrides/{upgrade_ignorelist_health}}
+    reason: '"2026-05-14T01:00:00.000127+0000 mon.a (mon.0) 2619 : cluster [WRN] daemon osd.5 on trial179 is in unknown state" in cluster log'

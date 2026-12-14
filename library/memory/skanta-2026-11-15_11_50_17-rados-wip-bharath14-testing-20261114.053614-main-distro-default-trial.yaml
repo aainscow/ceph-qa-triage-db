@@ -1,0 +1,66 @@
+jobs:
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log" ceph_test_objectstore --gtest_filter=*/# --gtest_catch_exceptions=#\'''''
+  : '82976':
+    - '767403'
+  infra/build | build:
+    '83013':
+    - '767405'
+    - '767407'
+    - '767410'
+    - '767412'
+    - '767415'
+  ? 'test/unittest/dashboard-port-reset | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module: ConnectionRefusedError: [Errno #] Connection refused | dashboard restarted on default port # after config reset removed ssl_server_port'
+  : '70669':
+    - '767406'
+    - '767413'
+  ? 'test/unittest/disable-stretch-mode-replay | tasks.stretch_mode_disable_enable.TestStretchMode.test_disable_stretch_mode: AssertionError: # != # | disable_stretch_mode: EINVAL stretch mode is already disabled on replay'
+  : '76403':
+    - '767416'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '83365':
+    - '767419'
+  ? 'valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed | valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate | valgrind Leak_StillReachable rocksdb CompactThread BGItem | valgrind Leak_StillReachable rocksdb thread pool queue unsuppressed'
+  : '83417':
+    - '767408'
+    - '767417'
+  ? 'workunit/set-e | rados/test_dedup_tool.sh: /usr/bin/ceph osd pool delete dedup_chunk_pool dedup_chunk_pool --yes-i-really-really-mean-it; die There is no expected chunk object; echo There is no expected chunk object'
+  : '83361':
+    - '767404'
+  ? 'workunit/set-e/test-repos-add-repo-shaman-http-error | cephadm/test_repos.sh: tmp.*/tmp.* -v add-repo --dev main: Traceback (most recent call last): | test_repos.sh: shaman.ceph.com HTTP error'
+  : '58224':
+    - '767402'
+    - '767418'
+  workunit/standalone | mon/mon-bind.sh TEST_mon_client_connect:
+    '80756':
+    - '767414'
+normalisation: 1
+run: skanta-2026-11-15_11:50:17-rados-wip-bharath14-testing-20261114.053614-main-distro-default-trial
+signatures:
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log" ceph_test_objectstore --gtest_filter=*/# --gtest_catch_exceptions=#\'''''
+  : '82976': 1
+  infra/build | build:
+    '83013': 5
+  ? 'test/unittest/dashboard-port-reset | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module: ConnectionRefusedError: [Errno #] Connection refused | dashboard restarted on default port # after config reset removed ssl_server_port'
+  : '70669': 2
+  ? 'test/unittest/disable-stretch-mode-replay | tasks.stretch_mode_disable_enable.TestStretchMode.test_disable_stretch_mode: AssertionError: # != # | disable_stretch_mode: EINVAL stretch mode is already disabled on replay'
+  : '76403': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '83365': 1
+  ? 'valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed | valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate | valgrind Leak_StillReachable rocksdb CompactThread BGItem | valgrind Leak_StillReachable rocksdb thread pool queue unsuppressed'
+  : '83417': 2
+  ? 'workunit/set-e | rados/test_dedup_tool.sh: /usr/bin/ceph osd pool delete dedup_chunk_pool dedup_chunk_pool --yes-i-really-really-mean-it; die There is no expected chunk object; echo There is no expected chunk object'
+  : '83361': 1
+  ? 'workunit/set-e/test-repos-add-repo-shaman-http-error | cephadm/test_repos.sh: tmp.*/tmp.* -v add-repo --dev main: Traceback (most recent call last): | test_repos.sh: shaman.ceph.com HTTP error'
+  : '58224': 2
+  workunit/standalone | mon/mon-bind.sh TEST_mon_client_connect:
+    '80756': 1
+titles:
+  '58224': 'cephadm/test_repos.sh: urllib.error.HTTPError: HTTP Error 504: Gateway Timeout'
+  '70669': 'ERROR: test_list_enabled_module: cephfs resource temporarily unavailable'
+  '76403': test_disable_stretch_mode - failed with stretch_mode_disable_enable.py", line 504, in test_disable_stretch_mode
+  '80756': 'qa/standalone/mon/mon-bind.sh: TEST_mon_client_connect fails from error pinging monitor'
+  '82976': 'BlueStore.cc: In function ''virtual int BlueStore::umount()'' thread 7f0692847dc0 time 2026-11-10T02:59:06.600200+0000'
+  '83013': Failed to find Rocky10 packages despite building successfully
+  '83361': 'test_dedup_tool.sh: "There is no expected chunk object" in test_dedup_memory_limit with balance_reads_on'
+  '83365': 'rados/thrash-erasure-code/rados-bench: cleanup phase exceeds 4800s on SHEC k=4 m=3 c=2 pool (no compression, no OSD flapping seen)'
+  '83417': valgrind Leak_StillReachable - Rocksdb on Rocky10

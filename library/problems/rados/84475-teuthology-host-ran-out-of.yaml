@@ -1,0 +1,48 @@
+id: '84475'
+tracker: https://tracker.ceph.com/issues/84475
+title: 'teuthology host ran out of space during a trial run: the kernel task''s get_file fails with ENOSPC
+  in tempfile.mkstemp under /tmp, and opening an archived core file fails the same way'
+kind: infra
+tree: infra/other/teuthology-host-no-space
+facts:
+  error: '^teuthology-host-no-space$'
+  directory: '^/(?!home/teuthworker/\.ansible(/|$))'
+match:
+  reason: '\[Errno 28\] No space left on device'
+confirm:
+  - file: teuthology.log
+    pattern: 'OSError: \[Errno 28\] No space left on device'
+notes: |
+  The host teuthology runs on (the dispatcher's host, not a test node) ran out of disk
+  space. teuthology's own Python process could not create a local file, raised
+  "OSError: [Errno 28] No space left on device: '<path>'", and the task it was in failed
+  with that bare OSError text as the job's failure reason.
+  In 845165, at 07:39:37, the kernel task's install_kernel fetched /boot/grub/grub.cfg
+  from trial019 with misc.get_file. remote.get_file makes its local copy with
+  tempfile.mkstemp(dir=dest_dir), and that raised ENOSPC for /tmp/tmpacpl2tfa on the
+  teuthology host (teuthology.log:417). The test node was fine: seconds earlier trial019
+  created its own /tmp/tmp.0GOvAR7sUf and copied grub.cfg into it, after apt had
+  installed 321 MB of kernel packages there.
+  The tree recognises this at infra/other. A job gets there if its failure reason starts
+  with the bare "[Errno 28] No space left on device" and teuthology.log has that OSError,
+  unprefixed, at the end of teuthology's traceback. The tree then answers
+  teuthology-host-no-space, with the directory and the teuthology function that wrote
+  the file as facts. The record does not depend on the task, the directory (other than
+  the one below) or the writer, so it takes this failure in any task that hits it.
+  What it does not claim:
+  - Test nodes running out of space (75035, 75036, 76192, 76193). These fail a command on
+    the node ("Command failed on <host> ..."), so they never reach this leaf.
+  - TR 74754. That was ansible's temp files filling /home/teuthworker/.ansible/tmp during
+    ansible.cephlab, which fails as AnsibleFailedError. It was fixed by moving
+    /home/teuthworker to its own NVMe drive, a fix that does not cover /tmp. The directory
+    fact also keeps any /home/teuthworker/.ansible path out of this record.
+  Job 844959 of the same run is named in the issue: teuthology hit ENOSPC there while
+  reading a core it had fetched. That job had already failed on a crimson OSD abort
+  (TR 74203), so it stays in that record.
+  Remedy: free space in /tmp (and any other local scratch space teuthology uses) on the
+  dispatcher's host, then re-run the job.
+examples:
+- yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845165
+learned:
+- "2026-12-14 an analyst, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845165, as a reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845165, as Claude Code for aainscow, as the reviewer said"

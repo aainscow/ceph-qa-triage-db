@@ -1,0 +1,18 @@
+run: jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial
+jobs:
+  '423342':
+    problem: '77629'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 27 jobs in 77629, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691768, jenkins-build-2026-09-05_06:05:31-crimson-rados-main-distro-default-trial/539669, jenkins-build-2026-10-19_06:05:21-crimson-rados-main-distro-default-trial/656887, jenkins-build-2026-10-29_06:05:32-crimson-rados-main-distro-debug-trial/690167, jjperez-2026-06-22_13:19:43-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69544-distro-debug-trial/305232.'
+    summary: Crimson osd.1 crashed with ceph_assert(target_pg) in ShardServices::register_merge_source during PG merging (tracker 77629).
+    status: fail
+    description: crimson-rados/singleton/{0-crimson_install all/osd-pg-merging crimson-supported-all-distro/rocky_10 crimson_qa_overrides objectstore/crimson_bluestore rados}
+    reason: 'Command failed (workunit test rados/test_pg_merging.sh) on trial055 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=9b3679cc94d853b534cd97d3573e0045d3611dd2 TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 CRIMSON_COMPAT=1 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test_pg_merging.sh'''
+  '423245':
+    problem: '78772'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 78772, this one among them, and no record names it yet: the tool placed them in 78199, no known problem. A record for it should place them all; others are jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423306.'
+    summary: Crimson OSDs abort on a use-after-free in ECCommon::ReadPipeline::do_read_op (hobject_t::is_max assert, tracker 78772); the tool wrongly placed the job in 78199 (ISA plugin).
+    status: fail
+    description: crimson-rados/basic/{0-crimson_install clusters/crimson-fixed-2 crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} tasks/rados_api_tests}
+    reason: 'Command failed (workunit test rados/test.sh) on trial003 with status 124: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=9b3679cc94d853b534cd97d3573e0045d3611dd2 TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 CRIMSON_COMPAT=1 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rados/test.sh --crimson'''

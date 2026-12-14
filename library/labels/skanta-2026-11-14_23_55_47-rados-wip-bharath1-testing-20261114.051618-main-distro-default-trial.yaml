@@ -1,0 +1,10 @@
+run: skanta-2026-11-14_23:55:47-rados-wip-bharath1-testing-20261114.051618-main-distro-default-trial
+jobs:
+  '765770':
+    problem: '83457'
+    by: qa_triage (claude+files)
+    why: 'No record placed this job, and the judge (claude) said new : rados/encoder on ubuntu 24.04 died in install: shaman has no ready vampire (N release) packages; no record covers ref=vampire.. If a tracker issue already describes this failure, find it and add a record for it, so that the checks place jobs like this one. If none does, say so: a person will file one. Searching the tracker for "rados/encoder vampire VersionNotFoundError", "shaman vampire ubuntu packages not found", "encoder VersionNotFoundError ref=vampire" found: #83457 Bug #83457 (New): rados/encoder: VersionNotFoundError, shaman has no build for the non-existent ''vampire'' branch - (RADOS/Infrastructure). It is in tracker-<number>.txt.'
+    summary: 'rados/encoder on ubuntu 24.04 died in the install task fetching the non-existent ''vampire'' branch from shaman; this is tracker #83457, whose record already matches the job.'
+    status: fail
+    description: rados/encoder/{0-start 1-tasks supported-random-distro/{ubuntu_24.04}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=ubuntu%2F24.04%2Fx86_64&ref=vampire

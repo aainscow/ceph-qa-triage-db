@@ -1,0 +1,67 @@
+jobs:
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '80239':
+    - '534926'
+    - '534954'
+    - '534984'
+    - '535012'
+    - '535042'
+    - '535070'
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230':
+    - '535034'
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80230':
+    - '534939'
+    - '534967'
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242':
+    - '534931'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '534947'
+    - '535001'
+    - '535068'
+    '80205':
+    - '534979'
+    - '534998'
+    '80208':
+    - '534907'
+    - '535047'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '534910'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208':
+    - '535025'
+    '80230':
+    - '534997'
+    - '535055'
+normalisation: 1
+run: jjperez-2026-09-03_11:46:35-crimson-rados-wip-perezjos-crimson-only-02-09-2026-PR71430-distro-debug-trial
+signatures:
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '80239': 6
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230': 1
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80230': 2
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '80205': 2
+    '80208': 2
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208': 1
+    '80230': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '80205': bool PeeringState::append_log_entries_update_missing(..) ceph_assert(entries.begin()->version > info.last_update)
+  '80208': ECTransaction::Generate::Generate(PGTransaction&, ceph::ErasureCodeInterfaceRef&,...)', ceph_assert(osdmap->get_pg_pool(pgid.pool())->supports_omap())
+  '80230': 'api_omap_pp: client dumped core'
+  '80239': 'test_rados.py: terminated with signal SIGABRT core dump python3'
+  '80242': 'ceph_test_cls_cmpomap/ceph_test_cls_rbd: client dumped core'

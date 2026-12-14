@@ -1,0 +1,8 @@
+run: jjperez-2026-06-30_09:32:01-crimson-rados-wip-perezjos-crimson-only-29-06-2026-PR69697-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '327894':
+    tree: timeout/unexplained
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries

@@ -1,0 +1,23 @@
+run: jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '559278':
+    tree: crash/signal/no-backtrace
+    facts:
+      task: workunit
+      signal: a core dump
+      frames: ''
+      daemon: osd.0
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+  '559472':
+    tree: crash/signal/no-backtrace
+    facts:
+      task: full_sequential
+      signal: a core dump
+      frames: ''
+      daemon: osd.3
+      daemon_type: osd
+      host: ''
+      core: ceph-osd

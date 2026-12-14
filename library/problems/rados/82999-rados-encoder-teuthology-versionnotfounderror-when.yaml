@@ -1,0 +1,34 @@
+id: "82999"
+tracker: https://tracker.ceph.com/issues/82999
+title: "rados/encoder: teuthology: VersionNotFoundError when fetching 'reef' Ceph packages for Ubuntu 24.04 from shaman"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/73811
+    branch: main
+    fixed_in: v22.0.0-1487-g62d1167ea0
+tree: infra/build
+match:
+  description: 'rados/encoder'
+confirm:
+  - file: teuthology.log
+    pattern: 'VersionNotFoundError.*ubuntu%2F(?:24\.04.*ref=reef|26\.04.*ref=(?:reef|squid|tentacle))'
+notes: |
+  The rados/encoder matrix installs older releases (reef, squid, tentacle) as host
+  packages before the branch under test, on whichever distro supported-random-distro
+  selects. Shaman has no ready build of an older release for some distros: reef on
+  ubuntu/24.04 (the ticket counted reef=0, squid=16, tentacle=22), and, on ubuntu/26.04,
+  tentacle (the first install task, "installing N-2 version (Tentacle)"). The install
+  task then fails in teuthology.packaging with VersionNotFoundError, about one to two
+  minutes into the job and before any Ceph code runs. It is the same kind of failure as
+  75763 (Rocky 10), but for other distros: a test-matrix problem, a distro and release
+  combination that has no packages. It is not a shaman outage, and the build under test
+  is found on shaman for the same distro (internal.check_packages passes). Different
+  from 83457, where the branch asked for (vampire) does not exist. Fixed by PR #73811,
+  which runs the old ceph-dencoder from the quay.io/ceph/ceph release images instead of
+  installing N-2 and N-1 as host packages; builds older than v22.0.0-1487 still fail.
+examples:
+  - skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706725
+  - skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial/781023
+learned:
+- "2026-11-10 Bob, from skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial/706725, as a reviewer said"
+- "2026-12-01 Bob, from skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial/781023, as thomassollers said"

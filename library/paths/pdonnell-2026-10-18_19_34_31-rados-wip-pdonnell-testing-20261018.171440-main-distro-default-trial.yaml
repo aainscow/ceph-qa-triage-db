@@ -1,0 +1,9 @@
+run: pdonnell-2026-10-18_19:34:31-rados-wip-pdonnell-testing-20261018.171440-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '654262':
+    tree: workunit/unexplained/cephtool-wait-for-clean-pgs-peering
+    facts:
+      workunit: cephtool/test.sh
+      task: workunit
+      script: cephtool/test.sh

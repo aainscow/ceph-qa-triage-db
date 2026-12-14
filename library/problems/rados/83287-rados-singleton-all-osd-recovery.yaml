@@ -1,0 +1,30 @@
+id: "83287"
+tracker: https://tracker.ceph.com/issues/83287
+title: "rados/singleton/all/osd-recovery: \"rados -p rbd bench 15 write\" hangs indefinitely"
+kind: test
+tree: hung/command/osd-recovery-bench-waits-for-dead-osd
+facts:
+  hung_task: '^osd_recovery$'
+match:
+  description: 'osd-recovery'
+  reason: 'hit max job timeout'
+confirm:
+  - file: teuthology.log
+    pattern: 'INFO:tasks\.osd_recovery:rados -p rbd bench 15 write'
+  - file: remote/*/log/ceph.log.gz
+    pattern: 'Reduced data availability: \d+ pgs down'
+notes: |
+  The osd_recovery task of rados/singleton/all/osd-recovery kills OSDs, then runs a
+  second 'rados -p rbd bench 15 write -b 4096' and revives the killed OSD only after
+  the bench returns. osd.1 takes about 29s to stop, longer than osd_heartbeat_grace
+  (20s), so osd.2 is killed after the mon has already marked osd.1 down. Some PGs
+  then go active on osd.2 alone (min_size=1) and go down when osd.2 fails. The bench
+  fills its 16 concurrent slots with writes to those PGs, which cannot complete, and
+  osd.2 is never brought back, so the job hangs until the max job timeout. The log
+  shows 'osd.N failed' with no later boot, 'Reduced data availability: N pgs down',
+  and a bench stuck at 16 ops in flight. A test-ordering problem in the qa task; the
+  same test case is in main.
+examples:
+  - skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685220
+learned:
+- "2026-11-18 Bob, from skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685220, as a reviewer said"

@@ -1,0 +1,63 @@
+jobs:
+  ? 'command/unexplained/cbt-perf-keyerror-pid | cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml: # | cbt perf_monitoring.py: KeyError: pid'
+  : '81515':
+    - '613517'
+    - '613529'
+    - '613557'
+    - '613567'
+    - '613577'
+    - '613587'
+    - '613597'
+    - '613607'
+    - '613627'
+    - '613635'
+    - '613655'
+    - '613663'
+    - '613677'
+    - '613683'
+    - '613693'
+    - '613705'
+    - '613713'
+    - '613723'
+    - '613735'
+    - '613763'
+    - '613782'
+    - '613791'
+    - '613803'
+    - '613822'
+    - '613832'
+    - '613840'
+    - '613852'
+    - '613862'
+    - '613882'
+    - '613890'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287':
+    - '613701'
+    - '613733'
+    '80729':
+    - '613571'
+    - '613699'
+    '80920':
+    - '613561'
+    - '613687'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '613500'
+normalisation: 1
+run: jenkins-build-2026-10-07_06:06:13-crimson-rados-main-distro-debug-trial
+signatures:
+  ? 'command/unexplained/cbt-perf-keyerror-pid | cbt-venv/bin/python cbt/cbt.py -a archive/cbt archive/cbt/cbt_config.yaml: # | cbt perf_monitoring.py: KeyError: pid'
+  : '81515': 30
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287': 2
+    '80729': 2
+    '80920': 2
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+titles:
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '80729': test_pg_merging.sh - osd-pg-merging - ceph_abort("unexpected extent type")
+  '80920': 'seastore: Assertion `extent->get_last_committed_crc() == extent->calc_crc32c()'' failed'
+  '81515': 'CBT: KeyError in monitoring/perf_monitoring.py Line 41: perf_cmd = f"{self._perf_cmd} {self._args_template} &".format(perf_dir=perf_dir)'

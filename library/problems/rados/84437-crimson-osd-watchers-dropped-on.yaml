@@ -1,0 +1,39 @@
+id: "84437"
+tracker: https://tracker.ceph.com/issues/84437
+title: 'crimson/osd: watchers dropped on interval change are never rebuilt from oi.watchers, so a notify that arrives before the watch reconnect completes with no watchers (watch_notify_same_primary "assert got1 and got2")'
+kind: product
+tree: other/watch-notify-not-delivered/watch-discarded-notify-no-watchers
+match:
+  description: 'crimson'
+notes: |
+  On a crimson OSD an interval change of a PG (PG::on_change -> context_registry_on_change)
+  discards every Watch of the PG ("discard_state gid=N cookie=C", "~Watch ...") and drops
+  the cached object contexts. When the object is loaded again, crimson does not rebuild
+  obc->watchers from oi.watchers: per the tracker, PG::check_blocklisted_obc_watchers, which
+  would create disconnected Watches from oi.watchers (as classic's
+  PrimaryLogPG::populate_obc_watchers does), is no longer called at sha 34495c42. A notify
+  that the primary runs after the interval change but before the watcher's reconnect
+  therefore finds no watchers: Notify::send_completion logs "send_completion -- 0 in
+  progress watchers, timedout watchers 0" and "send_completion sending notify replies: {}",
+  the notifier gets notify_complete with ret 0, and the watcher never gets the notify. The
+  watcher's reconnect a moment later logs "found existing watch watch(cookie C ...)" (the
+  watch is still in the object_info) and "op_effect: added new watcher", but there is no
+  buffered notify to replay.
+  In rados/singleton all/watch-notify-same-primary, run on crimson through the
+  osd_type/crimson facet, the task kills osd.0 and sends notify2 to each of 20 watched
+  objects. In 844682, notify2 to foo-0 (pg 2.c, acting [2,0] -> [2], primary osd.2
+  throughout) reached osd.2 while the PG was peering and ran before client.4357's
+  reconnect, so the watcher got notify1 but not notify2 and the task's check "assert got1
+  and got2" failed. The job has no failure reason, and the ceph task's teardown
+  wait_for_clean timeout after it is a consequence (the task raised before reviving osd.0).
+  The tree finds it at other/watch-notify-not-delivered/watch-discarded-notify-no-watchers:
+  it takes the cookie of the watcher the task logged last and, in that OSD's log, finds the
+  watch discarded, then an empty notify completion with no timed-out watchers on the
+  watcher's object, then the watch found again on reconnect. A notify that times out
+  instead (76955, balanced reads, classic) logs ret -110 and is not this. Tracker 79853 (a
+  crimson Watch::cancel_notify assert on a notify-timeout race, fixed by PR 71420, which
+  also added replay of buffered notifies on reconnect) is a different cause. No fix yet.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844682
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844682, as Claude Code for aainscow, as the reviewer said"

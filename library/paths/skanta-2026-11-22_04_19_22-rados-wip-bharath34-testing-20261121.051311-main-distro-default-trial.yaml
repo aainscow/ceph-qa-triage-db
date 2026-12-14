@@ -1,0 +1,38 @@
+run: skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '780941':
+    tree: other/cbt-cpu-cycles-not-supported
+  '780946':
+    tree: workunit/set-e/librados-build-libstdcxx-symbols-missing
+    facts:
+      workunit: rados/test_librados_build.sh
+      task: workunit
+      script: rados/test_librados_build.sh
+      command: make all-system
+      error: 'collect2: error: ld returned 1 exit status'
+  '780949':
+    tree: crash/assert/specific
+    facts:
+      task: print
+      source: include/interval_set.h
+      line: '554'
+      message: FAILED ceph_assert(len > 0)
+      function: void interval_set<T, C, strict>::insert(T, T, T*, T*) requires  strict [with T = long unsigned int; C = std::map; bool strict = true]
+      frames: ECCommon::RecoveryBackend::continue_recovery_op(ECCommon::RecoveryBackend::RecoveryOp&, RecoveryMessages*) < ECCommon::ReadPipeline::complete_read_op(ECCommon::ReadOp&&) < ECBackend::handle_sub_read_reply(pg_shard_t, ECSubReadReply&, ZTracer::Trace const&)
+      daemon: osd.12
+      daemon_type: osd
+      host: trial072
+      top: ECCommon::RecoveryBackend::continue_recovery_op < ECCommon::ReadPipeline::complete_read_op < ECBackend::handle_sub_read_reply < ECBackend::_handle_message < PGBackend::handle_message
+      function_name: interval_set::insert
+      caller: ECCommon::RecoveryBackend::continue_recovery_op
+      log: remote/trial072/log/ceph-osd.12.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.12 pg_epoch: pg[3.1cs0( v '' lc '' (0''0,''] local-lis/les=/ n=2 ec=/33 lis/c=/ les/c/f=//0 sis=) [12,10,14,13]/[12,10,N...'
+  '780960':
+    tree: cluster-log/message
+    facts:
+      task: cephadm
+      level: WRN
+      message: '[WRN] CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting. Hosts may be offline'
+      reporter: mon.a

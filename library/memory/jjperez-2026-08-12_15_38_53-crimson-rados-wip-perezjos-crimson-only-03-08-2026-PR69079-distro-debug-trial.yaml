@@ -1,0 +1,40 @@
+jobs:
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78773':
+    - '462650'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '72342':
+    - '462624'
+    '78199':
+    - '462642'
+    '78773':
+    - '462625'
+    - '462639'
+    - '462640'
+    - '462657'
+    - '462666'
+  workunit/gtest | rados/test.sh LibRadosSplitOpPPParamCombination/LibRadosSplitOpPP.BigRead/#,:
+    '76469':
+    - '462664'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '462621'
+    - '462636'
+normalisation: 1
+run: jjperez-2026-08-12_15:38:53-crimson-rados-wip-perezjos-crimson-only-03-08-2026-PR69079-distro-debug-trial
+signatures:
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78773': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '72342': 1
+    '78199': 1
+    '78773': 5
+  workunit/gtest | rados/test.sh LibRadosSplitOpPPParamCombination/LibRadosSplitOpPP.BigRead/#,:
+    '76469': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '72342': crimson::osd::PG::log_operation ceph_assert(trim_to <= peering_state.get_pg_committed_to())
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '78199': 'tasks/rados_api_tests: failing due to ErasureCodePluginISA '
+  '78773': 'SeaStore: crashed due to unexpected indirect_cursor'

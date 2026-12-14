@@ -1,0 +1,38 @@
+run: skanta-2026-06-08_15:58:51-rados-wip-bharath21-testing-2026-06-05-2111-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '278289':
+    tree: hung/command
+    facts:
+      task: ''
+      hung_task: rados
+      command: ceph tell mon.d sync_force --yes-i-really-mean-it
+  '278292':
+    tree: workunit/set-e/cephadm-release-mismatch
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+      command: /usr/sbin/cephadm --image quay.ceph.io/ceph-ci/ceph:main bootstrap --mon-id a --mgr-id x
+      error: 'Error: Container release umbrella != cephadm release tentacle; please use matching version of cephadm (pass --allow-mismatched-release to continue anyway)'
+  '278298':
+    tree: test/unittest/health-history-timeout
+    facts:
+      task: cephfs_test_runner
+      test: tasks.mgr.test_insights.TestInsights.test_health_history
+      error: 'AssertionError: datetime.datetime(2026, 6, 8, 16, 55, 14, 604712) not greater than datetime.datetime(2026, 6, 8, 16, 55, 40, 792507)'
+  '278317':
+    tree: cluster-log/message/mgr-session-evicted
+    facts:
+      task: ''
+      level: WRN
+      message: evicting unresponsive client trial197:y (4585), after 302.978 seconds
+      reporter: mds.b
+  '278318':
+    tree: workunit/set-e/cephadm-release-mismatch
+    facts:
+      workunit: cephadm/test_cephadm.sh
+      task: workunit
+      script: cephadm/test_cephadm.sh
+      command: /usr/sbin/cephadm --image quay.ceph.io/ceph-ci/ceph:main bootstrap --mon-id a --mgr-id x
+      error: 'Error: Container release umbrella != cephadm release tentacle; please use matching version of cephadm (pass --allow-mismatched-release to continue anyway)'

@@ -1,0 +1,10 @@
+run: aainscow-2026-11-10_21:59:51-rados-wip-aainscow-poolmig-rerun-261110-distro-default-gibba
+jobs:
+  '744131':
+    problem: '80120'
+    by: qa_triage (bob+files)
+    why: 'No record placed this job, and the judge (bob) said unsure : Install task found ceph 21.2.0-185 instead of 193 on Rocky 10; the cause is not in the logs and no known problem fits.. If a tracker issue already describes this failure, find it and add a record for it, so that the checks place jobs like this one. If none does, say so: a person will file one. Searching the tracker for "was not installed, found", "ceph version not installed el10", "install task version mismatch rocky" found: #80120 Bug #80120 (New): upgrade/cephfs/upgraded_client: RuntimeError: ceph version 19.2.6-294.ga0744dc1 was not installed, found 19.2.6-269.gb1314b03.el9; #78215 Bug #78215 (New): tasks/rados_workunit_loadgen_mostlyread fails with "ceph-coverage: not found" during teardown; #12406 Feature #12406 (In Progress): Support for building on Alpine Linux. The first 3 are in tracker-<number>.txt.'
+    summary: 'The install task verified ceph against a newer umbrella build than the one it had installed (21.2.0-185 installed, 21.2.0-193 expected), which is tracker #80120.'
+    status: fail
+    description: rados/thrash-old-clients/{0-size-min-size-overrides/3-size-2-min-size 1-install/umbrella backoff/peering ceph clusters/{three-plus-one} d-balancer/crush-compat mon_election/classic msgr-failures/fastclose rados rocky_10 thrashers/pggrow thrashosds-health workloads/test_rbd_api}
+    reason: ceph version 21.2.0-193.gaa31aa71 was not installed, found 21.2.0-185.gf1cf1c59.el10.

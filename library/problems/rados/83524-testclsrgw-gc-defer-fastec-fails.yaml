@@ -1,0 +1,15 @@
+id: '83524'
+tracker: https://tracker.ceph.com/issues/83524
+title: TestClsRgw.gc_defer/FastEC fails with incorrect entries size
+kind: test
+tree: workunit/gtest
+facts:
+  test: TestClsRgw\.gc_defer/FastEC,
+  script: cls/test_cls_rgw\.sh
+notes: 'the gtest TestClsRgw.gc_defer/FastEC, failed (teuthology.log:998583)
+
+  '
+examples:
+- lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261120.045904-main-distro-default-trial/785438
+learned:
+- "2026-11-24 an analyst, from lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261120.045904-main-distro-default-trial/785438, as a reviewer said"

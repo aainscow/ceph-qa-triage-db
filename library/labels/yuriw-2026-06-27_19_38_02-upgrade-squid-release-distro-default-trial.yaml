@@ -1,0 +1,10 @@
+run: yuriw-2026-06-27_19:38:02-upgrade-squid-release-distro-default-trial
+jobs:
+  '320507':
+    problem: '77887'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 77887, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: 'The tool''s cause was right: podman failed to pull quay.io/ceph/ceph:v18.2.0 with ''unexpected EOF''. But no record covered it, so the job came out as new instead of tracker 77887.'
+    status: fail
+    description: upgrade/cephfs/mds_upgrade_sequence/{bluestore-bitmap centos_9.stream conf/{client mds mgr mon osd} fail_fs/no kernel overrides/{ignorelist_health ignorelist_upgrade ignorelist_wrongly_marked_down pg-warn pg_health syntax} roles tasks/{0-from/reef/{v18.2.0} 1-volume/{0-create 1-ranks/1 2-allow_standby_replay/no 3-inline/yes 4-verify} 2-client/kclient 3-upgrade-mgr-staggered 4-config-upgrade/{fail_fs} 5-upgrade-with-workload 6-verify}}
+    reason: '"grep: /var/log/ceph/fef9ed80-72b6-11f1-b70f-d404e6e7d460/ceph.log: No such file or directory" in cluster log'

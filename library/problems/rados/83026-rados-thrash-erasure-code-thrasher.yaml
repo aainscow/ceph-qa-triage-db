@@ -1,0 +1,19 @@
+id: "83026"
+tracker: https://tracker.ceph.com/issues/83026
+title: "rados/thrash-erasure-code: Thrasher test_pool_min_size asserted on an empty acting set"
+kind: test
+match:
+  description: 'thrashers/minsize_recovery'
+  reason: 'reached maximum tries'
+confirm:
+  - file: teuthology.log
+    pattern: 'Choosing PG \S+ with acting set \[\]'
+  - file: teuthology.log
+    pattern: 'assert most_killable < len\(acting_set\)'
+notes: |
+  A race in the QA thrasher itself (qa/tasks/ceph_manager.py OSDThrasher.test_pool_min_size), not in the Ceph code under test. With workloads/rados-bench (unique_pool) the workload removes its pool while the thrasher is in wait_for_recovery. Recovery then 'completes', the loop logs 'No pools yet, waiting' and sleeps 5 s, radosbench creates the next pool, and 5 s later pg dump still lists most of the new pool's PGs as 'unknown' with an empty acting set. get_rand_pg_acting_set returns [], so the thrasher logs 'Choosing PG <pgid> with acting set []' and `assert most_killable < len(acting_set)` raises AssertionError. The daemon watchdog then logs 'OSDThrasher failed', barks and kills all daemons, and the job fails later with whatever was waiting on the dead cluster, here radosbench's MaxWhileTries (reached maximum tries (800) after waiting for 4800 seconds). The tree may stop at timeout/slow-ops because an early transient SLOW_OPS health line is in the log; that is not the cause. Keep this record tight to the empty acting set '[]'. Sibling forms of the race have their own trackers: 70818 ('No pgs; doing nothing' then TypeError on None), 72578 ('No pgs; trying again' when the pool is deleted under the pick), 70519 (acting set containing 2147483647). Not caused by pool-migration PR #69112, whose QA change only touches wait_for_clean.
+examples:
+  - lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738457
+  - aainscow-2026-11-10_21:59:51-rados-wip-aainscow-poolmig-rerun-261110-distro-default-gibba/744198
+learned:
+- "2026-11-11 Claude (sonnet), from lflores-2026-11-10_03:03:20-rados-wip-lflores-testing-3-2026-11-09-2115-distro-default-gibba/738457, as Claude Code for aainscow said"

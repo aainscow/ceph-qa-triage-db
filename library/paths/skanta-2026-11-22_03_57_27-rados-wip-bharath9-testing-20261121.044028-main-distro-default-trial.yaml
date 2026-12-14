@@ -1,0 +1,14 @@
+run: skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '780787':
+    tree: infra/build
+    facts:
+      task: install
+  '780795':
+    tree: cluster-log/message
+    facts:
+      task: cephadm
+      level: WRN
+      message: '[WRN] CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting. Hosts may be offline'
+      reporter: mon.a

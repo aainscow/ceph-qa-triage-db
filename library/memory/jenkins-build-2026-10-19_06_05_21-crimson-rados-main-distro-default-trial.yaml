@@ -1,0 +1,33 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287':
+    - '656471'
+    '77629':
+    - '656887'
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt-venv/bin/python /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '81824':
+    - '656413'
+    - '656433'
+    - '656663'
+    - '656707'
+    - '656926'
+    - '656941'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '77481':
+    - '656379'
+    - '656636'
+normalisation: 1
+run: jenkins-build-2026-10-19_06:05:21-crimson-rados-main-distro-default-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '76287': 1
+    '77629': 1
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt-venv/bin/python /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '81824': 6
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '77481': 2
+titles:
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '77481': PG merge not finished in time
+  '77629': 'crimson: prime merge participants before map advance '
+  '81824': 'CBT: Timeout in pdsh (radosbench)'

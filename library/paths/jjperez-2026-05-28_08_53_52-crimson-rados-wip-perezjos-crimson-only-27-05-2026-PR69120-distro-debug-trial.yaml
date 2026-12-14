@@ -1,0 +1,9 @@
+run: jjperez-2026-05-28_08:53:52-crimson-rados-wip-perezjos-crimson-only-27-05-2026-PR69120-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '244799':
+    tree: workunit/unexplained
+    facts:
+      workunit: rbd/test_librbd.sh
+      task: workunit
+      script: rbd/test_librbd.sh

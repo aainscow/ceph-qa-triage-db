@@ -1,0 +1,11 @@
+run: lflores-2026-11-06_17:44:29-rados-wip-lflores-testing-pool-migration-2-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '723541':
+    tree: infra/packages
+    facts:
+      task: kernel
+  '723556':
+    tree: infra/packages/appstream-mirror-404
+    facts:
+      task: kernel

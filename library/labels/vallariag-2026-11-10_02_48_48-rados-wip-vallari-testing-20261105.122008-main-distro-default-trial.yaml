@@ -1,0 +1,10 @@
+run: vallariag-2026-11-10_02:48:48-rados-wip-vallari-testing-20261105.122008-main-distro-default-trial
+jobs:
+  '738212':
+    problem: '82975'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 82975, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: mon.c segfaulted in jerasure_finish() -> gf_free() while being stopped (tracker 82975); the library's record for 82975 now places this job, so no further change is needed.
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/off/{off profile/shec-k=4-m=3-c=2} fast/normal} mon_election/connectivity msgr-failures/fastclose objectstore/{bluestore/{alloc$/{hybrid} base mem$/{normal-2} onode-segment$/{512K} write$/{random/{compr$/{no$/{no}} random}}}} rados recovery-overrides/{more-async-partial-recovery} supported-random-distro/{ubuntu_24.04} thrashers/minsize_recovery thrashosds-health workloads/rados-default}
+    reason: The WatchDog barked due to Thrasher OSDThrasher threw exception 'check for active or peered' reached maximum tries (5) after waiting for 125 seconds

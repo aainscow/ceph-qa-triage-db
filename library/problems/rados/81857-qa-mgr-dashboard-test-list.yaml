@@ -1,0 +1,45 @@
+id: '81857'
+tracker: https://tracker.ceph.com/issues/81857
+title: 'qa/mgr/dashboard: test_list_enabled_module times out because the dashboard restarts on the default port 8443 instead of the assigned 7789'
+kind: test
+fixes:
+- pr: https://github.com/ceph/ceph/pull/67728
+  branch: main
+match:
+  reason: test_list_enabled_module
+confirm:
+- file: teuthology.log
+  pattern: 'HTTPSConnectionPool\(host=''[^'']+'', port=77\d\d\): Max retries exceeded with url: /api/mgr/module'
+notes: |
+  The cause: CephTestCase.tearDown() runs "ceph config reset <conf_epoch>" after
+  every test (conf_epoch is 1 in these jobs), which deletes the per-mgr dashboard
+  ports (config/mgr/mgr/dashboard/{x,y,z}/ssl_server_port = 7789/7790/7791) that
+  MgrTestCase.setup_mgrs() wrote later (mon.a logs "encode_pending_to_kvmon rm
+  config/mgr/mgr/dashboard/x/ssl_server_port"). The running dashboard keeps its port,
+  so the earlier tests pass. test_list_enabled_module then runs "ceph mgr module
+  enable iostat", which respawns all the mgrs; each finds no ssl_server_port ("[x/]
+  ssl_server_port not found") and starts the dashboard on the default 8443. The test
+  keeps requesting its assigned port (7789..7791), is refused, and times out after
+  30s. Where two mgrs share a host, one cannot bind 8443: it logs "Port 8443 not free
+  on ::", and sometimes the mon raises "Module 'dashboard' has failed: Port 8443 not
+  free" (MGR_MODULE_ERROR). This is the original issue's "iostat module enabled ->
+  mgr respawned -> dashboard restart (attempts to bind to 8443) -> Port 8443
+  unavailable", which PR 67728 is to fix.
+  This record is now the primary one for this failure; #70669 (older tracker, same
+  cause), #75358 (MGR_MODULE_ERROR symptom variant), and #62972 (older, same test,
+  earlier fixes) are related. #69954 and #71506 also have jobs with this cause.
+examples:
+- skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial/775911
+- skanta-2026-10-12_23:32:34-rados-wip-bharath20-testing-20261012.132505-main-distro-default-trial/631092
+- skanta-2026-10-12_23:32:34-rados-wip-bharath20-testing-20261012.132505-main-distro-default-trial/631262
+- skanta-2026-10-17_23:23:20-rados-wip-bharath4-testing-20261016.224944-main-distro-default-trial/650633
+- skanta-2026-10-17_23:23:20-rados-wip-bharath4-testing-20261016.224944-main-distro-default-trial/650799
+also:
+- '70669'
+- '75358'
+- '62972'
+- '69954'
+- '71506'
+learned:
+- "2026-11-24 Claude (sonnet-4-5), from skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial/775911, as a reviewer said: made 81857 the primary record per reviewer request"
+- "2026-11-24 Claude, from skanta-2026-11-21_04:34:59-rados-wip-bharath32-testing-20261121.005100-umbrella-distro-default-trial/775911, as a reviewer said"

@@ -1,0 +1,44 @@
+jobs:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '244674'
+  'hung/command | rados: ceph -- tell osd.* injectargs --osd_enable_op_tracker=false':
+    '73169':
+    - '244708'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '74085':
+    - '244810'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '244714'
+    - '244744'
+    - '244778'
+    - '244830'
+  timeout/unexplained | snap_trimming:
+    '75273':
+    - '244839'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022':
+    - '244799'
+normalisation: 1
+run: jjperez-2026-05-28_08:53:52-crimson-rados-wip-perezjos-crimson-only-27-05-2026-PR69120-distro-debug-trial
+signatures:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'hung/command | rados: ceph -- tell osd.* injectargs --osd_enable_op_tracker=false':
+    '73169': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '74085': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 4
+  timeout/unexplained | snap_trimming:
+    '75273': 1
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022': 1
+titles:
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '74085': crimson::mgr::Client::ms_handle_connect assert ceph_assert_always(prv_shard == seastar::this_shard_id());
+  '75273': failed to complete snap trimming before timeout
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '77022': Crimson seastore OSD abort in the LBA mapping btree

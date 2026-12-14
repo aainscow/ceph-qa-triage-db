@@ -1,0 +1,27 @@
+run: skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '703413':
+    tree: other
+  '703480':
+    tree: timeout/unexplained/thrasher-wait-for-recovery-failed
+    facts:
+      task: full_sequential
+      wait: wait_for_recovery
+  '703515':
+    tree: cluster-log/health/radosbench-populate-overfill
+    facts:
+      task: ''
+      level: WRN
+      check: OSD_NEARFULL
+      message: 'Health check failed: 2 nearfull osd(s) (OSD_NEARFULL)'
+      reporter: mon.a
+      pool: test
+  '703521':
+    tree: command/error
+    facts:
+      task: full_sequential
+      error: failed to fetch mon config (--no-mon-config to skip)
+      command: rados --no-log-to-stderr --name=client.0 --pool=unique_pool_1 bench --concurrent-ios=16 --object-size=65536 --block-size=65536
+      status: '1'
+      host: trial115

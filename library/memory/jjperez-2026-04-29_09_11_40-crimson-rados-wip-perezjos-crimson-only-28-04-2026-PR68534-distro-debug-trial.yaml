@@ -1,0 +1,76 @@
+jobs:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving psychz.dl.sourceforge.net (psychz.dl.sourceforge.net)... failed: Name or service not known.'
+  : '76927':
+    - '184077'
+  'command/timed-out | ceph osd dump: timed out':
+    '70501':
+    - '184041'
+  'command/unexplained | git clone -b ceph-master https://git.ceph.com/ragweed.git ragweed.client.#: #':
+    '76463':
+    - '184048'
+  ? 'command/unexplained | wget -q -O admin_socket_client.#/objecter_requests -- https://raw.githubusercontent.com/ceph/ceph-ci/wip-perezjos-crimson-only-#-#-#-PR#/src/test/admin_socket/objecter_requests && chmod: #'
+  : '72778':
+    - '184071'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '183921'
+    - '183982'
+    - '184040'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '183928'
+    - '183989'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362':
+    - '183966'
+    - '183998'
+    - '184025'
+    - '184057'
+    - '184086'
+  'hung/command | rados: ceph pg dump':
+    '72778':
+    - '184000'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501':
+    - '184090'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '184069'
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462':
+    - '184033'
+    - '184064'
+    - '184094'
+normalisation: 1
+run: jjperez-2026-04-29_09:11:40-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68534-distro-debug-trial
+signatures:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Resolving psychz.dl.sourceforge.net (psychz.dl.sourceforge.net)... failed: Name or service not known.'
+  : '76927': 1
+  'command/timed-out | ceph osd dump: timed out':
+    '70501': 1
+  'command/unexplained | git clone -b ceph-master https://git.ceph.com/ragweed.git ragweed.client.#: #':
+    '76463': 1
+  ? 'command/unexplained | wget -q -O admin_socket_client.#/objecter_requests -- https://raw.githubusercontent.com/ceph/ceph-ci/wip-perezjos-crimson-only-#-#-#-PR#/src/test/admin_socket/objecter_requests && chmod: #'
+  : '72778': 1
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 3
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 2
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.# && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not bucket_logging''"'
+  : '76362': 5
+  'hung/command | rados: ceph pg dump':
+    '72778': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 1
+  'workunit/set-e | crimson/test_pg_subcommands.sh: return #; return #; echo test_pg_subcommands failed':
+    '76462': 3
+titles:
+  '70501': 'Backfill: PeeringState::Recovered assert !ps->needs_recovery()'
+  '72778': 'crimson-debug: Health check failure - SLOW_OPS (osd.0 blocked for 32s)'
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76362': 3 failing tests in s3tests
+  '76462': 'crimson/test_pg_subcommands.sh: failed'
+  '76463': ragweed task might be downloading twice
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'

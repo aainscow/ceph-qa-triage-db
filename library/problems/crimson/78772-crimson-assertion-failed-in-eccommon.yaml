@@ -1,0 +1,44 @@
+id: "78772"
+tracker: https://tracker.ceph.com/issues/78772
+title: "Crimson: assertion failed in ECCommon::ReadPipeline::do_read_op"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/70853
+    branch: main
+    fixed_in: v21.3.0-1891-gabbf9ad6a9
+tree:
+  - crash/client/unnamed
+  - crash/client/unexplained
+  - crash/client/ceph_test_rados
+  - crash/signal
+  - crash/abort
+  - crash/assert
+match:
+  description: 'crimson-rados/'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: "In function 'bool hobject_t::is_max\\(\\) const', ceph_assert\\(!max \\|\\| \\(\\*this == hobject_t\\(hobject_t::get_max\\(\\)\\)\\)\\)"
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'ECCommon::ReadOp::print|ECCommon::ReadPipeline::do_read_op\('
+notes: |
+  Crimson OSDs abort with ceph_assert(!max || (*this == hobject_t(hobject_t::get_max())))
+  in hobject_t::is_max() (hobject.h), called from operator<< < ECCommon::ReadOp::print <
+  ECCommon::ReadPipeline::do_read_op < objects_read_and_reconstruct < crimson ECBackend::_read.
+  do_read_op, in its WITH_CRIMSON block, does a local read through handle_sub_read_n_reply;
+  with seastore the read can be served from cache and complete inline, which frees the ReadOp,
+  and do_read_op then prints the freed op (use-after-free). Fixed by PR 70853 (merged in
+  v21.3.0-1891-gabbf9ad6a9). The first EC read test of rados/test.sh (e.g. LibRadosAioEC)
+  kills the OSDs; the daemon watchdog reports osd.N failed, every following
+  ceph_test_rados_api_* binary times out (cluster.connect failed with error -110), and a
+  client's segfault (ceph_test_rados_api_list's core) is a later symptom of the dead cluster.
+  The OSD's stderr is not in teuthology.log, so the jobs reach a client-crash path (the only
+  core is a client test binary's, as crash/client/unnamed or crash/client/unexplained), or a
+  crash/signal, crash/abort or crash/assert path when a core or crash of an OSD is found. The
+  record checks the OSDs' own logs for the assert and the do_read_op / ReadOp::print frame.
+  Not 78199 (ISA plugin SIGSEGV, which has no is_max assert), which excludes jobs with this
+  assert.
+examples:
+  - jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423245
+  - jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423306
+learned:
+- "2026-11-30 bob-analyst, from jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423245, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

@@ -1,0 +1,18 @@
+id: "76942"
+tracker: https://tracker.ceph.com/issues/76942
+title: "rados/monthrash: Segmentation fault (core dumped) ceph_test_rados_api_io - retried mon commands are not idempotent"
+kind: product
+tree: crash/client/unnamed
+facts:
+  core: '^ceph_test_rados_api_io$'
+confirm:
+  - file: teuthology.log
+    pattern: 'rados_mon_command osd pool create failed with error -22'
+  - file: teuthology.log
+    pattern: '\(core dumped\) ceph_test_rados_api_io --gtest_output'
+notes: |
+  The cause: a client resends a non-idempotent mon command after an injected error. Here the retried 'osd erasure-code-profile rm' for the test's own profile reached the mon after the profile had been set, so the profile was gone when 'osd pool create' ran. The pool create fails with -22 (EINVAL, no plugin in the profile), the LibRadosIoEC tests then fail with -107 (ENOTCONN), and the test segfaults on cleanup. The logs show it as the 'rados_mon_command osd pool create failed with error -22' line followed by the ceph_test_rados_api_io core. The fix is for the mon to detect duplicate commands (see the tracker). The mon logs are no longer in the archive.
+examples:
+  - skanta-2026-05-08_15:13:51-rados-wip-bharath12-testing-2026-05-08-0859-squid-distro-default-trial/199305
+learned:
+- "2026-11-12 bob-analyst, from skanta-2026-05-08_15:13:51-rados-wip-bharath12-testing-2026-05-08-0859-squid-distro-default-trial/199305, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

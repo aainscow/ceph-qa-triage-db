@@ -1,0 +1,91 @@
+jobs:
+  'cluster-log/message | WRN osd slow requests (most affected pool [ ''rbd'' : # ])':
+    '76469':
+    - '527330'
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '80239':
+    - '527285'
+    - '527313'
+    - '527343'
+    - '527371'
+    - '527401'
+    - '527429'
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230':
+    - '527365'
+    - '527393'
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80230':
+    - '527326'
+    '80242':
+    - '527298'
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242':
+    - '527290'
+    - '527348'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '527306'
+    - '527360'
+    - '527427'
+    '76287':
+    - '527389'
+    '76469':
+    - '527441'
+    '77629':
+    - '527410'
+    '80208':
+    - '527266'
+    - '527406'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '527269'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '80208':
+    - '527384'
+    - '527414'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208':
+    - '527356'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '527294'
+    - '527352'
+normalisation: 1
+run: jjperez-2026-09-01_11:22:32-crimson-rados-wip-perezjos-crimson-only-01-09-2026-PR70085-distro-debug-trial
+signatures:
+  'cluster-log/message | WRN osd slow requests (most affected pool [ ''rbd'' : # ])':
+    '76469': 1
+  ? 'crash/client/ceph/ping-monitor-abort | ceph: Fatal Python error: Aborted | python# abort in rados ping_monitor from test_rados.py test_ping_monitor'
+  : '80239': 6
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230': 2
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80230': 1
+    '80242': 1
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242': 2
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '76287': 1
+    '76469': 1
+    '77629': 1
+    '80208': 2
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '80208': 2
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '77629': 'crimson: prime merge participants before map advance '
+  '80208': ECTransaction::Generate::Generate(PGTransaction&, ceph::ErasureCodeInterfaceRef&,...)', ceph_assert(osdmap->get_pg_pool(pgid.pool())->supports_omap())
+  '80230': 'api_omap_pp: client dumped core'
+  '80239': 'test_rados.py: terminated with signal SIGABRT core dump python3'
+  '80242': 'ceph_test_cls_cmpomap/ceph_test_cls_rbd: client dumped core'

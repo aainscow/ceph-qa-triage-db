@@ -1,0 +1,21 @@
+run: pdonnell-2026-11-04_14:03:40-rados-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '713426':
+    tree: crash/assert/specific
+    facts:
+      task: workunit
+      source: include/interval_set.h
+      line: '504'
+      message: FAILED ceph_assert(!empty())
+      function: interval_set<T, C, strict>::offset_type interval_set<T, C, strict>::range_start() const [with T = long unsigned int; C = boost::container::flat_map; bool strict = false; offset_type = long unsigned int]
+      frames: PrimaryLogPG::do_sparse_read(PrimaryLogPG::OpContext*, OSDOp&) < PrimaryLogPG::do_osd_ops(PrimaryLogPG::OpContext*, std::vector<OSDOp, std::allocator<OSDOp> >&) < PrimaryLogPG::prepare_transaction(PrimaryLogPG::OpContext*)
+      daemon: osd.8
+      daemon_type: osd
+      host: trial002
+      top: PrimaryLogPG::do_sparse_read < PrimaryLogPG::do_osd_ops < PrimaryLogPG::prepare_transaction < PrimaryLogPG::execute_ctx < PrimaryLogPG::do_op_impl
+      function_name: interval_set::range_start
+      caller: PrimaryLogPG::do_sparse_read
+      log: remote/trial002/log/ceph-osd.8.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.8 pg_epoch: pg[20.0s0( v ''92 (0''0,''92] local-lis/les=/ n=1 ec=/ lis/c=/ les/c/f=//0 sis=) [8,4,6]p8(0) r=0 lpr= crt=...'

@@ -1,0 +1,20 @@
+id: "78871"
+tracker: https://tracker.ceph.com/issues/78871
+title: "Client crash in \"ceph osd crush rm rack-for-test\" resulting in watchdog timing out"
+kind: product
+tree: crash/client/unnamed/ceph-cli-crush-rm-core
+confirm:
+  - file: teuthology.log
+    pattern: "core looks like: .* from '[^']*/ceph osd crush rm\\b"
+notes: |
+  The ceph CLI process itself crashes (SIGSEGV, status 139) while running
+  `ceph osd crush rm rack-for-test` in the mon/crush_ops.sh workunit, under rados/monthrash
+  with mon thrashing. teuthology's look at the core file names the command line
+  ('/usr/bin/python3 /usr/bin/ceph osd crush rm rack-for-test'), and no daemon logged a crash.
+  The failure reason names only the workunit. The tracker says none of the PRs under test
+  change client code. The archive has only teuthology.log, so there is no stack; the cause
+  inside the CLI is not known yet.
+examples:
+  - yuriw-2026-07-22_00:55:43-rados-wip-yuri8-testing-20260721.164157-umbrella-distro-default-trial/384054
+learned:
+- "2026-11-30 bob-analyst, from yuriw-2026-07-22_00:55:43-rados-wip-yuri8-testing-20260721.164157-umbrella-distro-default-trial/384054, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

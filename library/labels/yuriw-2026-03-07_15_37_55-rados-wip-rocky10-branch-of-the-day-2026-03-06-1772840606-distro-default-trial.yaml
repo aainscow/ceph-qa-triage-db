@@ -1,0 +1,10 @@
+run: yuriw-2026-03-07_15:37:55-rados-wip-rocky10-branch-of-the-day-2026-03-06-1772840606-distro-default-trial
+jobs:
+  '93243':
+    problem: '75212'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 75212, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: mon.a's MismatchedFree in __cxa_finalize is the Rocky10/gcc14 false positive that tracker 75212 names, and no record covered it.
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async objectstore/{bluestore/{alloc$/{bitmap} base mem$/{normal-1} onode-segment$/{512K} write$/{random/{compr$/{no$/{no}} random}}}} rados read-affinity/default rpm_latest tasks/mon_recovery validater/valgrind}
+    reason: 'valgrind error: MismatchedFree operator delete[](void*, std::align_val_t) __cxa_finalize'

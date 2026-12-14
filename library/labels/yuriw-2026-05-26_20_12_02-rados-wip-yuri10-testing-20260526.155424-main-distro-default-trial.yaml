@@ -1,0 +1,10 @@
+run: yuriw-2026-05-26_20:12:02-rados-wip-yuri10-testing-20260526.155424-main-distro-default-trial
+jobs:
+  '238802':
+    problem: '70519'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 70519, this one among them, and no record names it yet: the tool placed them in 76390. A record for it should place them all; others are .'
+    summary: The tool correctly placed the job in 76390; tracker 70519 is the same failure and should be listed in 76390's also.
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/{fixed-4} ec_optimizations/ec_optimizations_off fast/normal mon_election/classic msgr-failures/osd-delay objectstore/{bluestore/{alloc$/{btree} base mem$/{low} onode-segment$/{1M} write$/{random/{compr$/{yes$/{snappy}} random}}}} rados recovery-overrides/{more-async-recovery} supported-random-distro/{centos_9.stream} thrashers/minsize_recovery thrashosds-health workloads/ec-rados-plugin=jerasure-k=8-m=6-crush}
+    reason: 'The WatchDog barked due to Thrasher OSDThrasher threw exception list.remove(x): x not in list'

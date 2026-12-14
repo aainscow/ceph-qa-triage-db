@@ -1,0 +1,35 @@
+id: "74577"
+tracker: https://tracker.ceph.com/issues/74577
+title: "test_iscsi_setup.sh - No such path /iscsi-targets/iqn.2003-01.com.redhat.iscsi-gw:iscsi-igw/hosts/iqn.1994-05.com.redhat:client1"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/69214
+    branch: main
+    fixed_in: v21.0.0-1904-g9ded62f2e1
+tree: workunit/unexplained/iscsi-gwcli-host-not-found
+match:
+  reason: 'workunit test cephadm/test_iscsi_setup\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'No such path /iscsi-targets/\S+/hosts/\S+'
+notes: |
+  In cephadm/test_iscsi_setup.sh, gwcli fails when setting authentication on an
+  iSCSI client host with "No such path /iscsi-targets/.../hosts/..." because
+  creating the client host under the target failed or did not complete.
+  "hosts create" is accepted silently and the following "auth" call fails
+  because the client was never created.
+  The failure came back after PR 69214 (the workunit reads the FQDN from inside
+  the iSCSI container): it is seen on builds that have the fix, on CentOS and on
+  Ubuntu hosts, where the container is Rocky 10 based. People track that
+  recurrence in tracker 82199, which says rbd-target-api rejects the client PUT
+  with HTTP 400. The reason for the 400 is not in the archives, because
+  /var/log/rbd-target-api is not collected when the workunit aborts. Jobs with
+  this signature on a build that has the fix are therefore seen-after-fix, and
+  belong to 82199 for the people who work on the recurrence.
+examples:
+  - skanta-2026-10-18_00:07:27-rados-wip-bharath19-testing-20261016.230223-main-distro-default-trial/651274
+  - jenkins-build-2026-10-20_06:05:39-rados-main-distro-default-trial/660738
+also:
+  - "82199"
+learned:
+- "2026-11-30 bob-analyst, from jenkins-build-2026-10-20_06:05:39-rados-main-distro-default-trial/660738, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

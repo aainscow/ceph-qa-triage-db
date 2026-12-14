@@ -1,0 +1,30 @@
+id: "78490"
+tracker: https://tracker.ceph.com/issues/78490
+title: "cephadm: Timed out waiting for 8 OSDs to come up"
+kind: product
+tree: timeout/unexplained/osds-not-deployed
+facts:
+  task: '^cephadm$'
+  wait: '^MaxWhileTries$'
+match:
+  reason: 'reached maximum tries'
+confirm:
+  - file: teuthology.log
+    pattern: 'tasks\.cephadm:Waiting for \d+ OSDs to come up\.\.\.'
+  - file: teuthology.log
+    pattern: "FileNotFoundError: \\[Errno 2\\] No such file or directory: '/sys/block/dm-\\d+/slaves'"
+notes: |
+  In rados/cephadm/smoke, the cephadm task deploys OSDs via `ceph orch daemon add osd`,
+  which executes `ceph-volume lvm batch` inside a container. During device discovery in
+  `ceph_volume.util.disk.get_devices()`, ceph-volume iterates through `/sys/block/dm-*`
+  and calls `os.listdir(os.path.join(sysdir, 'slaves'))`. When a device mapper device does
+  not have a `slaves` directory, `os.listdir` raises:
+    FileNotFoundError: [Errno 2] No such file or directory: '/sys/block/dm-<N>/slaves'
+  The `ceph orch daemon add osd` command fails with "Failed to create OSD: cephadm exited
+  with an error code: 1", preventing the OSD from being deployed. Later, `ceph_osds` waits
+  for all requested OSDs (e.g. 8) to come up, but since one or more failed to create, the
+  wait times out after 120 seconds and raises MaxWhileTries.
+examples:
+  - skanta-2026-07-12_23:07:26-rados-wip-bharath23-testing-2026-07-12-2036-distro-default-trial/358885
+learned:
+- "2026-11-18 bob-analyst, from skanta-2026-07-12_23:07:26-rados-wip-bharath23-testing-2026-07-12-2036-distro-default-trial/358885, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

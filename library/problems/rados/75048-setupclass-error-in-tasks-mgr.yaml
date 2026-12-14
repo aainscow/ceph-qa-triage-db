@@ -1,0 +1,29 @@
+id: "75048"
+tracker: https://tracker.ceph.com/issues/75048
+title: "setUpClass error in tasks.mgr.dashboard.test_cluster.ClusterTest"
+kind: infra
+tree: test/unexplained/daemon-stop-ssh-lost
+facts:
+  host: '^trial169$'
+match:
+  reason: 'Test failure: setUpClass \(tasks\.mgr\.'
+confirm:
+  - file: teuthology.log
+    pattern: 'tasks\.cephfs_test_runner:.*MaxWhileTries: reached maximum tries'
+  - file: teuthology.log
+    pattern: 'ConnectionLostError: SSH connection to trial169 was lost: .*daemon-helper kill ceph-mgr'
+notes: |
+  A mgr test class (here the dashboard's ClusterTest) fails in setUpClass: _assign_ports
+  stops the active mgr (mgr.y on trial169) and teuthology waits 300s for the process to
+  exit (MaxWhileTries). The wait never ends because the SSH connection to trial169 was
+  lost: in the teardown the very same 'daemon-helper kill ceph-mgr ... -i y' command
+  raises ConnectionLostError, as do all the other daemons on trial169 (osd.1-3, mgr.z,
+  mon.b), teuthology cannot reconnect to the host, while the daemons on the other host
+  stop normally. It is the same host as issue 77416 (trial169 NIC RMA), which places
+  the same kind of loss in the devicehealth test; this issue is the older one.
+examples:
+  - skanta-2026-02-06_03:29:50-rados-wip-bharath16-testing-2026-02-05-1716-distro-default-trial/37380
+also:
+  - "77416"
+learned:
+- "2026-11-12 bob-analyst, from skanta-2026-02-06_03:29:50-rados-wip-bharath16-testing-2026-02-05-1716-distro-default-trial/37380, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

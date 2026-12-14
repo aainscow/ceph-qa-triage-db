@@ -1,0 +1,25 @@
+id: '83417'
+tracker: https://tracker.ceph.com/issues/83417
+title: valgrind Leak_StillReachable - Rocksdb on Rocky10
+kind: product
+tree: valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed
+facts:
+  kind: Leak_StillReachable
+  frames: operator new\[\]\(unsigned long\) allocate allocate
+notes: 'the monitor''s rocksdb thread-pool queue (a ThreadPoolImpl BGItem deque node queued by the compact
+  thread) stays reachable at exit because rocksdb 9.11 never destroys Env::Default(), and qa/valgrind.supp
+  has no rule for it; it was hidden behind the OpenSSL EVP_CIPHER_fetch leak, which a suppression now
+  covers, so teuthology reports this one. The leak shows operator new[] -> allocate -> allocate ->
+  _M_allocate_node -> _M_push_back_aux<rocksdb::ThreadPoolImpl::Impl::BGItem> ->
+  rocksdb::ThreadPoolImpl::Impl::Submit -> RocksDBStore::compact_thread_entry in monitor valgrind logs.
+  Tracker 83024 also files this same monitor leak and was used for earlier jobs (which did not have the
+  OpenSSL suppression), so it is listed in also.
+
+  '
+examples:
+- skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762899
+also:
+- '83024'
+learned:
+- "2026-11-23 claude-analyst, from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762899, as a reviewer said"
+- "2026-11-23 Claude (sonnet), from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762899, as a reviewer said"

@@ -1,0 +1,49 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '76941':
+    - '283023'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '282931'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75957':
+    - '283001'
+    - '283035'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75957':
+    - '282971'
+    - '283057'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957':
+    - '282949'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469':
+    - '283025'
+    - '283053'
+    - '283082'
+    '77652':
+    - '282939'
+    - '282968'
+    - '282996'
+normalisation: 1
+run: jjperez-2026-06-10_14:13:17-crimson-rados-wip-perezjos-crimson-only-10-06-2026-PR66885-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '76941': 1
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '75957': 2
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '75957': 2
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | wait_for_recovery | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '75957': 1
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469': 3
+    '77652': 3
+titles:
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '76941': 'io_handler.h: runtime error: member call on null pointer of type ''struct shard_states_t'''
+  '77652': 'Crimson: possible regression in test rados/test.sh?'

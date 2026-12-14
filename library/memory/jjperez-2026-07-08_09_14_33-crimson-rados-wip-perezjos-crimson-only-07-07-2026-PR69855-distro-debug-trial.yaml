@@ -1,0 +1,39 @@
+jobs:
+  cluster-log/health | WRN CEPHADM_FAILED_DAEMON:
+    '78187':
+    - '345015'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '344892'
+    - '344946'
+    - '345013'
+    '75600':
+    - '344864'
+    - '344945'
+    '76287':
+    - '344902'
+    '77629':
+    - '344996'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '344880'
+    - '344938'
+normalisation: 1
+run: jjperez-2026-07-08_09:14:33-crimson-rados-wip-perezjos-crimson-only-07-07-2026-PR69855-distro-debug-trial
+signatures:
+  cluster-log/health | WRN CEPHADM_FAILED_DAEMON:
+    '78187': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '75600': 2
+    '76287': 1
+    '77629': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '75600': ' seastar::net::packet::impl::operator new(size_t, size_t): Assertion `nr_frags == uint16_t(nr_frags)` failed.'
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '
+  '78187': CEPHADM_FAILED_DAEMON

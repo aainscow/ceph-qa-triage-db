@@ -1,0 +1,10 @@
+run: yuriw-2026-12-04_00:10:58-rados-wip-yuri16-testing-20261203.213558-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '818810':
+    tree: workunit/gtest
+    facts:
+      workunit: rados/test_rados_api_zones.sh
+      task: workunit
+      test: LibRadosSplitOpZoneStatsParamCombination/LibRadosSplitOpZoneStats.LocalizeReadsStaysInZone0/3,
+      script: rados/test_rados_api_zones.sh

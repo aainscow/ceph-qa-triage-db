@@ -1,0 +1,18 @@
+run: jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial
+jobs:
+  '423413':
+    problem: '76927'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 38 jobs in 76927, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial/423173, jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial/423431, jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial/182425, jjperez-2026-04-29_09:11:40-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68534-distro-debug-trial/184077, jjperez-2026-05-19_14:02:35-crimson-rados-wip-perezjos-crimson-only-19-05-2026-PR68358-distro-debug-trial/221952.'
+    summary: The cbt task could not download the collectl tarball from sourceforge (every connection timed out), which is tracker 76927. No record existed, so the tool called the job new.
+    status: fail
+    description: crimson-rados/perf/{0-crimson_install clusters/{crimson-fixed-1} crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} perf_ignorelist settings/optimized workloads/fio_4M_rand_read}
+    reason: 'Command failed on trial045 with status 4: ''sudo mkdir collectl && cd collectl && sudo wget https://sourceforge.net/projects/collectl/files/collectl/collectl-4.3.1/collectl-4.3.1.src.tar.gz/download -O collectl.tar.gz && sudo tar -xvf collectl.tar.gz && cd collectl-4.3.1 && sudo ./INSTALL'''
+  '423414':
+    problem: '77022'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 2 jobs that the tool placed in no known problem in 77022, this one among them.
+    summary: osd.2 aborted in the seastore LBA btree (ceph_assert(key == ret.get_key()) in FixedKVBtree::make_partial_iter), which is tracker 77022 (PR 70418, not in this umbrella build); the tool stopped at crash/signal/no-backtrace and called it new.
+    status: fail
+    description: crimson-rados/rbd/{0-crimson_install clusters/crimson-fixed-1 crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented} tasks/rbd_api_tests_old_format}
+    reason: 'Command failed (workunit test rbd/test_librbd.sh) on trial171 with status 124: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=b7a96bd9e4de158d9befba87ec76ccf3ab50675b TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 CRIMSON_COMPAT=1 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/rbd/test_librbd.sh'''

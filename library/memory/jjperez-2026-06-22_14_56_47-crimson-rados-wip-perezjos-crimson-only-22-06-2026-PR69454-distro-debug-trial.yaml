@@ -1,0 +1,35 @@
+jobs:
+  'crash/client/ceph_test_rados | ceph_test_rados:  #: (ceph::__ceph_assert_fail(ceph::assert_data const&)+<hex>) [<hex>]':
+    '76499':
+    - '306153'
+  timeout/unexplained | snap_trimming:
+    '76469':
+    - '306199'
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469':
+    - '306152'
+    - '306171'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '306105'
+    - '306143'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022':
+    - '306084'
+normalisation: 1
+run: jjperez-2026-06-22_14:56:47-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69454-distro-debug-trial
+signatures:
+  'crash/client/ceph_test_rados | ceph_test_rados:  #: (ceph::__ceph_assert_fail(ceph::assert_data const&)+<hex>) [<hex>]':
+    '76499': 1
+  timeout/unexplained | snap_trimming:
+    '76469': 1
+  ? 'workunit/set-e | rados/test.sh: valgrind ceph_test_neorados_leak_watch_notify --track-origins=yes --error-exitcode=# --leak-check=yes: ==#== Memcheck, a memory error detector'
+  : '76469': 2
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022': 1
+titles:
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76499': Crimson recovery clones from snap under snaptrim, corrupting object read
+  '77022': Crimson seastore OSD abort in the LBA mapping btree

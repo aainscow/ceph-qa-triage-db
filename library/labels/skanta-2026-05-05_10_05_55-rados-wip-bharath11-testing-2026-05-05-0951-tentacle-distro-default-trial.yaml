@@ -1,0 +1,10 @@
+run: skanta-2026-05-05_10:05:55-rados-wip-bharath11-testing-2026-05-05-0951-tentacle-distro-default-trial
+jobs:
+  '193465':
+    problem: '74708'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 1 jobs that the tool placed in 76549 in 74708, this one among them.
+    summary: A lab-extras repo metadata download failure in ansible.cephlab was placed correctly in 76549; people also file it under 74708, so 74708 is added to 76549's also.
+    status: dead
+    description: rados/cephadm/osds/{0-distro/centos_9.stream 0-nvme-loop 1-start 2-ops/rm-zap-wait}
+    reason: 'trial155.front.sepia.ceph.com: _ansible_no_log: false changed: false invocation: module_args: allow_downgrade: false allowerasing: false autoremove: false best: null bugfix: false cacheonly: false conf_file: null disable_excludes: null disable_gpg_check: false disable_plugin: [] disablerepo: [] download_dir: null download_only: false enable_plugin: [] enablerepo: [] exclude: [] install_repoquery: true install_weak_deps: true installroot: / list: null lock_timeout: 30 name: - krb5-workstation nobest: null releasever: null security: false skip_broken: false sslverify: true state: present update_cache: false update_only: false use_backend: auto validate_certs: true msg: ''Failed to download metadata for repo ''''lab-extras'''': Cannot download repomd.xml: Cannot download repodata/repomd.xml: All mirrors were tried'' rc: 1 results: []'

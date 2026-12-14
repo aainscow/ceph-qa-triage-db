@@ -1,0 +1,47 @@
+jobs:
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78772':
+    - '423245'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '423109'
+    - '423233'
+    - '423378'
+    '76287':
+    - '423251'
+    '77629':
+    - '423342'
+    '78772':
+    - '423306'
+  workunit/gtest | rados/test.sh LibRadosAioECParamCombination/LibRadosAioEC.RoundTripWriteFull/#,:
+    '76287':
+    - '422997'
+  workunit/gtest | rados/test.sh LibRadosIoECParamCombination/LibRadosIoEC.WriteFullRoundTrip/#,:
+    '76287':
+    - '423113'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '423057'
+    - '423217'
+normalisation: 1
+run: jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial
+signatures:
+  ? 'crash/client/unnamed | Command failed (workunit test rados/test.sh) on <host> with status #: ''mkdir -p -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && cd -- /home/ubuntu/cephtest/mnt.#/client.#/tmp && CEPH_CLI_TEST_DUP_COMMAND=# CEPH_REF=<sha> TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="#" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.# CEPH_ROOT=/home/ubuntu/cephtest/clone.client.# CEPH_MNT=/home/ubuntu/cephtest/mnt.# CRIMSON_COMPAT=# adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout #h /home/ubuntu/cephtest/clone.client.#/qa/workunits/rados/test.sh --crimson'''
+  : '78772': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '76287': 1
+    '77629': 1
+    '78772': 1
+  workunit/gtest | rados/test.sh LibRadosAioECParamCombination/LibRadosAioEC.RoundTripWriteFull/#,:
+    '76287': 1
+  workunit/gtest | rados/test.sh LibRadosIoECParamCombination/LibRadosIoEC.WriteFullRoundTrip/#,:
+    '76287': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '
+  '78772': 'Crimson: assertion failed in ECCommon::ReadPipeline::do_read_op'

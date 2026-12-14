@@ -1,0 +1,21 @@
+run: skanta-2026-11-03_00:24:17-rados-wip-bharath27-testing-20261102.042152-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '705808':
+    tree: crash/assert/specific
+    facts:
+      task: print
+      source: osd/OSDMap.cc
+      line: '6550'
+      message: FAILED ceph_assert(osd_weight.count(oid))
+      function: float OSDMap::calc_deviations(ceph::common::CephContext*, const std::map<int, std::set<pg_t> >&, const std::map<int, float>&, float, std::map<int, float>&, std::multimap<float, int>&, double&)
+      frames: OSDMap::calc_pg_upmaps(ceph::common::CephContext*, unsigned int, int, std::set<long, std::less<long>, std::allocator<long> > const&, OSDMap::Incremental*, unsigned int*) < PyModuleRunner::serve() < PyModuleRunner::PyModuleRunnerThread::entry()
+      daemon: mgr.x
+      daemon_type: mgr
+      host: trial118
+      top: OSDMap::calc_pg_upmaps < PyModuleRunner::serve < PyModuleRunner::PyModuleRunnerThread::entry
+      function_name: OSDMap::calc_deviations
+      caller: OSDMap::calc_pg_upmaps
+      log: remote/trial118/log/ceph-mgr.x.log.gz
+      thread_name: balancer
+      before: mgr get_typed_config upmap_max_deviation not found

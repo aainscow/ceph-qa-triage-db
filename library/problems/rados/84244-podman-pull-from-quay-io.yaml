@@ -1,0 +1,35 @@
+id: "84244"
+tracker: https://tracker.ceph.com/issues/84244
+title: "podman pull from quay.io fails with \"happened during read: unexpected EOF\" in trial lab (recurrence of #78448): test_extra_daemon_features custom containers fail to start"
+kind: infra
+tree: timeout/unexplained
+facts:
+  task: '^cephadm\.wait_for_service$'
+match:
+  description: 'test_extra_daemon_features'
+confirm:
+  - file: teuthology.log
+    pattern: 'log \[ERR\] : \[\S+\] Deployment of container\.\S+ failed during "systemctl start" command'
+exclude:
+  - file: teuthology.log
+    pattern: 'Failed while placing \S+ on \S+: .*(?:unexpected HTTP status: 50\d|TLS handshake timeout)'
+notes: |
+  test_extra_daemon_features deploys two cephadm custom containers, container.foo and
+  container.bar, using the image quay.io/fedora/fedora:latest. The image is pulled
+  by podman inside the daemon's systemd unit, not by 'cephadm pull'. In the trial lab,
+  quay.io blob downloads sometimes break off partway ('writing blob: storing blob to
+  file ...: happened during read: unexpected EOF', podman exit 125). The unit's control
+  process then fails, cephadm logs 'systemctl start failed ... control process exited
+  with error code', and the mgr logs '[ERR] [<host>] Deployment of container.<name>.<host>
+  failed during "systemctl start" command'. If the retry does not succeed in time,
+  cephadm.wait_for_service for that service times out (MaxWhileTries, 300 s), stuck at
+  1/2. The pull error itself appears only in the host journal, which teuthology does
+  not archive. The archived logs show only the failed systemctl start, and the other
+  host pulled the same image fine at the same time. This is the same network fault as
+  #78448 (resolved 2026-08-12, 'open a new ticket if you see this again'); it is not a
+  ceph bug. Registry 5xx/TLS failures surfacing as CEPHADM_DAEMON_PLACE_FAIL belong to
+  #70714 and are excluded here.
+examples:
+  - skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial/781214
+learned:
+- "2026-12-09 Claude, from skanta-2026-11-22_04:34:40-rados-wip-bharath20-testing-20261121.130433-main-distro-default-trial/781214, as qa_triage (claude+files) said"

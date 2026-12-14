@@ -1,0 +1,32 @@
+id: "77735"
+tracker: https://tracker.ceph.com/issues/77735
+title: "rados/mgr - cluster [WRN] evicting unresponsive client trial183:y (4576), after 304.67 seconds\" in cluster log"
+kind: test
+tree: cluster-log/message/mgr-session-evicted
+facts:
+  message: '^evicting unresponsive client \S+:[xyz] \(\d+\)'
+  reporter: '^mds\.'
+match:
+  description: '^rados/mgr/'
+confirm:
+  - file: teuthology.log
+    pattern: 'mds\.\S+ .*cluster \[WRN\] evicting unresponsive client \S+:[xyz] \(\d+\)'
+notes: |
+  The cause: the rados/mgr tests (tasks.mgr.test_prometheus and others built on
+  MgrTestCase) stop and restart all mgr daemons in setup_mgrs() and enable modules
+  with 'mgr module enable --force' in _load_module(), which respawns the active mgr.
+  The old mgr process's libcephfs session (named <host>:<mgr id>, e.g. trial119:z) is
+  not closed, and about 300 s later the MDS evicts it and logs '[WRN] evicting
+  unresponsive client trial119:z (4816), after 303.284 seconds' to the cluster log.
+  That warning is not in the rados/mgr log-ignorelist, so the teardown cluster-log
+  scan fails the job; the scan's output line is in teuthology.log, which is what the
+  confirm check reads. It is the same cause as 73278 (fs/full), but PR 65693 (the fix
+  of 73278) only adds the ignore to qa/suites/fs/full/tasks/mgr-osd-full.yaml, which
+  rados/mgr jobs do not run, so those jobs go here, in the open issue. The fix is to
+  add 'evicting unresponsive client' to the rados/mgr log-ignorelist.
+examples:
+  - skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685092
+also:
+  - "73278"
+learned:
+- "2026-11-16 bob-analyst, from skanta-2026-10-28_03:26:26-rados-wip-bharath28-testing-20261027.075645-squid-distro-default-trial/685092, as aainscow said"

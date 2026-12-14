@@ -1,0 +1,10 @@
+run: jjperez-2026-03-17_09:55:31-crimson-rados-wip-perezjos-crimson-only-16-03-2026-PR66993-distro-default-trial
+jobs:
+  '104321':
+    problem: '73314'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 3 jobs in 73314, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-03-16_16:21:53-crimson-rados-main-distro-debug-trial/102599, jjperez-2026-04-08_14:29:19-crimson-rados-wip-perezjos-crimson-only-08-04-2026-PR68223-distro-debug-trial/140090.'
+    summary: A crimson OSD (osd.2) dumped core during thrash recovery; the abort is not archived, but it matches tracker 73314 (PeeringState Crashed abort from the AllReplicasRecovered/DeferRecovery race).
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/normal_pg_log 2-recovery-overrides/{default} clusters/{crimson-fixed-2} crimson-supported-all-distro/centos_latest crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} thrashers/{default} thrashosds-health workloads/radosbench}
+    reason: Found coredumps on ubuntu@trial136.front.sepia.ceph.com

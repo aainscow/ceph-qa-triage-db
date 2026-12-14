@@ -1,0 +1,24 @@
+id: "84069"
+tracker: https://tracker.ceph.com/issues/84069
+title: "librados/osdc: LibRadosSplitOpZoneStats LOCALIZE_READS tests fail intermittently in rados/singleton/all/rados-api-zones"
+kind: product
+tree: workunit/gtest
+facts:
+  test: 'LibRadosSplitOpZoneStats\.'
+match:
+  reason: 'workunit test rados/test_rados_api_zones\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'split_op_cxx\.cc:\d+: Failure'
+  - file: teuthology.log
+    pattern: 'Expected: \((delta_local|delta_other|osd_reads\(primary\) - before_primary)\)'
+notes: |
+  In rados-api-zones, ceph_test_rados_api_split_op_pp's LibRadosSplitOpZoneStats tests
+  (LocalizeReadsStaysInZone0/1, LocalizeReadsFallsBackToPrimaryWhenZoneShardsUnavailable,
+  Zone1MultiChunkDataSubReadsStayInZone1) intermittently fail for the (true, true) param
+  combination: the sub-reads are not counted in the client's zone (delta_local too low,
+  delta_other too high). Open, no fix known.
+examples:
+  - yuriw-2026-12-04_00:10:58-rados-wip-yuri16-testing-20261203.213558-main-distro-default-trial/818810
+learned:
+- "2026-12-07 Claude (sonnet), from yuriw-2026-12-04_00:10:58-rados-wip-yuri16-testing-20261203.213558-main-distro-default-trial/818810, as qa_triage (claude:sonnet+files) said"

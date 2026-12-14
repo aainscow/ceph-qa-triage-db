@@ -1,0 +1,42 @@
+id: "80920"
+tracker: https://tracker.ceph.com/issues/80920
+title: "seastore: Assertion `extent->get_last_committed_crc() == extent->calc_crc32c()' failed"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/72217
+    branch: main
+    fixed_in: v22.0.0-353-g4c4965138b
+tree: crash/signal/no-backtrace
+facts:
+  daemon_type: '^osd$'
+match:
+  description: 'crimson'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'transaction_manager\.cc:\d+: .*TransactionManager::update_lba_mappings\('
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'Aborting Got SIGABRT on shard \d+'
+exclude:
+  - file: teuthology.log
+    pattern: '\[  FAILED  \] TestClsRbd\.(sparse_copyup|sparsify)/FastEC'
+notes: |
+  A crimson OSD on seastore aborts in TransactionManager::update_lba_mappings
+  (transaction_manager.cc), on the debug-build assert
+  `extent->get_last_committed_crc() == extent->calc_crc32c()`. The assert checks the crc
+  recorded for an INITIAL_WRITE_PENDING logical extent against a fresh calculation, and it
+  fails when the crc was calculated at allocation and the extent changed afterwards. PR 72217
+  ("don't calc crc32c on extent allocation") fixed it by calculating the crc of such extents
+  when the transaction is submitted (v22.0.0-353).
+  The OSD's crash handler logs 'Got SIGABRT on shard N' with the backtrace, not 'Caught signal',
+  so the tree's crash reader finds no backtrace and stops at crash/signal/no-backtrace: teuthology
+  only reports a core of 'ceph-osd -i N', the daemon watchdog reporting the OSDs failed, and
+  its bark ('The WatchDog barked due to Daemon ceph.osd.N has failed'). The cause is in the
+  OSD's own log (the abort and the update_lba_mappings frames), which the confirm checks read.
+  Several OSDs of one job usually abort together. Builds before the fix do not have it, so
+  such jobs are duplicates, not seen-after-fix.
+  The exclude keeps off jobs where the TestClsRbd FastEC sparse_copyup/sparsify test failed:
+  those are placed in 80698, whose own failure comes first in the job.
+examples:
+  - amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/702248
+learned:
+- "2026-11-30 bob-analyst, from amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/702248, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

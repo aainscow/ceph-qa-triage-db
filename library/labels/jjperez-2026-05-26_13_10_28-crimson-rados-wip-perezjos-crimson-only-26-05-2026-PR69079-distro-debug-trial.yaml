@@ -1,0 +1,10 @@
+run: jjperez-2026-05-26_13:10:28-crimson-rados-wip-perezjos-crimson-only-26-05-2026-PR69079-distro-debug-trial
+jobs:
+  '237937':
+    problem: '74085'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 74085, this one among them, and no record names it yet: the tool placed them in 76196. A record for it should place them all; others are jjperez-2026-05-28_08:53:52-crimson-rados-wip-perezjos-crimson-only-27-05-2026-PR69120-distro-debug-trial/244810.'
+    summary: Crimson OSD failed and caused watchdog timeout; record 76196 is the correct problem and lists related tracker 74085 under also
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-16GB} clusters/{crimson-fixed-2} crimson-supported-all-distro/rpm_latest crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm} thrashers/{default} thrashosds-health workloads/small-objects}
+    reason: The WatchDog barked due to Daemon ceph.osd.3 has failed

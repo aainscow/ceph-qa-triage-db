@@ -1,0 +1,32 @@
+jobs:
+  cluster-log/health | WRN SLOW_OPS:
+    '71786':
+    - '208575'
+  'command/timed-out | ceph osd dump: timed out':
+    '76268':
+    - '208601'
+    '76291':
+    - '208667'
+  'command/timed-out | ceph pg dump: timed out':
+    '71786':
+    - '208574'
+  timeout/unexplained | MaxWhileTries:
+    '76524':
+    - '208727'
+normalisation: 1
+run: jjperez-2026-05-12_09:42:35-crimson-rados-main-distro-debug-trial
+signatures:
+  cluster-log/health | WRN SLOW_OPS:
+    '71786': 1
+  'command/timed-out | ceph osd dump: timed out':
+    '76268': 1
+    '76291': 1
+  'command/timed-out | ceph pg dump: timed out':
+    '71786': 1
+  timeout/unexplained | MaxWhileTries:
+    '76524': 1
+titles:
+  '71786': ' Assertion `interrupt_cond.get() == ic.get()'' failed'
+  '76268': 'SeaStore: heap-used-after-free for Transaction'
+  '76291': 'crimson::os::seastore::SeaStore::Shard::_do_transaction_step() : abort(unexpected enoent error)'
+  '76524': 'AddressSanitizer: heap-buffer-overflow in write.part.0 (seastar::logger)'

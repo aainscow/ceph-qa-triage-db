@@ -1,0 +1,39 @@
+id: "83607"
+tracker: https://tracker.ceph.com/issues/83607
+title: "mgr/cephadm: module fails to load on Python 3.14 (Ubuntu 26.04): \"Failed to construct class in 'cephadm'\" with BrokenPipeError from multiprocessing resource_tracker"
+kind: product
+tree: workunit/unexplained/cephadm-module-resource-tracker-broken-pipe
+facts:
+  workunit: '^mgr/test_mgr_module_loading_time\.sh$'
+match:
+  reason: 'workunit test mgr/test_mgr_module_loading_time\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: "mgr load Failed to construct class in 'cephadm'"
+  - file: teuthology.log
+    pattern: 'BrokenPipeError: \[Errno 32\] Broken pipe'
+  - file: teuthology.log
+    pattern: 'FAIL: Unexpected error in orch command'
+notes: |
+  On Ubuntu 26.04 (Python 3.14) the cephadm mgr module cannot be constructed in any
+  mgr daemon: cephadm/module.py's __init__ calls multiprocessing.pool.ThreadPool(10),
+  which creates a SemLock that registers with multiprocessing's resource tracker, and
+  the write to the tracker's pipe fails with BrokenPipeError: [Errno 32] Broken pipe.
+  The mgr logs "mgr load Failed to construct class in 'cephadm'" and "Failed to run
+  module in active mode ('cephadm')". Without the module, 'ceph orch set backend
+  cephadm' fails with 'Error ENOENT: Module not found', and after 'ceph mgr fail' 'ceph
+  orch status' fails with 'No orchestrator configured', so
+  qa/workunits/mgr/test_mgr_module_loading_time.sh prints 'FAIL: Unexpected error in
+  orch command during normal behavior.' and exits 1 at its first test. The failed
+  workunit and the missing orchestrator are symptoms; the cause is the cephadm module
+  failing to load. Platform issue (Ubuntu 26.04, Python 3.14), not a PR under test:
+  Ubuntu 24.04 and Rocky 10 pass. Not the same as 75593 (nvmeof added to the always
+  enabled modules), where the same test fails for another reason and the mgr logs have
+  no BrokenPipeError. Proposed fixes in the tracker: use
+  concurrent.futures.ThreadPoolExecutor instead of multiprocessing.pool.ThreadPool, or
+  make multiprocessing's resource tracker work in the mgr's embedded interpreter.
+examples:
+  - skanta-2026-11-22_04:14:32-rados-wip-bharath33-testing-20261121.050659-main-distro-default-trial/780915
+  - skanta-2026-11-22_04:14:32-rados-wip-bharath33-testing-20261121.050659-main-distro-default-trial/780931
+learned:
+- "2026-11-26 bob-analyst, from skanta-2026-11-22_04:14:32-rados-wip-bharath33-testing-20261121.050659-main-distro-default-trial/780915, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

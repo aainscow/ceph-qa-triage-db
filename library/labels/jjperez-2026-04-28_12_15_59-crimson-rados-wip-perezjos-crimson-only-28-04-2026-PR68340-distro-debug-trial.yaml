@@ -1,0 +1,10 @@
+run: jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial
+jobs:
+  '182517':
+    problem: '76462'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 12 jobs in 76462, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial/182486, jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial/182547, jjperez-2026-04-29_09:11:40-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68534-distro-debug-trial/184033, jjperez-2026-04-29_09:11:40-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68534-distro-debug-trial/184064, jjperez-2026-04-29_09:11:40-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68534-distro-debug-trial/184094.'
+    summary: crimson/test_pg_subcommands.sh timed out after 120 s waiting for `ceph pg 1.7 query` to return JSON, although the cluster was HEALTH_OK with all PGs active+clean. This is tracker issue 76462, which had no record.
+    status: fail
+    description: crimson-rados/singleton/{0-crimson_install all/pg-subcommands crimson-supported-all-distro/centos_9.stream crimson_qa_overrides objectstore/seastore/rbm$/{crimson_seastore_rbm_2q} rados}
+    reason: 'Command failed (workunit test crimson/test_pg_subcommands.sh) on trial115 with status 1: ''mkdir -p -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=8f0bdce2fa290f7e96ee0cfed27c5eb6b3f3a0b5 TESTDIR="/home/ubuntu/cephtest" CEPH_ARGS="--cluster ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 CRIMSON_COMPAT=1 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/crimson/test_pg_subcommands.sh'''

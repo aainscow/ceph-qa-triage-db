@@ -1,0 +1,885 @@
+run: yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '844675':
+    tree: workunit/unexplained/crimson-pool-tiering-not-supported
+    facts:
+      workunit: cephtool/test.sh
+      task: workunit
+      script: cephtool/test.sh
+      test: test_tiering_1
+      command: ceph osd tier add slow cache
+      pool: cache
+      osd_type: crimson
+  '844680':
+    tree: crash/signal/no-backtrace/crimson-pipeline-wrong-core
+    facts:
+      task: print
+      signal: a core dump
+      frames: ''
+      daemon: osd.13
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      stage: ConnectionPipeline::AwaitActive
+      log: remote/trial084/log/ceph-osd.13.log.gz
+      op: RemotePeeringEvent
+  '844682':
+    tree: other/watch-notify-not-delivered/watch-discarded-notify-no-watchers
+    facts:
+      osd: osd.2
+      watcher: client.4357
+      oid: foo-0
+  '844685':
+    tree: timeout/unexplained/crimson-classic-objectstore-tool
+    facts:
+      task: rados
+      wait: The WatchDog barked due to Thrasher OSDThrasher threw except...
+      osd_type: crimson
+      daemon: osd.15
+      daemon_type: osd
+      cluster: ceph
+      tool: ceph-objectstore-tool
+      tool_op: list-pgs
+      thrasher_failure: kill_osd
+      tool_error: Failure to read OSD superblock
+  '844687':
+    tree: command/error/crimson-pool-ec-optimizations-unsupported
+    facts:
+      task: print
+      error: 'Error EINVAL: ec optimizations not currently supported for pool profile.'
+      command: ceph osd pool create unique_pool_0 16 16 erasure
+      status: '22'
+      host: trial007
+      osd_type: crimson
+      pool: unique_pool_0
+      profile: shec432profile
+      plugin: shec
+      refused: plugin
+  '844691':
+    tree: crash/client/unexplained/crimson-pipeline-wrong-core
+    facts:
+      task: print
+      program: ceph
+      daemon: osd.10
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      stage: ConnectionPipeline::AwaitActive
+      log: remote/trial165/log/ceph-osd.10.log.gz
+      op: RemotePeeringEvent
+  '844693':
+    tree: crash/signal/no-backtrace/crimson-mon-client-auth-segv
+    facts:
+      task: print
+      signal: SIGSEGV
+      frames: ''
+      daemon: osd.1
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      cluster: ceph
+      function: crimson::mon::Connection::handle_auth_reply_more
+      function_name: crimson::mon::Connection::handle_auth_reply_more
+      top: crimson::mon::Connection::handle_auth_reply_more < crimson::mon::Client::handle_auth_reply_more < crimson::net::ProtocolV2::execute_server_wait < crimson::net::ProtocolV2::finish_remote_auth < main
+      log: remote/trial094/log/ceph-osd.1.log.gz
+      shard: '0'
+      caller: crimson::mon::Client::handle_auth_reply_more
+  '844696':
+    tree: hung/command/osd-activate-redeployed-osd-crashed
+    facts:
+      task: ''
+      hung_task: cephadm.shell
+      command: sudo systemctl status ceph-c893359c-f5e2-11f1-a32a-d404e6e7d460@mon.trial111
+      daemon: osd.1
+      daemon_type: osd
+      host: trial022
+      crashes: '5'
+      osd_type: crimson
+  '844697':
+    tree: cluster-log/health/crimson-pipeline-wrong-core
+    facts:
+      task: ceph
+      level: WRN
+      check: PG_AVAILABILITY
+      message: 'Health check failed: Reduced data availability: 7 pgs inactive, 6 pgs peering (PG_AVAILABILITY)'
+      reporter: mon.a
+      daemon: osd.1
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      log: remote/trial048/log/ceph-osd.1.log.gz
+      op: RemotePeeringEvent
+      stage: ConnectionPipeline::AwaitActive
+  '844700':
+    tree: command/unexplained/crimson-no-objectstore-fuse
+    facts:
+      task: scrub_test
+      command: ls /var/lib/ceph/osd/ceph-3/fuse/2.2_head/all
+      status: '2'
+      host: trial023
+      osd_type: crimson
+      daemon: osd.3
+      daemon_type: osd
+      feature: objectstore-fuse
+  '844716':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial016/log/ceph-osd.0.log.gz
+  '844727':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial075/log/ceph-osd.0.log.gz
+  '844730':
+    tree: crash/signal/no-backtrace/crimson-classic-objectstore-tool
+    facts:
+      task: full_sequential
+      signal: a core dump
+      frames: ''
+      daemon: osd.6
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      osd_type: crimson
+      tool: ceph-objectstore-tool
+      tool_op: list-pgs
+      tool_osd: osd.7
+      cluster: ceph
+      thrasher_failure: kill_osd
+      tool_error: Failure to read OSD superblock
+  '844736':
+    tree: command/timed-out/crimson-classic-objectstore-tool
+    facts:
+      task: print
+      command: ceph osd pool create unique_pool_0 16 16 erasure
+      status: '124'
+      host: trial072
+      osd_type: crimson
+      daemon: osd.6
+      daemon_type: osd
+      cluster: ceph
+      tool: ceph-objectstore-tool
+      tool_op: list-pgs
+      thrasher_failure: kill_osd
+      tool_error: Failure to read OSD superblock
+  '844747':
+    tree: crash/signal/no-backtrace/crimson-ec-read-past-object-end
+    facts:
+      task: print
+      signal: a core dump
+      frames: ''
+      daemon: osd.0
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      cluster: ceph
+      assert_function: interval_map::insert
+      function_name: interval_map::insert
+      assertion: len == s.length(v)
+      source: common/interval_map.h
+      log: remote/trial003/log/ceph-osd.0.log.gz
+      object: 3:6557b209:::trial07930764-23:head
+      short_shards: 0 1
+      top: interval_map::insert < ECCommon::ReadPipeline::complete_read_op < crimson::osd::ECBackend::handle_rep_read_reply
+      shard: '1'
+      dead_osds: osd.0 osd.3 osd.11 osd.12
+      pg: 3.6s0
+      caller: ECCommon::ReadPipeline::complete_read_op
+  '844751':
+    tree: timeout/unexplained/crimson-admin-socket-invalid-command
+    facts:
+      task: divergent_priors2
+      wait: timed out waiting for admin_socket to appear after osd.0 res...
+      osd_type: crimson
+      daemon: osd.0
+      daemon_type: osd
+      asok_command: set_recovery_delay
+      asok_error: invalid command
+  '844778':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial106/log/ceph-osd.0.log.gz
+  '844780':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial150/log/ceph-osd.0.log.gz
+  '844794':
+    tree: timeout/slow-ops/crimson-pipeline-wrong-core
+    facts:
+      task: print
+      wait: The WatchDog barked due to Daemon ceph.osd.1 has failed
+      assert_function: PipelineHandle::enter_maybe_sync
+  '844822':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial007/log/ceph-osd.0.log.gz
+  '844828':
+    tree: workunit/unexplained/test-repos-shaman-repo-not-found
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      shaman_repo: main centos/10
+  '844830':
+    tree: command/timed-out/crimson-pipeline-wrong-core
+    facts:
+      task: ceph
+      command: ceph pg dump
+      status: '124'
+      host: trial050
+      daemon: osd.0
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      stage: ConnectionPipeline::AwaitActive
+      log: remote/trial050/log/ceph-osd.0.log.gz
+      op: RemotePeeringEvent
+  '844843':
+    tree: crash/signal/no-backtrace/crimson-clone-push-snap-mapper-garbled-oid
+    facts:
+      task: print
+      signal: a core dump
+      frames: ''
+      daemon: osd.6
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      function: PGRecovery::on_local_recover
+      snap_mapper_function: SnapMapper::add_oid
+      log: remote/trial034/log/ceph-osd.6.log.gz
+      shard: '0'
+  '844859':
+    tree: timeout/unexplained/crimson-pipeline-wrong-core
+    facts:
+      task: print
+      wait: The WatchDog barked due to Thrasher OSDThrasher threw except...
+      daemon: osd.13
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      log: remote/trial086/log/ceph-osd.13.log.gz
+      op: ECRepRequest
+      stage: ConnectionPipeline::AwaitActive
+  '844871':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial038/log/ceph-osd.0.log.gz
+  '844873':
+    tree: hung/command/crimson-pg-log-entries-clamp
+    facts:
+      task: ''
+      hung_task: lost_unfound
+      command: rados -p unfound_pool put new_1 /etc/fstab
+      daemon: osd.1
+      daemon_type: osd
+      cluster: ceph
+      log: remote/trial049/log/ceph-osd.1.log.gz
+      assert_function: std::clamp
+      assertion: '!(__hi < __lo)'
+      source: bits/stl_algo.h
+      top: crimson::osd::PG::get_target_pg_log_entries < PeeringState::calc_trim_to_aggressive
+      function_name: std::clamp
+      caller: crimson::osd::PG::get_target_pg_log_entries
+      min_pg_log_entries: '100000000'
+  '844893':
+    tree: crash/client/unnamed/crimson-ec-fast-read-completed-early
+    facts:
+      task: print
+      daemon: osd.6
+      daemon_type: osd
+      cluster: ceph
+      assert_function: ClientReadCompleter::finish_single_request
+      function_name: ClientReadCompleter::finish_single_request
+      assertion: r == 0
+      source: osd/ECCommon.cc
+      log: remote/trial143/log/ceph-osd.6.log.gz
+      read_mode: fast_read
+      read_shards: '0'
+      unread_shards: 1, 2, 3, 4, 5, 6, 7, 8
+      dead_osds: osd.4 osd.5 osd.6 osd.9 osd.10 osd.11
+      pg: 3.4s0
+  '844903':
+    tree: workunit/unexplained/crimson-pool-tiering-not-supported
+    facts:
+      workunit: rados/test_python.sh
+      task: workunit
+      script: rados/test_python.sh
+      test: TestRados.test_get_pool_base_tier
+      command: osd tier add
+      pool: foo-cache
+      osd_type: crimson
+      also_failed: TestIoctx.test_list_ns_objects
+  '844907':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial167/log/ceph-osd.0.log.gz
+  '844926':
+    tree: crash/signal/no-backtrace/crimson-ec-read-past-object-end
+    facts:
+      task: print
+      signal: a core dump
+      frames: ''
+      daemon: osd.5
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      cluster: ceph
+      assert_function: interval_map::insert
+      function_name: interval_map::insert
+      assertion: len == s.length(v)
+      source: common/interval_map.h
+      log: remote/trial128/log/ceph-osd.5.log.gz
+      object: 3:a5da1946:::trial17630584-6:head
+      short_shards: 0 1
+      top: interval_map::insert < ECCommon::ReadPipeline::complete_read_op < crimson::osd::ECBackend::handle_rep_read_reply
+      shard: '1'
+      dead_osds: osd.5 osd.10 osd.13 osd.14
+      pg: 3.5s0
+      caller: ECCommon::ReadPipeline::complete_read_op
+  '844929':
+    tree: cluster-log/health/crimson-pipeline-wrong-core
+    facts:
+      task: workunit
+      level: WRN
+      check: SLOW_OPS
+      message: 'Health check failed: 2 slow ops, oldest one blocked for 32 sec, mon.a has slow ops (SLOW_OPS)'
+      reporter: mon.a
+      daemon: osd.0
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      log: remote/trial095/log/ceph-osd.0.log.gz
+      op: RemotePeeringEvent
+      stage: ConnectionPipeline::AwaitActive
+  '844948':
+    tree: crash/client/unexplained/crimson-mon-client-auth-segv
+    facts:
+      task: print
+      program: ceph
+      daemon: osd.14
+      daemon_type: osd
+      cluster: ceph
+      signal: SIGSEGV
+      function: crimson::mon::Connection::do_auth_single
+      function_name: crimson::mon::Connection::do_auth_single
+      top: crimson::mon::Connection::do_auth_single < crimson::mon::Connection::renew_rotating_keyring < crimson::mon::Client::on_session_opened < crimson::mon::Client::start
+      log: remote/trial182/log/ceph-osd.14.log.gz
+      shard: '0'
+      caller: crimson::mon::Connection::renew_rotating_keyring
+  '844959':
+    tree: crash/client/unnamed/crimson-pipeline-wrong-core
+    facts:
+      task: workunit
+      daemon: osd.0
+      daemon_type: osd
+      cluster: ceph
+      check: OSD_DOWN
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      log: remote/trial129/log/ceph-osd.0.log.gz
+      op: RemotePeeringEvent
+      stage: ConnectionPipeline::AwaitActive
+  '844965':
+    tree: hung/command/osd-activate-redeployed-osd-crashed
+    facts:
+      task: ''
+      hung_task: cephadm.shell
+      command: sudo systemctl status ceph-b38c5899-f5f1-11f1-97b6-d404e6e7d460@mon.trial160
+      daemon: osd.1
+      daemon_type: osd
+      host: trial054
+      crashes: '5'
+      osd_type: crimson
+  '844979':
+    tree: command/error/crimson-pool-ec-optimizations-unsupported
+    facts:
+      task: print
+      error: 'Error EINVAL: ec optimizations not currently supported for pool profile.'
+      command: ceph osd pool create unique_pool_0 16 16 erasure
+      status: '22'
+      host: trial033
+      osd_type: crimson
+      pool: unique_pool_0
+      profile: jerasure42profile
+      plugin: jerasure
+      technique: cauchy_good
+      refused: plugin
+  '844985':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial118/log/ceph-osd.0.log.gz
+  '844989':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial059/log/ceph-osd.0.log.gz
+  '845020':
+    tree: hung/command/crimson-pipeline-wrong-core
+    facts:
+      task: ''
+      hung_task: ceph
+      command: rbd pool init rbd
+      daemon: osd.1
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      log: remote/trial004/log/ceph-osd.1.log.gz
+      op: RemotePeeringEvent
+      stage: ConnectionPipeline::AwaitActive
+  '845028':
+    tree: command/error/crimson-pool-ec-optimizations-unsupported
+    facts:
+      task: print
+      error: 'Error EINVAL: ec optimizations not currently supported for pool profile.'
+      command: ceph osd pool create unique_pool_0 16 16 erasure
+      status: '22'
+      host: trial106
+      osd_type: crimson
+      pool: unique_pool_0
+      profile: jerasure42profile
+      plugin: jerasure
+      technique: cauchy_good
+      refused: plugin
+  '845030':
+    tree: crash/client/unexplained/crimson-pipeline-wrong-core
+    facts:
+      task: ceph
+      program: ceph
+      daemon: osd.0
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      stage: ConnectionPipeline::AwaitActive
+      log: remote/trial034/log/ceph-osd.0.log.gz
+      op: RemotePeeringEvent
+  '845034':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial026/log/ceph-osd.0.log.gz
+  '845046':
+    tree: command/error/crimson-pool-ec-optimizations-unsupported
+    facts:
+      task: print
+      error: 'Error EINVAL: ec optimizations not currently supported for pool profile.'
+      command: ceph osd pool create unique_pool_0 16 16 erasure
+      status: '22'
+      host: trial078
+      osd_type: crimson
+      pool: unique_pool_0
+      profile: shec432profile
+      plugin: shec
+      refused: plugin
+  '845072':
+    tree: timeout/slow-ops/crimson-pipeline-wrong-core
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries
+      daemon: osd.8
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      log: remote/trial033/log/ceph-osd.8.log.gz
+      op: RemotePeeringEvent
+      stage: ConnectionPipeline::AwaitActive
+  '845074':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial042/log/ceph-osd.0.log.gz
+  '845079':
+    tree: crash/client/unexplained/crimson-ec-read-reply-range-check
+    facts:
+      task: print
+      program: ceph
+      daemon: osd.7
+      daemon_type: osd
+      cluster: ceph
+      assert_function: mini_flat_map::range_check
+      function_name: mini_flat_map::range_check
+      assertion: 0 <= i_s && i_u < max_size()
+      function: ECBackend::handle_rep_read_reply
+      source: common/mini_flat_map.h
+      log: remote/trial181/log/ceph-osd.7.log.gz
+      dead_osds: osd.4 osd.6 osd.7
+      caller: ECUtil::shard_extent_map_t::insert_in_shard
+      top: mini_flat_map::range_check < ECUtil::shard_extent_map_t::insert_in_shard < crimson::osd::ECBackend::handle_rep_read_reply
+      reply_from: 7(3)
+      pg: 3.bs3
+  '845095':
+    tree: timeout/slow-ops/crimson-classic-objectstore-tool
+    facts:
+      task: rados
+      wait: The WatchDog barked due to Thrasher OSDThrasher threw except...
+      osd_type: crimson
+      daemon: osd.3
+      daemon_type: osd
+      cluster: ceph
+      tool: ceph-objectstore-tool
+      tool_op: list-pgs
+      thrasher_failure: kill_osd
+      tool_error: Failure to read OSD superblock
+  '845101':
+    tree: workunit/set-e/crimson-pool-autoscale-mode-not-off
+    facts:
+      workunit: mon/pg_autoscaler_exceed_mon_max_pg_create.sh
+      task: workunit
+      script: mon/pg_autoscaler_exceed_mon_max_pg_create.sh
+      command: ceph osd pool create bulk0 --bulk --size=3 --autoscale_mode=on
+      error: 'Error EINVAL: crimson-osd does not support changing pg_num or pgp_num, pg_autoscale_mode must be set to ''off'' (--crimson specified or osd_pool_default_crimson set)'
+      osd_type: crimson
+      pool: bulk0
+      autoscale_mode: 'on'
+  '845131':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial121/log/ceph-osd.0.log.gz
+  '845139':
+    tree: command/error/osd-device-not-listed
+    facts:
+      task: cephadm.shell
+      error: 'Error EINVAL: invalid command'
+      command: cephadm --image quay.ceph.io/ceph-ci/ceph:34495c42eef07928c7a2d3e0423d80556c5fb42e shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
+      status: '22'
+      host: trial026
+      osd: osd.1
+      osd_type: crimson
+  '845149':
+    tree: crash/client/unexplained/crimson-ec-read-past-object-end
+    facts:
+      task: print
+      program: ceph
+      daemon: osd.2
+      daemon_type: osd
+      cluster: ceph
+      assert_function: interval_map::insert
+      function_name: interval_map::insert
+      assertion: len == s.length(v)
+      source: common/interval_map.h
+      log: remote/trial061/log/ceph-osd.2.log.gz
+      object: 3:f7016fec:::trial07930449-13:head
+      short_shards: 0 1
+      top: interval_map::insert < ECCommon::ReadPipeline::complete_read_op < crimson::osd::ECBackend::handle_rep_read_reply
+      dead_osds: osd.2 osd.10 osd.13
+      pg: 3.fs0
+      caller: ECCommon::ReadPipeline::complete_read_op
+  '845163':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial156/log/ceph-osd.0.log.gz
+  '845165':
+    tree: infra/other/teuthology-host-no-space
+    facts:
+      task: kernel
+      error: teuthology-host-no-space
+      directory: /tmp
+      writer: remote.get_file
+  '845172':
+    tree: timeout/unexplained/crimson-osd-boot-not-resent
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      daemon: osd.7
+      daemon_type: osd
+      cluster: ceph
+      log: remote/trial145/log/ceph-osd.7.log.gz
+  '845199':
+    tree: workunit/set-e/crimson-pool-ec-optimizations-unsupported
+    facts:
+      workunit: rados/test_rados_tool.sh
+      task: workunit
+      script: rados/test_rados_tool.sh
+      command: /usr/bin/ceph osd pool create trs_pool_ec 100 100 erasure
+      error: 'Error EINVAL: stripe_unit must be divisible by 4096 to enable ec optimizations'
+      osd_type: crimson
+      pool: trs_pool_ec
+      profile: myprofile
+      refused: stripe_unit
+      stripe_unit: 2K
+  '845201':
+    tree: crash/signal/no-backtrace/crimson-ec-sub-read-garbage-extents
+    facts:
+      task: print
+      signal: a core dump
+      frames: ''
+      daemon: osd.13
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      function: ECBackend::handle_rep_read_op
+      read_function: ECBackend::maybe_chunked_read
+      log: remote/trial097/log/ceph-osd.13.log.gz
+      shard: '2'
+  '845209':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial082/log/ceph-osd.0.log.gz
+  '845228':
+    tree: command/timed-out/crimson-pipeline-wrong-core
+    facts:
+      task: ceph
+      command: ceph status
+      status: '124'
+      host: trial002
+      daemon: osd.6
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      stage: ConnectionPipeline::AwaitActive
+      log: remote/trial012/log/ceph-osd.6.log.gz
+      op: RemotePeeringEvent
+  '845232':
+    tree: workunit/gtest
+    facts:
+      workunit: rbd/test_librbd.sh
+      task: parallel
+      test: TestMigration.StressLive
+      script: rbd/test_librbd.sh
+  '845234':
+    tree: command/error/osd-device-not-listed
+    facts:
+      task: cephadm.shell
+      error: 'Error EINVAL: invalid command'
+      command: cephadm --image quay.ceph.io/ceph-ci/ceph:34495c42eef07928c7a2d3e0423d80556c5fb42e shell -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
+      status: '22'
+      host: trial007
+      osd: osd.1
+      osd_type: crimson
+  '845238':
+    tree: hung/command/crimson-copy-from-not-supported
+    facts:
+      task: ''
+      hung_task: print
+      command: ceph osd dump
+      daemon: osd.11
+      daemon_type: osd
+      op: copy-from
+      log: remote/trial195/log/ceph-osd.11.log.gz
+      exception: std::runtime_error (op 'copy-from' not supported)
+      in_flight: '16'
+  '845254':
+    tree: crash/signal/no-backtrace/crimson-ec-sub-write-out-of-order
+    facts:
+      task: full_sequential
+      signal: SIGABRT
+      frames: ''
+      daemon: osd.9
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      cluster: ceph
+      assert_function: PeeringState::add_log_entry
+      function: PeeringState::add_log_entry
+      function_name: PeeringState::add_log_entry
+      assertion: e.version > info.last_update
+      source: osd/PeeringState.cc
+      sub_write_order: newer-first
+      primary: osd.10
+      pg_shard: 1.5s1
+      log: remote/trial063/log/ceph-osd.9.log.gz
+      shard: '2'
+  '845256':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial120/log/ceph-osd.0.log.gz
+  '845268':
+    tree: hung/command/crimson-copy-from-not-supported
+    facts:
+      task: ''
+      hung_task: rados
+      command: ceph_test_rados --no-omap --balance-reads --min-split-size 65536 --max-ops 400000 --objects
+      daemon: osd.13
+      daemon_type: osd
+      op: copy-from
+      log: remote/trial083/log/ceph-osd.13.log.gz
+      exception: std::runtime_error (op 'copy-from' not supported)
+      in_flight: '64'
+  '845275':
+    tree: command/error/crimson-pool-ec-optimizations-unsupported
+    facts:
+      task: print
+      error: 'Error EINVAL: ec optimizations not currently supported for pool profile.'
+      command: ceph osd pool create unique_pool_0 16 16 erasure
+      status: '22'
+      host: trial043
+      osd_type: crimson
+      pool: unique_pool_0
+      profile: lrc423profile
+      plugin: lrc
+      refused: plugin
+  '845281':
+    tree: test/unittest/crimson-mon-hunt-stuck-on-down-mon
+    facts:
+      task: cephfs_test_runner
+      test: tasks.stretch_mode_disable_enable.TestStretchMode.test_disable_stretch_mode
+      error: 'Exception: timed out waiting for admin_socket to appear after osd.1 restart'
+      daemon: osd.1
+      mon_addr: v2:10.20.193.13:3301
+  '845295':
+    tree: workunit/standalone
+    facts:
+      workunit: mon/osd-pool-create.sh
+      task: workunit
+      test: TEST_osd_pool_create_migrate_from
+      check: osd-pool-create.sh:512
+      script: mon/osd-pool-create.sh
+  '845299':
+    tree: crash/signal/no-backtrace/crimson-ec-read-reply-range-check
+    facts:
+      task: print
+      signal: a core dump
+      frames: ''
+      daemon: osd.9
+      daemon_type: osd
+      host: ''
+      core: ceph-osd
+      cluster: ceph
+      assert_function: mini_flat_map::range_check
+      assertion: 0 <= i_s && i_u < max_size()
+      function: ECBackend::handle_rep_read_reply
+      source: common/mini_flat_map.h
+      log: remote/trial023/log/ceph-osd.9.log.gz
+      caller: ECUtil::shard_extent_map_t::insert_in_shard
+      reply_from: 9(4)
+      pg: 3.cs4
+  '845314':
+    tree: command/unexplained/crimson-osd-under-valgrind
+    facts:
+      task: ceph
+      command: cd /home/ubuntu/cephtest && env OPENSSL_ia32cap=~0x1000000000000000 valgrind --trace-children=no --child-silent-after-fork=yes
+      status: '1'
+      host: trial002
+      osd_type: crimson
+      daemon: osd.0
+      daemon_type: osd
+      signal: SIGABRT
+      validater: valgrind
+      log: remote/trial002/log/valgrind/osd.0.log.gz
+  '845316':
+    tree: workunit/unexplained/crimson-pool-created-autoscale-off
+    facts:
+      workunit: mon/test_noautoscale_flag.sh
+      task: workunit
+      script: mon/test_noautoscale_flag.sh
+      pool: pool_b
+      osd_type: crimson
+  '845324':
+    tree: command/timed-out/crimson-pipeline-wrong-core
+    facts:
+      task: ceph
+      command: ceph status
+      status: '124'
+      host: trial016
+      daemon: osd.6
+      daemon_type: osd
+      cluster: ceph
+      assert_function: PipelineHandle::enter_maybe_sync
+      assertion: stage.core == seastar::this_shard_id()
+      source: crimson/common/operation.h
+      stage: ConnectionPipeline::AwaitActive
+      log: remote/trial068/log/ceph-osd.6.log.gz
+      op: RemotePeeringEvent
+  '845346':
+    tree: timeout/unexplained/crimson-msgr-v1-only
+    facts:
+      task: ceph
+      wait: MaxWhileTries
+      mon_addrs: v1-only
+      osd_type: crimson
+      daemon: osd.0
+      log: remote/trial087/log/ceph-osd.0.log.gz

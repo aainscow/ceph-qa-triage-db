@@ -1,0 +1,19 @@
+run: skanta-2026-10-17_23:46:38-rados-wip-bharath17-testing-20261016.230103-main-distro-default-trial
+jobs:
+  '650981':
+    problem: '79445'
+    by: qa_triage (bob-analyst)
+    why: 'No record placed this job, and the judge (bob) said new : The osd-recovery-incomplete test failed with an AssertionError at ''assert not manager.is_recovered()''. This test expects OSD recovery to remain incomplete (OSDs are marked out and recovery delay is set), but recovery completed unexpectedly. The assertion fires around line 7979 of teuthology.log after OSDs 0 and 1 were marked out (line 2542) and recovery delay was injected (line 2526). The developer should examine what allowed recovery to complete despite the injected delay, starting from teuthology.log lines 7971–7981.. The tree could not explain it by itself: it stopped at "other". Teach it to explain failures like this one without a judge: add a learned node at "other", or change the learned file that has one there, so that the tree explains this job conclusively. If a tracker issue describes this failure, add a record for it as well. Searching the tracker for "osd-recovery-incomplete assert is_recovered", "osd recovery
+      incomplete AssertionError recovered", "osd_recovery_delay_start recovery completes unexpectedly" found: #79445 Bug #79445 (New): rados/singleton/{all/osd-recovery-incomplete: PGs unexpectedly recover during induced state of recovery; #51847 Bug #51847 (New): A PG in "incomplete" state may end up in a backfill loop..'
+    summary: 'osd-recovery-incomplete test hit AssertionError at ''assert not manager.is_recovered()''; added node at ''other'' and record for tracker #79445'
+    status: fail
+    description: rados/singleton/{all/osd-recovery-incomplete mon_election/classic msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{stupid} base mem$/{low} onode-segment$/{1M} write$/{random/{compr$/{no$/{no}} random}}}} rados supported-random-distro/{centos_9.stream}}
+    reason: ''
+  '650895':
+    problem: '78210'
+    by: qa_triage (claude:opus+files)
+    why: 'No record placed this job, and the tree explained it conclusively, so the tool calls it new: Messenger/MessengerTest.ReconnectRaceTest/0 failed its own check at test_msgr.cc:876 at 01:06:36 (srv_interceptor->count_step(c2s_accepter, Interceptor::STEP::SEND_RECONNECT_OK)), returned before shutting its messengers down, and ~AsyncMessenger then aborted on ceph_assert(!did_bind). Nobody has looked for its cause. Find it, beyond the symptom where the tree stopped: read the logs around the failure, the daemons'' logs and the source. Search the tracker: if an issue describes this failure, add a record for it. If none does, leave "problem" null, and say in the summary what failed and why, for a person to file. If the explanation stops at a symptom, teach the tree the cause, with a node at "crash/client/unexplained/gtest-failure-did-bind": it is asked after the tree''s answer, and answers done with the cause, or unknown to leave the explanation as it is.'
+    summary: 'ceph_test_msgr ReconnectRaceTest failed its deterministic ASSERT_EQ on SEND_RECONNECT_OK count (test_msgr.cc:876) on a nondeterministic reconnect race, then aborted on ceph_assert(!did_bind) in cleanup: the known flaky test of tracker 78210, not new.'
+    status: fail
+    description: rados/singleton-nomsgr/{all/msgr mon_election/classic rados rados_op_timeout supported-random-distro/{rocky_10}}
+    reason: 'Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c ceph_test_msgr'''

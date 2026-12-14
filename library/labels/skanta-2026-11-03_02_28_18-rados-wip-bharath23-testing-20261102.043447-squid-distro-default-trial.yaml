@@ -1,0 +1,10 @@
+run: skanta-2026-11-03_02:28:18-rados-wip-bharath23-testing-20261102.043447-squid-distro-default-trial
+jobs:
+  '706406':
+    problem: '68518'
+    by: a reviewer
+    why: 'I think that it is instead this issue: https://tracker.ceph.com/issues/68518 - TierFlushOp::_finish(TestOp::CallbackInfo*) - got unexpected ENOENT'
+    summary: 'ceph_test_rados aborted in TierFlushOp::_finish on unexpected ENOENT (Tracker #68518)'
+    status: fail
+    description: rados/thrash/{0-size-min-size-overrides/2-size-2-min-size 1-pg-log-overrides/normal_pg_log 2-recovery-overrides/{more-async-partial-recovery} 3-scrub-overrides/{max-simultaneous-scrubs-3} backoff/peering_and_degraded ceph clusters/{fixed-2 openstack} crc-failures/bad_map_crc_failure d-balancer/on mon_election/classic msgr-failures/osd-delay msgr/async objectstore/bluestore-comp-lz4 rados supported-random-distro$/{ubuntu_latest} thrashers/default thrashosds-health workloads/dedup-io-snaps}
+    reason: 'Command crashed: ''CEPH_CLIENT_ID=0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage ceph_test_rados --set_chunk --enable_dedup --low_tier_pool low_tier --dedup_chunk_size 131072 --dedup_chunk_algo fastcdc --max-ops 1500 --objects 50 --max-in-flight 16 --size 4000000 --min-stride-size 400000 --max-stride-size 800000 --max-seconds 0 --op read 100 --op write 25 --op delete 10 --op snap_create 10 --op snap_remove 10 --op rollback 10 --op set_chunk 30 --op tier_promote 10 --op tier_evict 10 --op tier_flush 5 --op write_excl 25 --pool unique_pool_0'''

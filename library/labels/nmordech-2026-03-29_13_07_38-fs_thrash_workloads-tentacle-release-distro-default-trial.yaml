@@ -1,0 +1,10 @@
+run: nmordech-2026-03-29_13:07:38-fs:thrash:workloads-tentacle-release-distro-default-trial
+jobs:
+  '124388':
+    problem: '75738'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 75738, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are yuriw-2026-03-23_14:35:00-fs-wip-rocky10-branch-of-the-day-2026-03-22-1774160434-tentacle-distro-default-trial/117815.'
+    summary: 'mon.c segfaulted in vtable for rocksdb::WriteBatch while being shut down: tracker 75738 (ceph-mon segfault during shutdown), not a new problem.'
+    status: fail
+    description: fs:thrash:workloads/{begin/{0-install 1-ceph 2-logrotate 3-kernel} clusters/1a5s-mds-1c-client conf/{client mds mgr mon osd} distro/{centos_latest} mount/fuse msgr-failures/osd-mds-delay objectstore-ec/bluestore-comp-ec-root overrides/{client-shutdown frag ignorelist_health ignorelist_wrongly_marked_down pg_health prefetch_entire_dirfrags/yes prefetch_oft_dirfrags/yes races session_timeout thrashosds-health} ranks/3 tasks/{1-thrash/mds 2-workunit/suites/ffsb}}
+    reason: error during thrashing

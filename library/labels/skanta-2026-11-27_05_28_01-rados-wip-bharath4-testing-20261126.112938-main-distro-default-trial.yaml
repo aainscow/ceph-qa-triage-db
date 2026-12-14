@@ -1,0 +1,18 @@
+run: skanta-2026-11-27_05:28:01-rados-wip-bharath4-testing-20261126.112938-main-distro-default-trial
+jobs:
+  '799391':
+    problem: '83961'
+    by: a reviewer
+    why: This issue is now tracked in 83961. The old issue is closed.
+    summary: 'Same failure the tool found (install of the v20.2.0 upgrade start point on Rocky 10, which shaman never built), but its issue 83013 is closed and re-filed as 83961: new jobs now go to 83961, which lists 83013 under `also`.'
+    status: fail
+    description: rados/upgrade/cephx/release-X/{conf ignore_health ms_bind/v2 rocky_10 roles tasks/{00-from/v20.2.0 01-debug 02-workload/radosbench 03-upgrade 04-allow-aes256k 05-service-auth-keys 06-insecure-create 07-client-auth-keys/admin 08-allowed-ciphers/insecure 09-cephx-service-upgrade 10-wipe-service-keys/yes 11-daemon-restart/no 12-workload-after-rotate/radosbench 13-healthy}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=rocky%2F10%2Fx86_64&sha1=69f84cc2651aa259a15bc192ddaabd3baba07489
+  '799689':
+    problem: '83839'
+    by: the QA reviewers, via qa_triage (claude+files)
+    why: 'No record''s log checks placed this job, but the judge (bob) said duplicate 83839: OSD revive failed in systemd (''Failed to spawn executor: Device or resource busy''); watchdog killed cluster; hung (83839). If the judge is right, change the records so that the checks place it.'
+    summary: Same failure as TR 83839 — reviving osd.1 failed because systemd could not spawn its unit ("Device or resource busy"), the watchdog killed the cluster and the job hung — but it reached hung/command instead of the record's timeout path, so no record was tried.
+    status: dead
+    description: rados/thrash-old-clients/{0-size-min-size-overrides/3-size-2-min-size 1-install/umbrella backoff/peering ceph clusters/{three-plus-one} d-balancer/crush-compat mon_election/classic msgr-failures/fastclose rados rocky_10 thrashers/pggrow thrashosds-health workloads/radosbench}
+    reason: hit max job timeout

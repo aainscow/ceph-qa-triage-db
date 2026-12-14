@@ -1,0 +1,28 @@
+jobs:
+  cluster-log/health | WRN PG_NOT_DEEP_SCRUBBED:
+    '71786':
+    - '211852'
+  'command/timed-out | ceph pg dump: timed out':
+    '71786':
+    - '211851'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76524':
+    - '211943'
+  workunit/gtest | rbd/test_librbd.sh TestMigration.Stress:
+    '76618':
+    - '211911'
+normalisation: 1
+run: jjperez-2026-05-14_14:24:14-crimson-rados-wip-perezjos-crimson-only-13-05-2026-PR68796-distro-debug-trial
+signatures:
+  cluster-log/health | WRN PG_NOT_DEEP_SCRUBBED:
+    '71786': 1
+  'command/timed-out | ceph pg dump: timed out':
+    '71786': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '76524': 1
+  workunit/gtest | rbd/test_librbd.sh TestMigration.Stress:
+    '76618': 1
+titles:
+  '71786': ' Assertion `interrupt_cond.get() == ic.get()'' failed'
+  '76524': 'AddressSanitizer: heap-buffer-overflow in write.part.0 (seastar::logger)'
+  '76618': TestMigration.Stress rbd/test_librbd.sh failed

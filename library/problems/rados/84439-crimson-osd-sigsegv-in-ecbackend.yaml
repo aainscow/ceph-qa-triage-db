@@ -1,0 +1,43 @@
+id: "84439"
+tracker: https://tracker.ceph.com/issues/84439
+title: "crimson/osd: SIGSEGV in ECBackend::handle_rep_read_op(): an EC sub-read with two or more extents for one object walks a freed copy of its extent list"
+kind: product
+tree: crash/signal/no-backtrace/crimson-ec-sub-read-garbage-extents
+facts:
+  function: '^ECBackend::handle_rep_read_op$'
+notes: |
+  On an EC pool with allow_ec_optimizations, a crimson OSD faults with SIGSEGV in
+  ECBackend::handle_rep_read_op (src/crimson/osd/ec_backend.cc) when one sub-read (ECSubRead)
+  asks for two or more extents of the same object, such as the RMW pre-read of the head and
+  the tail of a partial-stripe overwrite. The outer interruptor::do_for_each takes each
+  op.to_read entry by value, and the inner one walks the extent list inside that copy. The
+  copy is destroyed as soon as the first extent's store read suspends, which always happens
+  for BlueStore under AlienStore. When the read completes, the loop follows freed list nodes.
+  The OSD's debug log shows this. After the first extent ('maybe_chunked_read: tid=T
+  hoid=H off=65536 size=16384'), maybe_chunked_read is called with garbage extents whose
+  offsets are seastar heap addresses ('off=105690558929680 size=0 flags=32', that is
+  0x602000389b10), and handle_rep_read_op logs 'requested=105690558926896 len=0'. The
+  extent after the first one is never read. Then, on the same shard and within about 1,500
+  lines, 'Aborting Got SIGSEGV on shard N - Stopping all shards'. The backtrace printed
+  after the fault is mis-symbolized, because only dynamic symbols are available: it names
+  ECBackend::objects_read_and_reconstruct and Heartbeat::Peer::do_send_heartbeat on rocky 10,
+  and ECBackend::_read on Ubuntu 26.04. Do not match on it.
+  A crimson OSD writes its crash only to its own log, so teuthology.log shows only the
+  watchdog's reports and the core files. The tree follows the core that teuthology names to
+  crash/signal/no-backtrace. That node's crimson-ec-sub-read-garbage-extents branch reads the
+  same OSD's own log for its SIGSEGV, timed before the job failed, and for the first garbage
+  maybe_chunked_read before it on the same shard (an offset of 10^12 or more with size 0;
+  no object in a test is that large).
+  In job 845201 (rados/thrash-erasure-code, isa k=6 m=3, 16 crimson OSDs on BlueStore,
+  rados-pool-snaps-overwrites, balance_reads off), osd.13, the primary of PG 3.b, faulted
+  first at 08:06:08,605 on a local sub-read of trial18030525-30 for (65536, 16384) and
+  (159744, 4096). osd.0 faulted on the same tid's remote shard, and osd.12, 8, 1 and 5 on
+  other sub-reads, all within 30 ms; the tracker counts 9 OSDs. The watchdog reported them
+  failed and barked at 08:11:22. osd.4 and osd.9, which did not crash, have no garbage reads.
+  Not 74203: no OSD log has the enter_maybe_sync stage.core assert. Not 78199: that is the
+  ISA plugin's init SIGSEGV in rados_api_tests on seastore. Not 83909: that is a SIGSEGV in
+  ECExtentCache::Object::invalidate, fixed by PR 74680.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845201
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845201, as Claude Code for aainscow, as the reviewer said"

@@ -1,0 +1,64 @@
+jobs:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Connecting to cfhcable.dl.sourceforge.net (cfhcable.dl.sourceforge.net)|<ip>|:#... failed: Connection timed out.'
+  : '76927':
+    - '423173'
+    - '423413'
+    - '423431'
+  ? 'command/error | rm -rf clone.client.# && git clone https://github.com/ceph/ceph.git clone.client.#: error: RPC failed; HTTP # curl # The requested URL returned error: #'
+  : '76469':
+    - '423303'
+    - '423420'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '423228'
+    - '423343'
+    '78739':
+    - '423402'
+  ? 'crash/signal/no-backtrace/fixed-kv-btree-key-mismatch | osd core, no crash logged | no backtrace | osd seastore fixed_kv_btree make_partial_iter: key == ret.get_key()'
+  : '77022':
+    - '423414'
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt-venv/bin/python /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '79015':
+    - '423222'
+    - '423359'
+    - '423441'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '423236'
+    - '423373'
+  timeout/unexplained | MaxWhileTries:
+    '79016':
+    - '423250'
+  timeout/unexplained | wait_for_recovery:
+    '74086':
+    - '423190'
+normalisation: 1
+run: jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial
+signatures:
+  ? 'command/error | mkdir collectl && cd collectl && wget https://sourceforge.net/projects/collectl/files/collectl/collectl-<pg>.#/collectl-<pg>.#.src.tar.gz/download: Connecting to cfhcable.dl.sourceforge.net (cfhcable.dl.sourceforge.net)|<ip>|:#... failed: Connection timed out.'
+  : '76927': 3
+  ? 'command/error | rm -rf clone.client.# && git clone https://github.com/ceph/ceph.git clone.client.#: error: RPC failed; HTTP # curl # The requested URL returned error: #'
+  : '76469': 2
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 2
+    '78739': 1
+  ? 'crash/signal/no-backtrace/fixed-kv-btree-key-mismatch | osd core, no crash logged | no backtrace | osd seastore fixed_kv_btree make_partial_iter: key == ret.get_key()'
+  : '77022': 1
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt-venv/bin/python /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '79015': 3
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 2
+  timeout/unexplained | MaxWhileTries:
+    '79016': 1
+  timeout/unexplained | wait_for_recovery:
+    '74086': 1
+titles:
+  '74086': The pg is not in active+clean state due to peering is not finished
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '76927': 'qa/tasks/cbt: collectl tarball should be hosted on downloads.ceph.com'
+  '77022': Crimson seastore OSD abort in the LBA mapping btree
+  '78739': 'SeaStore: inconsistent segment state between BlockSegmentManager and SegmentCleaner'
+  '79015': 'tasks.cbt:benchmark: radosbench timeout waiting for pdsh to complete'
+  '79016': 'umbrella: radosbench_omap_write timeout'

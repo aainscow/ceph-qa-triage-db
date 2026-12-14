@@ -1,0 +1,10 @@
+run: skanta-2026-11-26_03:45:45-rados-wip-bharath21-testing-20261126.005219-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '793453':
+    tree: cluster-log/message/fastec-read-enoent/redundant-read-after-delete
+    facts:
+      task: ''
+      level: ERR
+      message: Error -2 reading object 33:1a7ece23:TestSDKCoverageReplay%2fFastEC_1795671593201466112::myobject:head
+      reporter: osd.4

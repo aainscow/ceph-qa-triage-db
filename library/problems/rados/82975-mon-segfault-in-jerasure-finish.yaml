@@ -1,0 +1,36 @@
+id: "82975"
+tracker: https://tracker.ceph.com/issues/82975
+title: "mon: segfault in jerasure_finish() destructor (gf_free/tcmalloc) at process exit"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/73726
+    branch: main
+tree: crash/signal/backtrace
+facts:
+  signal: '^Segmentation fault$'
+  frames: 'jerasure_finish'
+confirm:
+  - file: teuthology.log
+    pattern: 'stderr:\*\*\* Caught signal \(Segmentation fault\)'
+  - file: teuthology.log
+    pattern: 'stderr:\s+\d+: \(jerasure_finish\(\)\+0x'
+notes: |
+  With WITH_SYSTEM_JERASURE=ON (the Ubuntu/debian build) the jerasure and shec
+  plugins, and their legacy flavors, link the same shared libJerasure and share the
+  table of default Galois fields in galois.c. Each plugin's jerasure_finish()
+  destructor frees those fields at exit but does not clear the table, so the second
+  plugin frees them again. A daemon that loaded both plugins (a mon, or an OSD with
+  a shec profile in the cluster) corrupts its heap while it exits, and tcmalloc
+  segfaults under gf_free(): the crash handler's backtrace is
+  tcmalloc::ThreadCache::ReleaseToCentralCache < Scavenge < gf_free <
+  jerasure_finish, then the dynamic loader's and libc's exit frames. The daemon is
+  not misbehaving: it was being stopped (teuthology's SIGTERM, here sent by the
+  daemon watchdog after the thrasher failed), so the segfault comes after whatever
+  failed the job and teuthology only flags the core. In 738212 the cause of the
+  job's own failure was the thrasher's test_pool_min_size (PGs down, see 76298),
+  and the mon.c core was this bug. PR 73726 (open) frees the fields only when the
+  vendored jerasure is linked into the plugin. The fix is not merged yet.
+examples:
+  - vallariag-2026-11-10_02:48:48-rados-wip-vallari-testing-20261105.122008-main-distro-default-trial/738212
+learned:
+- "2026-11-18 bob-analyst, from vallariag-2026-11-10_02:48:48-rados-wip-vallari-testing-20261105.122008-main-distro-default-trial/738212, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

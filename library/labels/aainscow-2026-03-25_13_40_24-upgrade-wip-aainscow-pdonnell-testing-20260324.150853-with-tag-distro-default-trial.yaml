@@ -1,0 +1,19 @@
+run: aainscow-2026-03-25_13:40:24-upgrade-wip-aainscow-pdonnell-testing-20260324.150853-with-tag-distro-default-trial
+jobs:
+  '121504':
+    problem: '75570'
+    by: Claude Code for aainscow, as the reviewer
+    why: thrashosds could not revive osd.4 (Ignoring exception while sending signal, 1 failed cephadm daemon, 1 osds down) and waited for all up until the max job timeout; no --objectstore error, and 75731's developer wrote that this job did not have that issue
+    summary: duplicate 75570 (explain -> prefilter -> confirm -> fix-check)
+    confirmed: false
+    status: dead
+    description: upgrade/squid-x/stress-split/{0-distro/centos_9.stream 0-roles 1-start 2-first-half-tasks/radosbench 3-stress-tasks/{radosbench rbd-cls rbd-import-export rbd_api readwrite snaps-few-objects} 4-second-half-tasks/radosbench mon_election/connectivity overrides/ignorelist_health}
+    reason: hit max job timeout
+  '121502':
+    problem: '75730'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 75730, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: The upgrade job's tentacle install tried to install ceph-osd-classic, which tentacle repos don't have, because the tentacle.yaml added by PR 66524 lacked the exclusion (tracker 75730).
+    status: fail
+    description: upgrade/cephfs/mds_upgrade_sequence/{bluestore-bitmap centos_9.stream conf/{client mds mgr mon osd} fail_fs/no kernel overrides/{ignorelist_health ignorelist_upgrade ignorelist_wrongly_marked_down pg-warn pg_health syntax} roles tasks/{0-from/tentacle 1-volume/{0-create 1-ranks/1 2-allow_standby_replay/no 3-inline/no 4-verify} 2-client/fuse 3-upgrade-mgr-staggered 4-config-upgrade/{fail_fs} 5-upgrade-with-workload 6-verify}}
+    reason: 'Command failed on trial179 with status 1: ''sudo yum -y install ceph-osd-classic'''

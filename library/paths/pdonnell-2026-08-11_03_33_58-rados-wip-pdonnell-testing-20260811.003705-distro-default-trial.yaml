@@ -1,0 +1,12 @@
+run: pdonnell-2026-08-11_03:33:58-rados-wip-pdonnell-testing-20260811.003705-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '454662':
+    tree: workunit/gtest/omap-test-not-filtered
+    facts:
+      workunit: rados/test.sh
+      task: workunit
+      test: OmapTest.NoOmapRecoveryZeroSized/Replicated,
+      script: rados/test.sh
+      injection: thrashosds
+      check: wait_for_upmap

@@ -1,0 +1,49 @@
+id: "84450"
+tracker: https://tracker.ceph.com/issues/84450
+title: "crimson/osd: EC fast_read client reads abort with ECCommon.cc:832 ceph_assert(r == 0) in ClientReadCompleter::finish_single_request: handle_rep_read_reply marks every shard as read on the first reply"
+kind: product
+tree: crash/client/unnamed/crimson-ec-fast-read-completed-early
+facts:
+  assert_function: '^ClientReadCompleter::finish_single_request$'
+  read_mode: '^fast_read$'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: "ECCommon\\.cc:\\d+ : In function '[^']*ClientReadCompleter::finish_single_request\\(.*', ceph_assert\\(r == 0\\)"
+notes: |
+  With fast_read on an EC pool (the read plan logs do_redundant_reads: 1; here from
+  thrashers/fastread's 'osd pool default ec fast read: true'), a crimson OSD sends sub-reads
+  to every shard and completes the client read as soon as it can decode. But
+  crimson::osd::ECBackend::handle_rep_read_reply (src/crimson/osd/ec_backend.cc) loops over
+  all of the request's shard_reads on every reply and adds each to processed_read_requests,
+  so after the first (usually the primary's local) reply minimum_to_decode sees every shard
+  as read, and the op completes with one shard's buffers. The decode then fails and
+  ClientReadCompleter::finish_single_request (src/osd/ECCommon.cc) aborts on
+  ceph_assert(r == 0). Classic ECBackend::handle_sub_read_reply records only the replying
+  shard. Without fast_read the completion waits for every sub-read, so the bug shows only
+  with fast_read.
+  The OSD's own log shows it: get_min_avail_to_read_shards ... do_redundant_reads: 1 for the
+  PG, then 'finish_single_request completing hoid=...' whose buffers_read maps hold one
+  shard while processed_read_requests lists all k+m, then the assert and 'Aborting Got
+  SIGABRT'. Every primary that serves a client read aborts this way on the workload's first
+  reads, within milliseconds of the others: in job 844893 (legacy isa k=6 m=3, 12 OSDs)
+  osd.6, 10, 5, 4, 9 and 11 aborted between 05:33:44.318 and .368, 10 s after the pool was
+  created.
+  teuthology.log does not show the crash, as a crimson OSD writes it only to its own log.
+  The daemon watchdog reports the OSDs failed; the OSDThrasher, which still counts them as
+  live, picks one for inject_pause and times out on its admin socket ('timed out waiting for
+  admin_socket to appear after osd.N restart'), and the watchdog barks. That timeout is a
+  symptom. Where teuthology found the cores but could not read them (No space left on
+  device), so that no core names ceph-osd, the tree reaches crash/client/unnamed. The node
+  there reads the own logs of the OSDs in the watchdog's first report for this assert, the
+  completion line just before it that counts unread shards as processed, and the same PG's
+  fast-read plan, and answers crimson-ec-fast-read-completed-early only if the abort came
+  before the report.
+  Not 84449: there Fast EC (allow_ec_optimizations) reads are rounded past the object's end.
+  Its degraded variant reaches the same ECCommon.cc assert, but with do_redundant_reads: 0,
+  and with buffers_read and processed_read_requests holding the same shard. Not 74203: no
+  OSD here has the enter_maybe_sync wrong-core assert. In 844680 an OSD hit this assert only
+  after other OSDs had died on 74203's assert, so that job stays in 74203.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844893
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844893, as Claude Code for aainscow, as the reviewer said"

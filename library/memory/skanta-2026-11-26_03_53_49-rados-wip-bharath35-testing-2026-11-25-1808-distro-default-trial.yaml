@@ -1,0 +1,100 @@
+jobs:
+  'cluster-log/message | WRN mon [WRN] CEPHADM_AGENT_DOWN: # Cephadm Agent(s) are not reporting. Hosts may be offline':
+    '83505':
+    - '793760'
+    - '793953'
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log --debug-bluestore #" ceph_test_objectstore --gtest_filter=BlueStore/\\*:ObjectStore/\\*/#:-BlueStore/SyntheticMatrix\\* --gtest_catch_exceptions=# --bluestore_write_v#=true\'''''
+  : '82976':
+    - '793870'
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log --debug-bluestore #" ceph_test_objectstore --gtest_filter=BlueStore/\\*:ObjectStore/\\*/#:-BlueStore/SyntheticMatrix\\* --gtest_catch_exceptions=#\'''''
+  : '82976':
+    - '793909'
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log" ceph_test_objectstore --gtest_filter=*/# --gtest_catch_exceptions=#\'''''
+  : '82976':
+    - '794017'
+  infra/build | build:
+    '83013':
+    - '793654'
+    - '793675'
+    - '793773'
+    - '793832'
+    - '793918'
+  'other/cbt-cpu-cycles-not-supported | cbt_performance read_total_cpu_cycles: int() of perf <not supported> cpu-cycles':
+    '83503':
+    - '793690'
+    - '793718'
+    - '793744'
+    - '793770'
+    - '793796'
+    - '793876'
+    - '794031'
+  'test/unittest | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_get: AssertionError: # != #':
+    '70669':
+    - '793674'
+    - '793868'
+  ? 'valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed | valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate | valgrind Leak_StillReachable rocksdb CompactThread BGItem | valgrind Leak_StillReachable rocksdb thread pool queue unsuppressed'
+  : '83417':
+    - '793739'
+    - '793931'
+  ? 'workunit/set-e | rados/test_dedup_tool.sh: /usr/bin/ceph osd pool delete dedup_chunk_pool dedup_chunk_pool --yes-i-really-really-mean-it; die There is no expected chunk object; echo There is no expected chunk object'
+  : '83361':
+    - '794015'
+  ? 'workunit/set-e/librados-build-libstdcxx-symbols-missing | rados/test_librados_build.sh: make all-system: collect#: error: ld returned # exit status | test_librados_build.sh: librados.so undefined reference to GLIBCXX/CXXABI symbols'
+  : '83506':
+    - '793964'
+  ? 'workunit/set-e/test-repos-add-repo-shaman-http-error | cephadm/test_repos.sh: tmp.*/tmp.* -v add-repo --dev main: Traceback (most recent call last): | test_repos.sh: shaman.ceph.com HTTP error'
+  : '58224':
+    - '793671'
+  workunit/standalone | mon/mon-bind.sh TEST_mon_client_connect:
+    '80756':
+    - '793922'
+  ? 'workunit/standalone/mclock-overrides-sleep | osd/osd-recovery-space.sh TEST_recovery_test_simple | osd-recovery-space.sh TEST_recovery_test_simple: mClock overrides osd_recovery_sleep'
+  : '80024':
+    - '793990'
+  ? 'workunit/unexplained/cephadm-module-resource-tracker-broken-pipe | mgr/test_mgr_module_loading_time.sh | test_mgr_module_loading_time.sh: cephadm mgr module fails to load (BrokenPipeError in multiprocessing resource_tracker)'
+  : '83607':
+    - '793957'
+normalisation: 1
+run: skanta-2026-11-26_03:53:49-rados-wip-bharath35-testing-2026-11-25-1808-distro-default-trial
+signatures:
+  'cluster-log/message | WRN mon [WRN] CEPHADM_AGENT_DOWN: # Cephadm Agent(s) are not reporting. Hosts may be offline':
+    '83505': 2
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log --debug-bluestore #" ceph_test_objectstore --gtest_filter=BlueStore/\\*:ObjectStore/\\*/#:-BlueStore/SyntheticMatrix\\* --gtest_catch_exceptions=# --bluestore_write_v#=true\'''''
+  : '82976': 1
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log --debug-bluestore #" ceph_test_objectstore --gtest_filter=BlueStore/\\*:ObjectStore/\\*/#:-BlueStore/SyntheticMatrix\\* --gtest_catch_exceptions=#\'''''
+  : '82976': 1
+  ? 'crash/client/unnamed | Command crashed: ''sudo TESTDIR=/home/ubuntu/cephtest bash -c \''mkdir $TESTDIR/archive/ostest && cd $TESTDIR/archive/ostest && ulimit -Sn # && CEPH_ARGS="--no-log-to-stderr --log-file $TESTDIR/archive/ceph_test_objectstore.log" ceph_test_objectstore --gtest_filter=*/# --gtest_catch_exceptions=#\'''''
+  : '82976': 1
+  infra/build | build:
+    '83013': 5
+  'other/cbt-cpu-cycles-not-supported | cbt_performance read_total_cpu_cycles: int() of perf <not supported> cpu-cycles':
+    '83503': 7
+  'test/unittest | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_get: AssertionError: # != #':
+    '70669': 2
+  ? 'valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed | valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate | valgrind Leak_StillReachable rocksdb CompactThread BGItem | valgrind Leak_StillReachable rocksdb thread pool queue unsuppressed'
+  : '83417': 2
+  ? 'workunit/set-e | rados/test_dedup_tool.sh: /usr/bin/ceph osd pool delete dedup_chunk_pool dedup_chunk_pool --yes-i-really-really-mean-it; die There is no expected chunk object; echo There is no expected chunk object'
+  : '83361': 1
+  ? 'workunit/set-e/librados-build-libstdcxx-symbols-missing | rados/test_librados_build.sh: make all-system: collect#: error: ld returned # exit status | test_librados_build.sh: librados.so undefined reference to GLIBCXX/CXXABI symbols'
+  : '83506': 1
+  ? 'workunit/set-e/test-repos-add-repo-shaman-http-error | cephadm/test_repos.sh: tmp.*/tmp.* -v add-repo --dev main: Traceback (most recent call last): | test_repos.sh: shaman.ceph.com HTTP error'
+  : '58224': 1
+  workunit/standalone | mon/mon-bind.sh TEST_mon_client_connect:
+    '80756': 1
+  ? 'workunit/standalone/mclock-overrides-sleep | osd/osd-recovery-space.sh TEST_recovery_test_simple | osd-recovery-space.sh TEST_recovery_test_simple: mClock overrides osd_recovery_sleep'
+  : '80024': 1
+  ? 'workunit/unexplained/cephadm-module-resource-tracker-broken-pipe | mgr/test_mgr_module_loading_time.sh | test_mgr_module_loading_time.sh: cephadm mgr module fails to load (BrokenPipeError in multiprocessing resource_tracker)'
+  : '83607': 1
+titles:
+  '58224': 'cephadm/test_repos.sh: urllib.error.HTTPError: HTTP Error 504: Gateway Timeout'
+  '70669': 'ERROR: test_list_enabled_module: cephfs resource temporarily unavailable'
+  '80024': osd/osd-recovery-space.sh TEST_recovery_test_simple failure - it's back!
+  '80756': 'qa/standalone/mon/mon-bind.sh: TEST_mon_client_connect fails from error pinging monitor'
+  '82976': 'BlueStore.cc: In function ''virtual int BlueStore::umount()'' thread 7f0692847dc0 time 2026-11-10T02:59:06.600200+0000'
+  '83013': Failed to find Rocky10 packages despite building successfully
+  '83361': 'test_dedup_tool.sh: "There is no expected chunk object" in test_dedup_memory_limit with balance_reads_on'
+  '83417': valgrind Leak_StillReachable - Rocksdb on Rocky10
+  '83503': cbt updated without update perf suite
+  '83505': ' CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting. Hosts may be offline (Ubuntu 26.04)'
+  '83506': ubuntu 26.04 - rados/test_librados_build.sh failed to compile
+  '83607': 'mgr/cephadm: module fails to load on Python 3.14 (Ubuntu 26.04): "Failed to construct class in ''cephadm''" with BrokenPipeError from multiprocessing resource_tracker'

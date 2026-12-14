@@ -1,0 +1,21 @@
+run: skanta-2026-08-10_11:36:04-rados-wip-bharath1-testing-20260810.014116-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '452044':
+    tree: crash/assert/specific
+    facts:
+      task: rados
+      source: osd/MissingLoc.h
+      line: '242'
+      message: FAILED ceph_assert(0 == "unexpected need for missing item")
+      function: void MissingLoc::add_active_missing(const pg_missing_t&)
+      frames: PeeringState::activate(ceph::os::Transaction&, unsigned int, PeeringCtxWrapper&) < PeeringState::Active::Active(boost::statechart::state<PeeringState::Active, PeeringState::Primary, PeeringState::Activating, (boost::statechart::history_mode)0>::my_context) < PG::do_peering_event(std::shared_ptr<PGPeeringEvent>, PeeringCtx&)
+      daemon: osd.7
+      daemon_type: osd
+      host: trial185
+      top: PeeringState::activate < PeeringState::Active::Active < PG::do_peering_event < OSD::dequeue_peering_evt < ceph::osd::scheduler::PGPeeringItem::run
+      function_name: MissingLoc::add_active_missing
+      caller: PeeringState::activate
+      log: remote/trial185/log/ceph-osd.7.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.7 pg_epoch: pg[3.bs0( v ''23 (0''0,''23] local-lis/les=/ n=8 ec=31/31 lis/c=/34 les/c/f=/35/0 sis=) [7,15,1,11,6,NONE,1...'

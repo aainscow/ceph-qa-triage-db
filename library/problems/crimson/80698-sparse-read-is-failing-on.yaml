@@ -1,0 +1,28 @@
+id: "80698"
+tracker: https://tracker.ceph.com/issues/80698
+title: "sparse_read is failing on Fast EC"
+kind: product
+tree: crash/signal/no-backtrace
+facts:
+  daemon_type: '^osd$'
+match:
+  description: 'crimson'
+confirm:
+  - file: teuthology.log
+    pattern: '\[  FAILED  \] TestClsRbd\.(sparse_copyup|sparsify)/FastEC'
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: 'osd_op_reply\(\d+ \S+ \[sparse-read [^\]]*\][^)]*ondisk = -2 \(\(2\) No such file or directory'
+notes: |
+  In the crimson-rados rbd_cls_tests suite, cls/test_cls_rbd.sh fails TestClsRbd.sparse_copyup/FastEC
+  and TestClsRbd.sparsify/FastEC: ioctx.sparse_read on a FastEC pool returns -2 (ENOENT), and the
+  primary OSD's log shows the sparse-read reply with 'ondisk = -2 ((2) No such file or directory)'.
+  Classic OSDs turn a sparse read into a normal read on Fast EC pools that lack direct reads. Crimson
+  does not support direct reads yet and does not implement that fallback. In some jobs, such as 559278,
+  OSDs also died after the failing test (the watchdog barks and a ceph-osd core is found, but no OSD
+  log has a crash line, so the tree stops at crash/signal/no-backtrace); what killed them is not
+  established. The record needs both the failed gtest and the OSD's ENOENT reply, so that jobs that
+  ran the same test but failed for another cause are not claimed.
+examples:
+  - jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559278
+learned:
+- "2026-11-20 bob-analyst, from jenkins-build-2026-09-16_06:15:02-crimson-rados-main-distro-default-trial/559278, as the Crimson reviewers, via qa_triage (bob-analyst) said"

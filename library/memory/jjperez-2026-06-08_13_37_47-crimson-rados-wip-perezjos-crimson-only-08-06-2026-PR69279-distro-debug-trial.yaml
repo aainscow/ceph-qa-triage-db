@@ -1,0 +1,17 @@
+jobs:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '277695'
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '71382':
+    - '277739'
+normalisation: 1
+run: jjperez-2026-06-08_13:37:47-crimson-rados-wip-perezjos-crimson-only-08-06-2026-PR69279-distro-debug-trial
+signatures:
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  ? timeout/unexplained/thrasher-wait-for-recovery-failed | MaxWhileTries | wait_for_recovery failed, watchdog killed daemons, then a wait timed out
+  : '71382': 1
+titles:
+  '71382': 'crimson: OSD shutdown, memory leak during ShardServices::invoke_context_on_core()/PG::request_remote_recovery_reservation()'
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'

@@ -1,0 +1,20 @@
+id: "83457"
+tracker: https://tracker.ceph.com/issues/83457
+title: "Failed to find vampire branch packages for Ubuntu 24.04"
+kind: infra
+tree: infra/build
+match:
+  reason: 'VersionNotFoundError|Failed to fetch package version'
+confirm:
+  - file: teuthology.log
+    pattern: 'VersionNotFoundError.*ubuntu%2F24\.04.*ref=vampire'
+notes: |
+  The install task fails when trying to fetch vampire branch packages for Ubuntu 24.04
+  from shaman. The rados/encoder test suite includes multiple install tasks for different
+  branches (tentacle, umbrella, vampire), and the vampire install fails because those
+  packages are not available on shaman for this distro.
+examples:
+  - skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762675
+learned:
+- "2026-11-23 Analyst, from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762675"
+- "2026-11-23 Claude (sonnet), from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762675, as leesanders said"

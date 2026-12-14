@@ -1,0 +1,23 @@
+id: "83503"
+tracker: https://tracker.ceph.com/issues/83503
+title: "cbt updated without update perf suite"
+kind: test
+tree: other/cbt-cpu-cycles-not-supported
+match:
+  reason: 'invalid literal for int\(\) with base 10: .<not supported>'
+confirm:
+  - file: teuthology.log
+    pattern: "ValueError: invalid literal for int\\(\\) with base 10: '<not supported>\\s+cpu-cycles"
+  - file: teuthology.log
+    pattern: 'qa/tasks/cbt_performance\.py", line \d+, in read_total_cpu_cycles'
+notes: |
+  qa/tasks/cbt_performance.py read_total_cpu_cycles() reads each perf_stat.* file
+  that cbt's perf profile wrote, takes the text before ' cycles' and passes it to
+  int(). On hosts where perf cannot count cpu-cycles (virtualised or without a PMU)
+  that text is '<not supported>      cpu-cycles   #   nan GHz', so int() raises
+  ValueError in the cbt task's end(), after the benchmark has completed. Seen in
+  rados/perf jobs of the same run, and on main too.
+examples:
+  - skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780941
+learned:
+- "2026-11-24 bob-analyst, from skanta-2026-11-22_04:19:22-rados-wip-bharath34-testing-20261121.051311-main-distro-default-trial/780941, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

@@ -1,0 +1,39 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '72342':
+    - '462555'
+    - '462557'
+    '74700':
+    - '462519'
+    '76469':
+    - '462551'
+    '78199':
+    - '462578'
+    '78773':
+    - '462504'
+    - '462508'
+    - '462518'
+    - '462559'
+    - '462583'
+    - '462601'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '462512'
+    - '462550'
+normalisation: 1
+run: jjperez-2026-08-12_15:17:36-crimson-rados-wip-perezjos-crimson-only-10-08-2026-PR69109-distro-debug-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '72342': 2
+    '74700': 1
+    '76469': 1
+    '78199': 1
+    '78773': 6
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '72342': crimson::osd::PG::log_operation ceph_assert(trim_to <= peering_state.get_pg_committed_to())
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '78199': 'tasks/rados_api_tests: failing due to ErasureCodePluginISA '
+  '78773': 'SeaStore: crashed due to unexpected indirect_cursor'

@@ -1,0 +1,10 @@
+run: skanta-2026-11-15_11:47:27-rados-wip-bharath11-testing-20261114.052454-main-distro-default-trial
+jobs:
+  '767387':
+    problem: '83417'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 4 jobs in 83417, this one among them, and no record names it yet: the tool placed them in 83024. A record for it should place them all; others are skanta-2026-11-15_11:47:27-rados-wip-bharath11-testing-20261114.052454-main-distro-default-trial/767397, skanta-2026-11-15_11:50:17-rados-wip-bharath14-testing-20261114.053614-main-distro-default-trial/767408, skanta-2026-11-15_11:50:17-rados-wip-bharath14-testing-20261114.053614-main-distro-default-trial/767417.'
+    summary: The leak is the monitor's rocksdb thread-pool queue (ThreadPoolImpl BGItem deque) still reachable at exit. The tool placed the job correctly in 83024, and issue 83417 files the same leak, so it goes under 83024's `also`.
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{avl} base mem$/{normal-1} onode-segment$/{256K} write$/{v2/{compr$/{no$/{no}} v2}}}} rados read-affinity/balance rpm_latest tasks/rados_api_tests validater/valgrind}
+    reason: 'valgrind error: Leak_StillReachable operator new[](unsigned long) allocate allocate'

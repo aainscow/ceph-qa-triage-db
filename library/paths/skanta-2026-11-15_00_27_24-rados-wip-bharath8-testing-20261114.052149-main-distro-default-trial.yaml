@@ -1,0 +1,23 @@
+run: skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '766160':
+    tree: workunit/set-e
+    facts:
+      workunit: rados/test_dedup_tool.sh
+      task: workunit
+      script: rados/test_dedup_tool.sh
+      command: echo There is no expected chunk object
+  '766440':
+    tree: workunit/set-e/test-repos-add-repo-shaman-http-error
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      command: tmp.*/tmp.* -v add-repo --dev main
+      error: 'Traceback (most recent call last):'
+  '766445':
+    tree: timeout/slow-ops
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries

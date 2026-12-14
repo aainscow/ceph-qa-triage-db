@@ -1,0 +1,38 @@
+id: "83361"
+tracker: https://tracker.ceph.com/issues/83361
+title: "test_dedup_tool.sh: 'There is no expected chunk object' in test_dedup_memory_limit with balance_reads_on"
+kind: test
+tree: workunit/set-e
+facts:
+  script: '^rados/test_dedup_tool\.sh$'
+  command: 'There is no expected chunk object'
+match:
+  description: 'balance_reads_on'
+confirm:
+  - file: teuthology.log
+    pattern: "die 'There is no expected chunk object'"
+  - file: teuthology.log
+    pattern: "pool 'dedup_chunk_pool' does not exist"
+notes: |
+  The test test_dedup_memory_limit() in rados/test_dedup_tool.sh fails when
+  balance_reads is enabled but the test doesn't set dedup_tier on the pool.
+  
+  The dedup daemon runs and attempts to deduplicate objects by sending set-chunk
+  operations to the pool. However, because balance_reads is enabled and dedup_tier
+  is not set, the OSD rejects each set-chunk operation with EINVAL ("rebalance or
+  localized reads with rwordered not allowed"). The existing fix PR #69047 only
+  strips the balance_reads flag when the pool has dedup_tier set.
+  
+  The dedup daemon ignores the errors from io_ctx.operate() and exits successfully,
+  so no chunk references are created. When the test later checks for chunk references
+  with dump-chunk-refs, it finds none and fails with "There is no expected chunk object".
+  
+  The pools showing as "does not exist" when the test tries to delete them before
+  calling die() is a characteristic signature of this failure.
+  
+  Related to #79151 (set-chunk EINVAL with balance_reads in other dedup tests).
+examples:
+  - skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial/766160
+learned:
+- "2026-11-20 qa_triage, from skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial/766160"
+- "2026-11-20 Claude, from skanta-2026-11-15_00:27:24-rados-wip-bharath8-testing-20261114.052149-main-distro-default-trial/766160, as a reviewer said"

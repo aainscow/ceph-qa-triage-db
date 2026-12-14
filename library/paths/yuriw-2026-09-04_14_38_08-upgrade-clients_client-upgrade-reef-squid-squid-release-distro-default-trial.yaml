@@ -1,0 +1,11 @@
+run: yuriw-2026-09-04_14:38:08-upgrade-clients:client-upgrade-reef-squid-squid-release-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '538265':
+    tree: command/error/authtool-type2-key
+    facts:
+      task: ceph
+      error: error reading file /etc/ceph/ceph.keyring
+      command: ceph-authtool /etc/ceph/ceph.keyring --name=mgr.x --cap mon allow profile mgr
+      status: '1'
+      host: trial013

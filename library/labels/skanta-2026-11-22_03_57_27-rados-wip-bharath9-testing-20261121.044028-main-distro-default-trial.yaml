@@ -1,0 +1,18 @@
+run: skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial
+jobs:
+  '780787':
+    problem: '83961'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 4 jobs in 83961, this one among them, and no record names it yet: the tool placed them in 83013. A record for it should place them all; others are skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780797, skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780799, skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780805.'
+    summary: The install task failed because shaman has no ready Rocky 10 packages for release tag v20.2.0, matching record 83013 with duplicate tracker 83961 added to also.
+    status: fail
+    description: rados/upgrade/cephx/release-X/{conf ignore_health ms_bind/v2 rocky_10 roles tasks/{00-from/v20.2.0 01-debug 02-workload/radosbench 03-upgrade 04-allow-aes256k 05-service-auth-keys 06-insecure-create 07-client-auth-keys/admin 08-allowed-ciphers/insecure 09-cephx-service-upgrade 10-wipe-service-keys/yes 11-daemon-restart/no 12-workload-after-rotate/radosbench 13-healthy}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=rocky%2F10%2Fx86_64&sha1=69f84cc2651aa259a15bc192ddaabd3baba07489
+  '780795':
+    problem: '83957'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 83957, this one among them, and no record names it yet: the tool placed them in 83505. A record for it should place them all; others are skanta-2026-11-22_03:57:27-rados-wip-bharath9-testing-20261121.044028-main-distro-default-trial/780808.'
+    summary: CEPHADM_AGENT_DOWN on Ubuntu 26.04 caused by the cephadm agent's TLS verify failure (Missing Authority Key Identifier); the same cause as 83505, which 83957 duplicates, so the record should list 83957 under also.
+    status: fail
+    description: rados/cephadm/workunits/{0-distro/ubuntu_26.04 agent/on mon_election/connectivity task/test_monitoring_stack_basic}
+    reason: '"2026-11-22T04:12:35.009553+0000 mon.a (mon.0) 282 : cluster [WRN] [WRN] CEPHADM_AGENT_DOWN: 3 Cephadm Agent(s) are not reporting. Hosts may be offline" in cluster log'

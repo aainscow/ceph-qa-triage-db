@@ -1,0 +1,22 @@
+id: "68272"
+tracker: https://tracker.ceph.com/issues/68272
+title: "OSD::shutdown slow when \"osd fast shutdown = false\""
+kind: test
+tree: cluster-log/message/osd-teardown-queued-op
+notes: |
+  The rados/valgrind-leaks suite runs its OSDs under valgrind with 'osd fast shutdown =
+  false', and OSD::shutdown is then very slow (the tracker saw 'Slow Shutdown
+  duration' of minutes, only in valgrind jobs). At teardown the ceph task stops the
+  OSDs one by one, each taking minutes (osd.0 logged 'Slow Shutdown duration:311.877273
+  seconds' in the example). A client op (a mgr rbd_support read on the rbd pool) that
+  was queued for its PG while the OSDs holding it went down never ran, osd.2 reported
+  it as a slow op, and its '[WRN] N slow requests (by type [ 'queued for pg' : N ]
+  ...)' reached the cluster log. The warning is not in the suite's log-ignorelist, so
+  the teardown cluster-log scan fails the job. The tree path (cluster-log/message/
+  osd-teardown-queued-op: valgrind OSDs, 'Shutting down osd daemons' and an op still
+  stuck after it began) already reaches this cause, so there is no confirm check. The
+  tracker is New and has no fix.
+examples:
+  - aainscow-2026-11-11_22:19:05-rados-wip-aainscow-stretch-poolmig-main-261111c-distro-default-gibba/749181
+learned:
+- "2026-11-12 Bob, from aainscow-2026-11-11_22:19:05-rados-wip-aainscow-stretch-poolmig-main-261111c-distro-default-gibba/749181, as a reviewer said"

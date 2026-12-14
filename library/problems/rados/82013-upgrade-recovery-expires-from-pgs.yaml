@@ -1,0 +1,42 @@
+id: "82013"
+tracker: https://tracker.ceph.com/issues/82013
+title: "upgrade: Recovery expires from PGs in \"active+recovery_unfound+undersized+degraded+remapped\" during stress-split test"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/73160
+    branch: main
+tree: timeout/unexplained/thrasher-wait-for-recovery-failed
+facts:
+  wait: '^wait_for_recovery$'
+match:
+  reason: 'wait_for_recovery: failed before timeout expired|reached maximum tries'
+confirm:
+  - file: teuthology.log
+    pattern: "ceph_manager\\.ceph:\\{'pgid': '[^']+',.*'state': '[^']*recovery_unfound"
+  - file: teuthology.log
+    pattern: "log \\[ERR\\] : \\S+ has \\d+ objects unfound and apparently lost"
+notes: |
+  A peering bug: when a stray OSD that is the only source for missing objects becomes a backfill
+  target, PeeringState::active() resets its last_backfill to MIN, so MissingLoc::add_source_info no
+  longer counts it as a location for those objects. If the up set keeps changing (thrasher
+  reweights, OSDs out and in, pg_num growth) before recovery has finished, the objects become
+  unfound and stay so. The PG sits in active+recovery_unfound(+undersized)+degraded+remapped; the
+  OSD logs 'N objects unfound and apparently lost'; every other PG recovers. The OSDThrasher's
+  wait_for_recovery lists that PG as not active+clean and gives up with 'failed before timeout
+  expired', the daemon watchdog kills the daemons, and whatever the job waits for (here five
+  radosbench runs of full_sequential) can only time out: MaxWhileTries 800 tries / 4800 s. The
+  tracker's example is an upgrade/squid-x stress-split job, but the cause is the same in
+  rados/thrash-erasure-code (ec-radosbench, thrashers/default). Job 703480: PG 7.e (EC pool)
+  stuck active+recovery_unfound+degraded+remapped from 08:46:42 with 5510 unfound objects while
+  the other 24 PGs were active+clean. No PR under test touches peering. Fix: PR 73160 (open)
+  defers backfill of OSDs that are the last recovery sources.
+  People also place thrasher jobs with pg_num growth in 74794 (unthrottled pg_num growth, PR
+  72990). Where wait_for_recovery then lists a PG stuck in recovery_unfound, the up-set churn that
+  growth causes has triggered this same peering bug, hence `also`; 74794 excludes such jobs so
+  that they are not ambiguous.
+examples:
+  - skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial/703480
+also:
+  - "74794"
+learned:
+- "2026-11-10 Bob, from skanta-2026-11-02_06:28:21-rados-wip-bharath21-testing-20261102.041915-umbrella-distro-default-trial/703480, as a reviewer said"

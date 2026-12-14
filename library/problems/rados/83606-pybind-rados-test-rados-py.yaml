@@ -1,0 +1,30 @@
+id: "83606"
+tracker: https://tracker.ceph.com/issues/83606
+title: "pybind/rados: test_rados.py TestIoctx.test_aio_read_wait_for_complete* fail on sys.getrefcount(comp) == 2 under Python 3.14 (Ubuntu 26.04)"
+kind: test
+tree: workunit/unexplained/sys-getrefcount-assertion
+facts:
+  script: '^rados/test_python\.sh$'
+confirm:
+  - file: teuthology.log
+    pattern: 'eq\(sys\.getrefcount\(\w+\), 2\)'
+  - file: teuthology.log
+    pattern: 'platform linux -- Python 3\.(1[4-9]|[2-9]\d)\.'
+notes: |
+  rados/test_python.sh runs src/test/pybind/test_rados.py under pytest. On Ubuntu
+  26.04 (Python 3.14.x) the three TestIoctx tests test_aio_read_wait_for_complete,
+  test_aio_read_wait_for_complete_and_cb and
+  test_aio_read_wait_for_complete_and_cb_error fail at
+  eq(sys.getrefcount(comp), 2) with a = 1, b = 2. The earlier steps of each test pass
+  (the read stays incomplete while the acting set is down, then completes with the
+  right payload), and the 88 other tests pass. The failure follows the distro and
+  Python version, not the code under test: the same jobs on Rocky 10 (Python 3.12)
+  pass, and runs with different PRs fail the same way. The tracker's hypothesis,
+  unconfirmed, is that Python 3.14 skips some refcount increments for safe borrowed
+  references, so an exact == 2 check is no longer valid. Proposed fix: replace the
+  exact refcount checks with a version-independent leak check (weakref cleared after
+  del comp; gc.collect()), or compare to a baseline taken after creating the completion.
+examples:
+  - skanta-2026-11-22_04:14:32-rados-wip-bharath33-testing-20261121.050659-main-distro-default-trial/780911
+learned:
+- "2026-11-26 bob-analyst, from skanta-2026-11-22_04:14:32-rados-wip-bharath33-testing-20261121.050659-main-distro-default-trial/780911, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

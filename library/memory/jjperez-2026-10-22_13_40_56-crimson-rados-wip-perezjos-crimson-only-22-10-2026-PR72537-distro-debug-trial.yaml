@@ -1,0 +1,28 @@
+jobs:
+  ? 'crash/client/ceph_test_rados_api_snapshots_pp | ceph_test_rados_api_snapshots_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '71478':
+    - '667037'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '66904':
+    - '667025'
+    '80920':
+    - '666922'
+    - '666973'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '80681':
+    - '666901'
+normalisation: 1
+run: jjperez-2026-10-22_13:40:56-crimson-rados-wip-perezjos-crimson-only-22-10-2026-PR72537-distro-debug-trial
+signatures:
+  ? 'crash/client/ceph_test_rados_api_snapshots_pp | ceph_test_rados_api_snapshots_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '71478': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '66904': 1
+    '80920': 2
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '80681': 1
+titles:
+  '66904': PeeringState::check_past_interval_bounds()  !past_intervals.empty()
+  '71478': 'rados_api_tests: Assertion ''get() != pointer()'' failed'
+  '80681': 'Crimson: is_local_store_full() causes OSD crash when crimson shard size is larger than seastore shard size'
+  '80920': 'seastore: Assertion `extent->get_last_committed_crc() == extent->calc_crc32c()'' failed'

@@ -1,0 +1,105 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '72778':
+    - '60615'
+  'command/timed-out | ceph pg dump: timed out':
+    '73169':
+    - '60539'
+    - '60602'
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '75100':
+    - '60493'
+    - '60500'
+    - '60503'
+    - '60544'
+    - '60548'
+    - '60556'
+    - '60566'
+    - '60589'
+    - '60592'
+    - '60599'
+    - '60604'
+    - '60614'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169':
+    - '60499'
+    - '60572'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169':
+    - '60483'
+    - '60492'
+    - '60531'
+    - '60535'
+    - '60543'
+    - '60549'
+    - '60557'
+    - '60609'
+    - '60613'
+  timeout/unexplained | MaxWhileTries:
+    '72778':
+    - '60479'
+    - '60504'
+    - '60524'
+    - '60528'
+    - '60595'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '72778':
+    - '60477'
+    - '60484'
+    - '60489'
+    - '60495'
+    - '60509'
+    - '60512'
+    - '60517'
+    - '60542'
+    - '60555'
+    - '60561'
+    - '60564'
+    - '60567'
+    - '60580'
+    - '60583'
+    - '60588'
+    - '60590'
+    - '60597'
+    - '60608'
+  timeout/unexplained | timed out waiting for admin_socket to appear after osd.# res...:
+    '75102':
+    - '60472'
+  'workunit/set-e | rados/test_pg_splitting.sh: return #; return #; echo test_pg_splitting_with_radosbench failed':
+    '72778':
+    - '60506'
+    - '60587'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '75100':
+    - '60482'
+    - '60522'
+    - '60570'
+    - '60578'
+normalisation: 1
+run: jjperez-2026-02-20_10:21:31-crimson-rados-wip-perezjos-crimson-only-19-02-2026-PR64439-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '72778': 1
+  'command/timed-out | ceph pg dump: timed out':
+    '73169': 2
+  ? 'hung/command | cbt: /home/ubuntu/cephtest/cbt/cbt.py -a /home/ubuntu/cephtest/archive/cbt /home/ubuntu/cephtest/archive/cbt/cbt_config.yaml'
+  : '75100': 12
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169': 2
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169': 9
+  timeout/unexplained | MaxWhileTries:
+    '72778': 5
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '72778': 18
+  timeout/unexplained | timed out waiting for admin_socket to appear after osd.# res...:
+    '75102': 1
+  'workunit/set-e | rados/test_pg_splitting.sh: return #; return #; echo test_pg_splitting_with_radosbench failed':
+    '72778': 2
+  workunit/unexplained | rbd/test_librbd.sh:
+    '75100': 4
+titles:
+  '72778': 'crimson-debug: Health check failure - SLOW_OPS (osd.0 blocked for 32s)'
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery
+  '75100': LogManager::remove_kvs() Assertion `ret' failed
+  '75102': Assertion 'this->_M_is_engaged()' failed.

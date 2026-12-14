@@ -1,0 +1,18 @@
+run: skanta-2026-11-26_06:23:16-rados-wip-bharath37-testing-20261125.115806-main-distro-default-trial
+jobs:
+  '795424':
+    problem: '79743'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 79743, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: osd.11 asserted in PGLog::read_log_and_missing while loading PGs at startup (tracker 79743, re-opened for this job); no record carried it, and the record is now limited to thrash-erasure-code jobs.
+    status: fail
+    description: rados/thrash-erasure-code/{ceph clusters/fixed-4 erasure-code/{ec_optimizations/on/{balance_reads/balance_reads_on num_zones/1/{1 profile/jerasure-k=4-m=2-cs=16k} on} fast/normal} mon_election/classic msgr-failures/osd-dispatch-delay objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{1M} write$/{v2/{compr$/{yes$/{zlib}} v2}}}} pool-migration$/{none-3} rados recovery-overrides/{more-async-recovery} supported-random-distro/{ubuntu_26.04} thrashers/fastread thrashosds-health workloads/rados-bench}
+    reason: reached maximum tries (800) after waiting for 4800 seconds
+  '795441':
+    problem: '84130'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 84130, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: TestClsLock.TestExclusiveEphemeralStealEphemeral/FastEC fails with -ENOENT on l2.unlock() under OSD thrashing (tracker 84130); no record existed, so the tool called it new.
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-2 d-thrash/default/{default thrashosds-health} mon_election/classic msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{bitmap} base mem$/{normal-2} onode-segment$/{512K-onoff} write$/{v1/{compr$/{no$/{no}} v1}}}} rados read-affinity/default rpm_latest tasks/rados_cls_all validater/lockdep}
+    reason: 'Command failed (workunit test cls/test_cls_lock.sh) on trial098 with status 1: ''cd -- /home/ubuntu/cephtest/mnt.0/client.0/tmp && CEPH_CLI_TEST_DUP_COMMAND=1 CEPH_REF=c2b9f2f19ea1ad17755a26cc5608a956a6431e55 TESTDIR="/home/ubuntu/cephtest" CEPH_CLIENT_ID=0 CEPH_ARGS="--cluster=ceph" CEPH_ID="0" PATH=$PATH:/usr/sbin CEPH_BASE=/home/ubuntu/cephtest/clone.client.0 CEPH_ROOT=/home/ubuntu/cephtest/clone.client.0 CEPH_MNT=/home/ubuntu/cephtest/mnt.0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage timeout 3h /home/ubuntu/cephtest/clone.client.0/qa/workunits/cls/test_cls_lock.sh'''

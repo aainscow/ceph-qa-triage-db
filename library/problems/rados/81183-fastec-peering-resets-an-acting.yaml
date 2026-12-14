@@ -1,0 +1,31 @@
+id: "81183"
+tracker: https://tracker.ceph.com/issues/81183
+title: "FastEC: peering resets an acting shard to empty without backfilling it; PG goes clean and the first write asserts in should_send_op"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/72228
+    branch: main
+tree: crash/assert/specific/shard-reset-without-backfill-target
+facts:
+  message: 'FAILED ceph_assert\(is_backfill_target\(peer\)\)'
+  function_name: '^PrimaryLogPG::should_send_op$'
+notes: |
+  With EC optimizations (FastEC), peering can keep a shard that is behind the PG log
+  tail (or empty) in the acting set, or choose it as an async recovery target, without
+  making it a backfill target. PeeringState::activate() then resets that shard to empty
+  (last_backfill MIN) and logs 'starting backfill to osd.N(s)', but no backfill runs
+  because the shard is not in backfill_targets. The PG goes active+clean one shard short
+  and the first write beyond the shard's last_backfill asserts
+  ceph_assert(is_backfill_target(peer)) in PrimaryLogPG::should_send_op on the primary,
+  from ECCommon::RMWPipeline::cache_ready (or via handle_sub_read_reply). The job then
+  fails on a symptom, such as the thrasher timing out (MaxWhileTries). The tree reaches
+  this at crash/assert/specific/shard-reset-without-backfill-target, which finds the
+  cluster log's 'starting backfill to osd.N(s)' for a PG of the crashed OSD and the
+  OSD's own pg_epoch line showing N(s) in async=[...] and not in backfill=[...].
+  Fix: PR 72228 (open at the time of writing). The older telemetry issues with this
+  assert (54692, 54909, 54910, 54941, 56303, 59807, 59995) are crash reports of classic
+  EC with no analysis of the cause, so they are not listed here.
+examples:
+  - skanta-2026-11-22_06:55:25-rados-wip-bharath24-testing-20261121.060642-main-distro-default-trial/782961
+learned:
+- "2026-11-23 Bob, from skanta-2026-11-22_06:55:25-rados-wip-bharath24-testing-20261121.060642-main-distro-default-trial/782961, as qa_triage (bob+files) said"

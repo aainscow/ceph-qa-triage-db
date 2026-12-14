@@ -1,0 +1,49 @@
+jobs:
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.#/src/test/rgw/s#-tests && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not sse_c_block_by_default and not s#control and not bucket_logging''"'
+  : '76469':
+    - '641313'
+    - '641359'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.#/src/test/rgw/s#-tests && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not sse_c_block_by_default and not s#control and not bucket_logging''"'
+  : '76469':
+    - '641322'
+    - '641370'
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.#/src/test/rgw/s#-tests && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not sse_c_block_by_default and not s#control and not bucket_logging''"'
+  : '76469':
+    - '641303'
+    - '641334'
+    - '641379'
+    - '641389'
+  ? 'crash/client/ceph_test_rados_api_snapshots_pp | ceph_test_rados_api_snapshots_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '76469':
+    - '641361'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '80698':
+    - '641279'
+    - '641320'
+    '80729':
+    - '641283'
+    - '641324'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '80681':
+    - '641265'
+normalisation: 1
+run: jjperez-2026-10-15_09:06:49-crimson-rados-wip-perezjos-crimson-only-12-10-2026-PR72533-distro-debug-trial
+signatures:
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.#/src/test/rgw/s#-tests && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not sse_c_block_by_default and not s#control and not bucket_logging''"'
+  : '76469': 2
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.#/src/test/rgw/s#-tests && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not test_of_sts and not webidentity_test and not fails_with_subdomain and not sse_s# and not sse_c_block_by_default and not s#control and not bucket_logging''"'
+  : '76469': 2
+  ? 'command/unnamed | Command failed (s# tests against rgw) on <host> with status #: "source /home/ubuntu/cephtest/tox-venv/bin/activate && cd /home/ubuntu/cephtest/s#-tests-client.#/src/test/rgw/s#-tests && S#TEST_CONF=/home/ubuntu/cephtest/archive/s#-tests.client.#.conf BOTO_CONFIG=/home/ubuntu/cephtest/boto-client.#.cfg REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt tox -- -v -m ''not fails_on_rgw and not lifecycle_expiration and not lifecycle_transition and not cloud_transition and not webidentity_test and not fails_with_subdomain and not sse_s# and not sse_c_block_by_default and not s#control and not bucket_logging''"'
+  : '76469': 4
+  ? 'crash/client/ceph_test_rados_api_snapshots_pp | ceph_test_rados_api_snapshots_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '76469': 1
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '80698': 2
+    '80729': 2
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '80681': 1
+titles:
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '80681': 'Crimson: is_local_store_full() causes OSD crash when crimson shard size is larger than seastore shard size'
+  '80698': sparse_read is failing on Fast EC
+  '80729': test_pg_merging.sh - osd-pg-merging - ceph_abort("unexpected extent type")

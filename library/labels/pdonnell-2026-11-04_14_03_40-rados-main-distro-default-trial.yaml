@@ -1,0 +1,10 @@
+run: pdonnell-2026-11-04_14:03:40-rados-main-distro-default-trial
+jobs:
+  '713426':
+    problem: '83048'
+    by: a reviewer
+    why: ''
+    summary: '"FAILED ceph_assert(!empty())" in include/interval_set.h names the check that failed (teuthology.log:17970)'
+    status: fail
+    description: rados/verify/{ceph clusters/fixed-4 d-thrash/none mon_election/connectivity msgr-failures/few msgr/async-v2only objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{1M} write$/{random/{compr$/{no$/{no}} random}}}} rados read-affinity/balance rpm_latest tasks/rados_cls_all validater/valgrind}
+    reason: The WatchDog barked due to Daemon ceph.osd.8 has failed

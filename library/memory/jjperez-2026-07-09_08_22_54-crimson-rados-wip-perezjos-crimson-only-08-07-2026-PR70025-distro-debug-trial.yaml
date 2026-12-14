@@ -1,0 +1,24 @@
+jobs:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '348970'
+    - '349006'
+    - '349052'
+    '78231':
+    - '349046'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '348963'
+    - '349001'
+normalisation: 1
+run: jjperez-2026-07-09_08:22:54-crimson-rados-wip-perezjos-crimson-only-08-07-2026-PR70025-distro-debug-trial
+signatures:
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 3
+    '78231': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '78231': SIGSEGV during seastar::timer<std::chrono::_V2::steady_clock> :pop_front() -- use after free?

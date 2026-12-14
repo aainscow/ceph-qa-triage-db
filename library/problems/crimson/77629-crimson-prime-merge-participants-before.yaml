@@ -1,0 +1,28 @@
+id: "77629"
+tracker: https://tracker.ceph.com/issues/77629
+title: "crimson: prime merge participants before map advance"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/70110
+    branch: main
+tree: crash/signal
+facts:
+  daemon_type: '^osd$'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: "ShardServices::register_merge_source.*ceph_assert\\(target_pg\\)"
+notes: |
+  In Crimson OSD during PG merging (e.g. during pg_num shrink or CRUSH/pgp_num changes),
+  when a merge source PG calls ShardServices::register_merge_source to hand off to the target PG,
+  the target PG may not yet be instantiated on the local target shard because Crimson lacks
+  OSDShard::prime_merges(). When get_pg(target) returns null, the shard asserts with
+  ceph_assert(target_pg) in register_merge_source, dumping core and crashing the OSD.
+  Fixed by PR #70110 (tracker 77629) which derives merge participants from the OSDMap epoch range
+  and primes placeholder PGs prior to map broadcast.
+examples:
+  - jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423342
+  - amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691768
+  - jenkins-build-2026-10-19_06:05:21-crimson-rados-main-distro-default-trial/656887
+  - jenkins-build-2026-10-29_06:05:32-crimson-rados-main-distro-debug-trial/690167
+learned:
+- "2026-11-20 bob-analyst, from jenkins-build-2026-08-03_06:05:01-crimson-rados-main-distro-default-trial/423342, as the Crimson reviewers, via qa_triage (bob-analyst) said"

@@ -1,0 +1,10 @@
+run: jjperez-2026-10-19_08:56:15-crimson-rados-wip-perezjos-crimson-only-15-10-2026-PR71760-distro-debug-trial
+jobs:
+  '657442':
+    problem: '75658'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 75658, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: Crimson OSD 1 crashed with SIGSEGV in IOHandler::send() due to concurrent IOHandler shard lookup bug (tracker 75658)
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-16GB} clusters/{crimson-fixed-2} crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented_2q} thrashers/{logical_bucket_cache} thrashosds-health workloads/snaps-few-objects-balanced}
+    reason: The WatchDog barked due to Daemon ceph.osd.1 has failed

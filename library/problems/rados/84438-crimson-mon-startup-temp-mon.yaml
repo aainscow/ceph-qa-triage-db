@@ -1,0 +1,37 @@
+id: "84438"
+tracker: https://tracker.ceph.com/issues/84438
+title: 'crimson/mon: startup temp_mon_client hangs forever on one down monitor: Client::start() never re-hunts, and v1-only "-legacy" monmap entries use up mon_client_hunt_parallel slots'
+kind: product
+tree: test/unittest/crimson-mon-hunt-stuck-on-down-mon
+notes: |
+  A crimson OSD that starts while some monitors are down can hang forever in
+  populate_config_from_mon(), so it never opens its admin socket and never boots.
+  The temporary mon client (temp_mon_client) picks mon_client_hunt_parallel (3) random
+  ranks of its initial monmap. Only then does it drop the ranks that have no msgr2 address
+  ("mon.N does not have an addr compatible with me"). A bare IP in mon_host becomes two
+  monmap entries, noname-X (v2:IP:3300) and noname-X-legacy (v1:IP:6789). The v1-only
+  entries sort first and are useless to crimson's msgr2-only messenger, so a batch can
+  hold a single usable monitor. If that monitor is down, the lossless client connection
+  retries it forever with its backoff capped at 15 s ("(temp_mon_client) ... waiting 15
+  seconds ..."), and ms_handle_reset is never called. Client::start() arms the tick timer,
+  the only code that continues a hunt, only after authenticate() returns, so the client
+  never tries another monitor. A classic OSD re-hunts every mon_client_hunt_interval.
+  In rados/singleton all/stretch-mode-5-mons-8-osds on crimson, test_disable_stretch_mode
+  stops mon.a and mon.b, and its tearDown revives the OSDs before the monitors.
+  revive_osd then fails with "timed out waiting for admin_socket to appear after osd.N
+  restart". In 845281, osd.1's second config fetch (OSD::main, 08:44:23,958) skipped
+  mon.1 and mon.2 (v1-only) and connected only to mon.3, mon.b at
+  v2:10.20.193.13:3301, which was down. osd.0, restarted 6 s earlier, happened to draw
+  usable live monitors and came back.
+  The tree finds this at test/unittest/crimson-mon-hunt-stuck-on-down-mon. In the
+  restarted OSD's own log, after its last "populating config from monitor", it needs the
+  hunt (reopen_session to mon.-1, connecting to mon.N), a temp_mon_client "Connection
+  refused" from the picked monitor, and "waiting 15 seconds" retries to that same address
+  that last past the time the test gave up.
+  Tracker 75887 (test_disable_stretch_mode admin_socket timeout, a squid job with classic
+  OSDs whose test body failed first with a TestTimeoutError) is a different cause. No fix
+  yet.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845281
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845281, as Claude Code for aainscow, as the reviewer said"

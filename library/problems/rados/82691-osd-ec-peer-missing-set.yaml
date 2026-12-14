@@ -1,0 +1,37 @@
+id: "82691"
+tracker: https://tracker.ceph.com/issues/82691
+title: "osd: EC peer missing set dropped in GetMissing after auth-log peer rewinds divergent entries, causing BlueStore ENOENT abort (\"unexpected error\") in ECBackendL::handle_sub_write"
+kind: product
+tree:
+  - crash/abort/bluestore-error/error-2/enoent-on-object-removed-as-divergent
+  - crash/abort/bluestore-error/unexplained/enoent-on-object-removed-as-divergent
+facts:
+  error: '^-?2$'
+  op: '^OP_SETATTRS?$'
+  caller: '^ECLegacy::ECBackendL::handle_sub_write'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log.gz
+    pattern: '_merge_object_divergent_entries: hoid \S+ cannot roll back, removing and adding to missing'
+notes: |
+  An OSD (a shard of an EC pool on the legacy backend, ec_optimizations_off)
+  aborts with ceph_abort_msg("unexpected error") in
+  BlueStore::_txc_add_transaction after "_txc_add_transaction error (2) No such
+  file or directory not handled on operation N", from
+  ECLegacy::ECBackendL::handle_sub_write: the primary sent the shard a setattrs
+  of an object the shard no longer has. The shard had removed that object itself
+  shortly before ("_merge_object_divergent_entries: hoid ... cannot roll back,
+  removing and adding to missing") and so had it in its missing set, but the
+  primary treated the shard as complete and sent a normal write.
+  Per the tracker, the primary's missing set for the shard is dropped in
+  GetMissing after the authoritative-log peer rewinds divergent entries.
+  In 628557 (build 21.3.0-4098, pg 3.10, osd.2 shard 1, primary osd.12) the
+  divergent removal of clone :99 was at 17:14:19 and the ENOENT at 17:14:27. The
+  shard's PG log was not empty, (271'411,401'812], so this is not the empty-log
+  case that PR 71525 (tracker 68649, fixed in v21.3.0-3159, in this build) fixes.
+  Record 68649 excludes the ECLegacy frame so these jobs come here instead.
+  The exact mechanism in osd.12's peering of pg 3.10 (epochs 404-410) is still
+  to be confirmed by a person.
+examples:
+  - skanta-2026-10-12_16:15:49-rados-wip-bharath5-testing-20261012.095720-main-distro-default-trial/628557
+learned:
+- "2026-11-18 bob-analyst, from skanta-2026-10-12_16:15:49-rados-wip-bharath5-testing-20261012.095720-main-distro-default-trial/628557, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

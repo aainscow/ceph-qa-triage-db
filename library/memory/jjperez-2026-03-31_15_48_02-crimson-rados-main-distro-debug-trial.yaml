@@ -1,0 +1,30 @@
+jobs:
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501':
+    - '127992'
+    '72778':
+    - '127925'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '72778':
+    - '127987'
+  timeout/unexplained | MaxWhileTries:
+    '72778':
+    - '127977'
+  workunit/gtest | rbd/test_librbd.sh TestLibRBD.ExclusiveLock:
+    '72778':
+    - '127872'
+normalisation: 1
+run: jjperez-2026-03-31_15:48:02-crimson-rados-main-distro-debug-trial
+signatures:
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '70501': 1
+    '72778': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '72778': 1
+  timeout/unexplained | MaxWhileTries:
+    '72778': 1
+  workunit/gtest | rbd/test_librbd.sh TestLibRBD.ExclusiveLock:
+    '72778': 1
+titles:
+  '70501': 'Backfill: PeeringState::Recovered assert !ps->needs_recovery()'
+  '72778': 'crimson-debug: Health check failure - SLOW_OPS (osd.0 blocked for 32s)'

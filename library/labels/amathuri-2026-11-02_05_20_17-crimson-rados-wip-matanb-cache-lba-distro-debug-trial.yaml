@@ -1,0 +1,10 @@
+run: amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial
+jobs:
+  '702248':
+    problem: '80920'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 38 jobs in 80920, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691602, amathuri-2026-10-29_12:37:42-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/691699, amathuri-2026-11-02_05:20:17-crimson-rados-wip-matanb-cache-lba-distro-debug-trial/702340, jenkins-build-2026-10-07_06:06:13-crimson-rados-main-distro-debug-trial/613561, jenkins-build-2026-10-07_06:06:13-crimson-rados-main-distro-debug-trial/613687.'
+    summary: osd.2 and osd.0 (crimson seastore) aborted in TransactionManager::update_lba_mappings on the CRC assertion of tracker 80920; no record covered it, so the job came out new.
+    status: fail
+    description: crimson-rados/rbd/{0-crimson_install clusters/crimson-fixed-1 crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/segmented$/{crimson_seastore_segmented} tasks/rbd_cls_tests}
+    reason: The WatchDog barked due to Daemon ceph.osd.2 has failed

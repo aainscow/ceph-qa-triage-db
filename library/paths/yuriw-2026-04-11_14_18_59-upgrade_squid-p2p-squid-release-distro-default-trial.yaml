@@ -1,0 +1,10 @@
+run: yuriw-2026-04-11_14:18:59-upgrade:squid-p2p-squid-release-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '145813':
+    tree: workunit/gtest
+    facts:
+      workunit: rados/test.sh
+      task: parallel
+      test: NeoRadosCls.RemoteReads
+      script: rados/test.sh

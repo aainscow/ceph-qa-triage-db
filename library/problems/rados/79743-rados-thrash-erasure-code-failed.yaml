@@ -1,0 +1,31 @@
+id: "79743"
+tracker: https://tracker.ceph.com/issues/79743
+title: "rados/thrash-erasure-code: FAILED ceph_assert(miter == missing.get_items().end() || (miter->second.need == i->version && miter->second.have == eversion_t()))"
+kind: product
+tree: crash/assert/specific
+facts:
+  source: '^osd/PGLog\.h$'
+  message: 'FAILED ceph_assert\(miter == missing\.get_items\(\)\.end\(\) \|\| \(miter->second\.need == i->version && miter->second\.have == eversion_t\(\)\)\)'
+  function: 'PGLog::read_log_and_missing'
+match:
+  description: 'rados/thrash-erasure-code'
+notes: |
+  An OSD asserts at osd/PGLog.h in PGLog::read_log_and_missing, called from
+  PG::read_state < OSD::load_pgs < OSD::init, while loading its PGs on restart in
+  an optimized-EC (ec_optimizations) thrash test. The assert is the delete-entry
+  branch of debug_verify_stored_missing: for a delete log entry whose object is
+  gone from the store (getattr returns -2) the stored missing set must hold no
+  entry for the object, or one with need == the entry's version and have == 0. The
+  stored missing set disagreed. The non-delete branches of the same function
+  relax the check to need >= version when ec_optimizations_enabled; this branch
+  does not. That mismatch is a guess, not shown. The tracker (RADOS) was
+  closed after related #79450 was fixed, then re-opened when this job showed the
+  same assert on main. The record is limited to rados/thrash-erasure-code jobs: an
+  upgrade job with the same assert but a different failure (hit max job timeout)
+  must not be claimed. The cause is not known yet: a person should find how the
+  stored missing set came to disagree with the delete entry.
+examples:
+  - skanta-2026-11-26_06:23:16-rados-wip-bharath37-testing-20261125.115806-main-distro-default-trial/795424
+  - yuriw-2026-08-19_23:14:34-rados-wip-yuri3-testing-20260819.151734-tentacle-distro-default-trial/495072
+learned:
+- "2026-12-08 bob-analyst, from skanta-2026-11-26_06:23:16-rados-wip-bharath37-testing-20261125.115806-main-distro-default-trial/795424, as the RADOS wiki reviewers, via qa_triage (bob-analyst) said"

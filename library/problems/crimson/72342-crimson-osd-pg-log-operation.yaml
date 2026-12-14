@@ -1,0 +1,43 @@
+id: "72342"
+tracker: https://tracker.ceph.com/issues/72342
+title: "crimson::osd::PG::log_operation ceph_assert(trim_to <= peering_state.get_pg_committed_to())"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/70648
+    branch: main
+    fixed_in: v21.3.0-2084-gcd7a229705
+tree: timeout/unexplained
+match:
+  description: 'crimson'
+  reason: 'reached maximum tries'
+confirm:
+  - file: teuthology.log
+    pattern: 'WARNING: the following dangerous and experimental features are enabled: crimson'
+  - file: teuthology.log
+    pattern: 'tasks\.daemonwatchdog\.daemon_watchdog:daemon ceph\.osd\.\d+ is failed for ~0s'
+  - file: teuthology.log
+    pattern: 'tasks\.daemonwatchdog\.daemon_watchdog:BARK! unmounting mounts and killing all daemons'
+  - file: teuthology.log
+    pattern: 'tasks\.thrashosds\.thrasher:choose_action: .* chance_down 0\.00'
+exclude:
+  - file: teuthology.log
+    pattern: 'no progress seen, keeping timeout for now'
+  - file: teuthology.log
+    pattern: 'tasks\.thrashosds\.thrasher:Killing osd '
+notes: |
+  Crimson's PG::log_operation asserts ceph_assert(trim_to <= peering_state.get_pg_committed_to()).
+  Crimson can finish client writes out of at_version order, and PeeringState::complete_write()
+  assigned pg_committed_to unconditionally, so a late older completion moved it backwards and
+  a later log trim went past it. The crimson OSD aborts (SIGABRT, frames log_operation <
+  ReplicatedBackend::submit_transaction). The thrasher is not killing OSDs (chance_down 0.00,
+  no 'Killing osd' line), so the OSD died by itself; the daemon watchdog logs 'daemon
+  ceph.osd.N is failed', barks about 300 s later, and the workload (radosbench in
+  full_sequential) can only time out with MaxWhileTries. The assert itself is in the OSD's own
+  log, which some archives (job 327894) do not keep, so these checks show the symptoms
+  around it: a crimson OSD that died unprompted, with no recovery stall ('no progress seen',
+  tracker 76196). The tracker lists the jobs. Fixed by PR 70648 (v21.3.0-2084), which drops
+  stale completions in PG::complete_write(); builds before that have the bug.
+examples:
+  - jjperez-2026-06-30_09:32:01-crimson-rados-wip-perezjos-crimson-only-29-06-2026-PR69697-distro-debug-trial/327894
+learned:
+- "2026-11-23 bob-analyst, from jjperez-2026-06-30_09:32:01-crimson-rados-wip-perezjos-crimson-only-29-06-2026-PR69697-distro-debug-trial/327894, as the Crimson reviewers, via qa_triage (bob-analyst) said"

@@ -1,0 +1,29 @@
+run: skanta-2026-11-24_11:21:45-rados-wip-bharath38-testing-20261124.045808-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '787803':
+    tree: crash/assert/specific/replica-ec-checksum-async-read
+    facts:
+      task: print
+      source: osd/PrimaryLogPG.h
+      line: '425'
+      message: FAILED ceph_assert(m)
+      function: virtual const pg_missing_const_i& PrimaryLogPG::get_shard_missing(pg_shard_t) const
+      frames: non-virtual thunk to PrimaryLogPG::get_shard_missing(pg_shard_t) const < ECCommon::ReadPipeline::get_all_avail_shards(hobject_t const&, bitset_set<128ul, shard_id_t>&, mini_flat_map<shard_id_t, pg_shard_t, signed char>&, bool, int, bool, std::optional<std::set<pg_shard_t, std::less<pg_shard_t>, std::allocator<pg_shard_t> > > const&) < ECCommon::ReadPipeline::select_shards_for_read(hobject_t const&, bitset_set<128ul, shard_id_t> const&, bool, bool, std::optional<std::set<pg_shard_t, std::less<pg_shard_t>, std::allocator<pg_shard_t> > > const&)
+      daemon: osd.9
+      daemon_type: osd
+      host: trial068
+      top: PrimaryLogPG::get_shard_missing < ECCommon::ReadPipeline::get_all_avail_shards < ECCommon::ReadPipeline::select_shards_for_read < ECCommon::ReadPipeline::get_min_avail_to_read_shards < ECCommon::ReadPipeline::objects_read_and_reconstruct
+      function_name: PrimaryLogPG::get_shard_missing
+      caller: ECCommon::ReadPipeline::get_all_avail_shards
+      log: remote/trial068/log/ceph-osd.9.log.gz
+      thread_name: tp_osd_tp
+      object: 3:6571c3f8:::trial18717979-30:head
+  '787916':
+    tree: cluster-log/health
+    facts:
+      task: cephadm
+      level: WRN
+      check: CEPHADM_AGENT_DOWN
+      message: 'Health check failed: 3 Cephadm Agent(s) are not reporting. Hosts may be offline (CEPHADM_AGENT_DOWN)'
+      reporter: mon.a

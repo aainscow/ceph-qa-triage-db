@@ -1,0 +1,48 @@
+# How the tree's answers read to a person, in place of the nodes' own
+# sentences: by the node's path (the root's is ''), then its answer. {name} is
+# a fact the tree found by then; {says} is the node's own sentence.
+cluster-log/message:
+  fastec-read-enoent: '{reporter} logged Error -2 (ENOENT) reading the object during TestSDKCoverageReplay
+    on a FastEC pool: an EC sub-read of the object ran after the EC-optimized CLS CALL had deleted it'
+  laggy-socket-failures: '{reporter} logged ''{message}'' because the PG''s read lease ran out: check_laggy
+    found the clock past readable_until, which advances only when every replica acks the primary''s lease,
+    and the job injects messenger socket failures (ms inject socket failures) that reset the OSDs'' connections
+    and held up an ack; the PG recovers with the next lease, but the test''s log-ignorelist has no ''marked
+    LAGGY'', so the teardown cluster-log scan failed the job'
+  mgr-session-evicted: '{says}; if the job is a rados/mgr one, people place it in tracker 77735, because
+    the fix of 73278 (PR 65693) only covers fs/full'
+command:
+  unexplained: '"{command}" failed on {host} with status {status}, and none of the lines written to stderr
+    on {host} after it started has the words this step takes for an error (such as error, failed or an
+    E-code), so the next step asks why it failed (the last ones are shown)'
+crash:
+  client: '{says}, going by teuthology.log and the core lines alone (a crimson OSD writes its crash only
+    to its own log, and a core that teuthology could not read names no program)'
+  signal: 'a core file of {daemon} ({core}) was found, and teuthology.log has no crash of it: its own
+    log, and when its core was dumped, must show whether it crashed before the job failed or only as it
+    was being stopped'
+crash/signal:
+  no-backtrace: teuthology.log has no backtrace of {daemon}'s crash, so where it crashed, and whether
+    another daemon died before it, must be read from the daemons' own logs
+hung:
+  command: the {hung_task} task was the last one teuthology started before the job was killed; a task
+    started before it that runs in the background (a workload or a thrasher), which teuthology waits for
+    as it unwinds, may be what hung. The last command the job ran was "{command}"
+hung/command:
+  osd-activate-redeployed-osd-crashed: '{says}. With {osd_type} OSDs this is tracker 84477: the activate
+    re-creates the daemon from the bare ''osd'' spec, so cephadm''s generate_config() leaves the spec''s
+    osd_type out of the deploy config, and the classic ceph-osd is started on the crimson OSD''s store'
+infra:
+  build: 'build: shaman had no ready package build of the Ceph version this job asked to install, for
+    this distro: that version was never built there, or its build had not finished or had failed'
+  packages: installing packages failed in the {task} task; the package manager's own error, just above
+    the CommandFailedError in teuthology.log, says why
+timeout:
+  slow-ops: '{wait}: the job stopped while the cluster had slow ops (the health poll cited first). The
+    next step asks what blocked them, and whether they or something else ended the job'
+  unexplained: 'the {task} task gave up: "{wait}". No admin socket command hung (timed out) and no slow
+    ops came before it, so what kept the wait from finishing is further back in the log'
+workunit:
+  unexplained: no TEST_ function or gtest failed, and no command traced with set -x ("+ command") printed
+    an error in the last 80 lines before the failure, so this step cannot name the step of {script} that
+    failed; the last lines the workunit wrote are shown for the next question to read

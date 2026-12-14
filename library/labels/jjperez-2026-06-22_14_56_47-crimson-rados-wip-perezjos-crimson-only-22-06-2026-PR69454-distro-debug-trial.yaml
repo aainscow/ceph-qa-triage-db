@@ -1,0 +1,10 @@
+run: jjperez-2026-06-22_14:56:47-crimson-rados-wip-perezjos-crimson-only-22-06-2026-PR69454-distro-debug-trial
+jobs:
+  '306153':
+    problem: '76499'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: 'People placed 2 jobs in 76499, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jjperez-2026-05-29_16:24:22-crimson-rados-wip-perezjos-crimson-only-29-05-2026-PR69121-distro-debug-trial/247191.'
+    summary: Crimson recovery clone overlap without read lock corrupted object read, asserting in ceph_test_rados ReadOp::_finish
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-default} clusters/{crimson-fixed-2} crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/seastore/rbm$/{crimson_seastore_rbm} thrashers/{default} thrashosds-health workloads/small-objects-balanced}
+    reason: 'Command failed on trial075 with status 1: ''CEPH_CLIENT_ID=0 adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage daemon-helper kill ceph_test_rados --balance-reads --max-attr-len 8192 --max-ops 400000 --objects 1024 --max-in-flight 64 --size 4000000 --min-stride-size 400000 --max-stride-size 800000 --max-seconds 600 --op read 100 --op write 50 --op delete 50 --op snap_create 50 --op snap_remove 50 --op rollback 0 --op setattr 25 --op rmattr 25 --op copy_from 0 --op write_excl 50 --pool unique_pool_0'''

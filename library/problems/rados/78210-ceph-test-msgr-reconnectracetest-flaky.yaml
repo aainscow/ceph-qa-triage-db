@@ -1,0 +1,26 @@
+id: "78210"
+tracker: https://tracker.ceph.com/issues/78210
+title: "ceph_test_msgr: ReconnectRaceTest flaky assertion on SESSION_RETRY count"
+kind: test
+tree: crash/client/unexplained/gtest-failure-did-bind
+facts:
+  test: '^Messenger/MessengerTest\.ReconnectRaceTest/'
+notes: |
+  ReconnectRaceTest forces the client and server to race on reconnect, then asserts
+  deterministic outcomes about that race (counts of SEND_RECONNECT, SEND_RECONNECT_OK,
+  SESSION_RETRY on each connection). The race is inherently nondeterministic: depending
+  on msgr-worker thread interleaving it can resolve a valid-but-different way, so one of
+  the fatal ASSERT_EQ checks fails. Here the server sent a SEND_RECONNECT_OK that the
+  test did not expect, failing ASSERT_EQ(count SEND_RECONNECT_OK, 0u) at test_msgr.cc:876
+  ('the server should win the reconnect race'); the tracker's own example failed instead
+  at the SESSION_RETRY ASSERT_EQ (test_msgr.cc:882). Same root cause. Because ASSERT_EQ
+  is fatal it returns from the test early, so client_msgr->shutdown()/wait() never run and
+  ~AsyncMessenger aborts on ceph_assert(!did_bind) at AsyncMessenger.cc:459 as a
+  consequence, not a separate bug. The fix is to relax the test's assertions; no product
+  bug. This is placed by the tree's conclusive crash/client/unexplained/gtest-failure-did-bind
+  path plus the ReconnectRaceTest fact, so it does not pin a source line (which varies
+  between the SEND_RECONNECT_OK and SESSION_RETRY assertions).
+examples:
+  - skanta-2026-10-17_23:46:38-rados-wip-bharath17-testing-20261016.230103-main-distro-default-trial/650895
+learned:
+- "2026-11-16 Claude (opus), from skanta-2026-10-17_23:46:38-rados-wip-bharath17-testing-20261016.230103-main-distro-default-trial/650895, as qa_triage (claude:opus+files) said"

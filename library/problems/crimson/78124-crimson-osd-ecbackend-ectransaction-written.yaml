@@ -1,0 +1,44 @@
+id: "78124"
+tracker: https://tracker.ceph.com/issues/78124
+title: "Crimson/OSD/ECBackend: ECTransaction: written_shards misses data shards 1..k-1, causing abort on EC pools with k>=2"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/70153
+    branch: main
+    fixed_in: v21.3.0-1128-g45cf397e7d
+tree: crash/client/unnamed
+match:
+  description: 'crimson-rados/'
+  reason: 'workunit test rados/test\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'daemon ceph\.osd\.\d+ is failed'
+  - file: teuthology.log
+    pattern: 'ERROR: Test api_\w+ timed out after \d+ seconds'
+  - file: teuthology.log
+    pattern: '\[ RUN      \] LibRados(Io|Aio)EC\w*ParamCombination/LibRados(Io|Aio)EC\w*\.(XattrsRoundTrip|RmXattr)'
+exclude:
+  - file: teuthology.log
+    pattern: "'osd objectstore': 'seastore'"
+notes: |
+  Crimson OSDs abort in ECTransaction::Generate::Generate (ECTransaction.cc) with
+  'Written shard not set, but messages present.' on the first metadata-only write
+  (setxattr, rmxattr) to an EC pool with k>=2. The pool is not a fast-EC pool
+  (allow_ec_optimizations is not set), but Crimson always uses the fast EC code, so
+  ECTransaction::Generate adds only parity shards and data shard 0 to written_shards
+  while attr_updates() writes setattrs on every shard the pool thinks primary-capable,
+  and the sanity check aborts. The OSD restarts and crashes again on the next such op.
+  In rados/test.sh the first EC xattr test (LibRadosIoEC.XattrsRoundTrip/0 or RmXattr)
+  starts and never finishes; the daemon watchdog reports osd.N failed seconds later and
+  later kills all daemons, and every following ceph_test_rados_api_* binary times out
+  (cluster.connect failed with error -110). A client's segfault in TearDownTestCase, as
+  ceph_test_rados_api_misc_pp's core here, is a later symptom of the dead cluster, not
+  the cause. The crimson OSD's stderr (with the abort) is not in teuthology.log or this
+  archive, so the match is by the watchdog line, the timeouts and the EC xattr test that
+  started. Not 78199 (ISA plugin with seastore; those jobs use seastore, which the
+  exclude check keeps out). Fix: PR 70153 (mon enables EC optimizations for Crimson EC
+  pools), merged in v21.3.0-1128-g45cf397e7d; backport tracked in 78406.
+examples:
+  - jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial/361587
+learned:
+- "2026-11-23 bob-analyst, from jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial/361587, as the Crimson reviewers, via qa_triage (bob-analyst) said"

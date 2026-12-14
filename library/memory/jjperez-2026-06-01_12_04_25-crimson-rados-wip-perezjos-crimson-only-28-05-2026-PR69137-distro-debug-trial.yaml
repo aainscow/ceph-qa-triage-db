@@ -1,0 +1,36 @@
+jobs:
+  cluster-log/health | WRN CEPHADM_DAEMON_PLACE_FAIL:
+    '70714':
+    - '251621'
+    - '251634'
+    - '251650'
+    - '251663'
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797':
+    - '251521'
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957':
+    - '251539'
+    - '251561'
+    - '251591'
+    - '251625'
+    - '251647'
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022':
+    - '251646'
+normalisation: 1
+run: jjperez-2026-06-01_12:04:25-crimson-rados-wip-perezjos-crimson-only-28-05-2026-PR69137-distro-debug-trial
+signatures:
+  cluster-log/health | WRN CEPHADM_DAEMON_PLACE_FAIL:
+    '70714': 4
+  'hung/command | exec: --invalidate=#; ceph daemon osd.# dump_store_shards''':
+    '76797': 1
+  'timeout/slow-ops/no-recovery-progress | wait_for_recovery: slow ops | wait_for_recovery: no recovery progress':
+    '75957': 5
+  workunit/unexplained | rbd/test_librbd.sh:
+    '77022': 1
+titles:
+  '70714': 'rados/cephadm: CEPHADM_DAEMON_PLACE_FAIL - Failed to extract uid/gid for path /var/lib/grafana'
+  '75957': void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)', abort(unexpected error)
+  '76797': '[crimson_fio_restart] Assertion shard_store.get_status() == true'
+  '77022': Crimson seastore OSD abort in the LBA mapping btree

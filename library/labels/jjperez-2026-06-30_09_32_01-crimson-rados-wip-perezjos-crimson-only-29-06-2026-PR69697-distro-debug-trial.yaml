@@ -1,0 +1,10 @@
+run: jjperez-2026-06-30_09:32:01-crimson-rados-wip-perezjos-crimson-only-29-06-2026-PR69697-distro-debug-trial
+jobs:
+  '327894':
+    problem: '72342'
+    by: the Crimson reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 12 jobs in 72342, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are jenkins-build-2026-09-05_06:05:31-crimson-rados-umbrella-distro-default-trial/539684, jjperez-2026-07-24_07:37:41-crimson-rados-wip-matanb-seastore-coll-batch-v4-distro-debug-trial/395497, jjperez-2026-07-24_07:37:41-crimson-rados-wip-matanb-seastore-coll-batch-v4-distro-debug-trial/395536, jjperez-2026-08-12_13:50:25-crimson-rados-wip-perezjos-crimson-only-03-08-2026-PR70085-distro-debug-trial/462232, jjperez-2026-08-12_13:50:25-crimson-rados-wip-perezjos-crimson-only-03-08-2026-PR70085-distro-debug-trial/462247.'
+    summary: A crimson OSD (osd.3) died on its own while the thrasher was not killing any OSD. radosbench then hung until MaxWhileTries. This matches tracker 72342 (log_operation assert), which the tool had left unmatched.
+    status: fail
+    description: crimson-rados/thrash/{0-crimson_install 0-size-min-size-overrides/3-size-2-min-size 1-pg-log-overrides/short_pg_log 2-recovery-overrides/{default} 3-osd-memory-limit/{osd-memory-default} clusters/{crimson-fixed-2} crimson-supported-all-distro/rocky_10 crimson_qa_overrides deploy/ceph objectstore/crimson_bluestore thrashers/{pggrow} thrashosds-health workloads/radosbench-high-concurrency}
+    reason: reached maximum tries (500) after waiting for 3000 seconds

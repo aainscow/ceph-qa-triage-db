@@ -1,0 +1,32 @@
+id: "75658"
+tracker: https://tracker.ceph.com/issues/75658
+title: "Crimson: segmentation fault when sending messages"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/72962
+    branch: main
+    fixed_in: v22.0.0-184-g54b759db6d
+also:
+  - "81919"
+tree: crash/signal/no-backtrace
+facts:
+  daemon_type: '^osd$'
+confirm:
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'crimson::net::IOHandler::send\('
+  - file: remote/*/log/ceph-osd.*.log*
+    pattern: 'Got SIGSEGV on shard \d+'
+notes: |
+  In Crimson, the IOHandler is not sharded: each connection has a single instance,
+  shared by the messenger core, its I/O core and every core that sends to it.
+  `send()` and `send_keepalive()` can run on any of them, and they look up the
+  connection's shard with `get_shard_id()`, which goes through the `shard_states`
+  pointer. Only the I/O core is supposed to touch `shard_states`, and it swaps the
+  pointer in `to_new_sid()` and `set_accepted_sid()`, so a sender on another core
+  can find it null or already freed, leading to a SIGSEGV in `IOHandler::send()`.
+  PR #72962 keeps the shard id in an atomic, and lets `get_shard_id()` read that
+  instead.
+examples:
+  - jjperez-2026-10-19_08:56:15-crimson-rados-wip-perezjos-crimson-only-15-10-2026-PR71760-distro-debug-trial/657442
+learned:
+- "2026-11-30 bob-analyst, from jjperez-2026-10-19_08:56:15-crimson-rados-wip-perezjos-crimson-only-15-10-2026-PR71760-distro-debug-trial/657442, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

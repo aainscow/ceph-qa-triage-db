@@ -1,0 +1,42 @@
+run: skanta-2026-11-03_03:25:30-rados-wip-bharath25-testing-20261102.043912-tentacle-distro-default-trial
+jobs:
+  '706803':
+    problem: '79946'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: I don''t believe this tracker matches. It is the same command that fails, but there is no sign of the handle_auth_bad_method log lines which are an important element of TR 79946.; this is the analyst''s answer, not theirs'
+    summary: Record 79946 missed this job due to overly strict check for mgr auth failure symptom
+    status: fail
+    description: rados/singleton/{all/rebuild-mondb mon_election/classic msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{stupid} base mem$/{normal-2} onode-segment$/{512K} write$/{v1/{compr$/{no$/{no}} v1}}}} rados supported-random-distro$/{ubuntu_latest}}
+    reason: 'Command failed on trial047 with status 1: "/bin/sh -c ''adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage rados --no-log-to-stderr --name=client.0 --pool=unique_pool_1 bench --concurrent-ios=16 --object-size=65536 --block-size=65536 30 write''"'
+  '706842':
+    problem: '80415'
+    by: a reviewer
+    why: I believe this is a match of 80415. The "Out of space ..." log line has debug level 10, so it may not be showing up if the test has a lower log level.
+    summary: 'osd.5 aborted in ReplicatedBackend::_do_push because it was failsafe-full (95%) after the uncapped radosbench populate run: this is 80415, but the tentacle build''s bare ceph_abort() logs ''abort() called'' instead of the ''Out of space'' text.'
+    status: dead
+    description: rados/singleton/{all/thrash-backfill-full mon_election/classic msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{btree} base mem$/{low} onode-segment$/{1M} write$/{v2/{compr$/{no$/{no}} v2}}}} rados supported-random-distro$/{centos_9.stream}}
+    reason: hit max job timeout
+  '706998':
+    problem: '76298'
+    by: a reviewer
+    why: I believe this does belong to TR 76298. Update the tree and make this a known problem.
+    summary: The OSDThrasher's test_pool_min_size failed with 'check for active or peered' MaxWhileTries (TR 76298); the watchdog killed the daemons and the job hung to the max job timeout. The 76298 record did not cover the hung path, so the tool called it new.
+    status: dead
+    description: rados/thrash-erasure-code/{ceph clusters/{fixed-4} ec_optimizations/ec_optimizations_off fast/normal mon_election/classic msgr-failures/osd-delay objectstore/{bluestore/{alloc$/{bitmap} base mem$/{low} onode-segment$/{none} write$/{random/{compr$/{yes$/{zstd}} random}}}} rados recovery-overrides/{more-async-partial-recovery} supported-random-distro$/{rpm_latest} thrashers/minsize_recovery thrashosds-health workloads/ec-rados-plugin=jerasure-k=8-m=6-crush}
+    reason: hit max job timeout
+  '706698':
+    problem: '82998'
+    by: a reviewer
+    why: I have now created a tracker for this issue. Update the tool to detect this issue. https://tracker.ceph.com/issues/82998
+    summary: read-balancer-operations workunit passed, but teardown failed on a transient PG_AVAILABILITY warning that the suite yaml does not ignore (tracker 82998); the tool called it new.
+    status: fail
+    description: rados/singleton-nomsgr/{all/read-balancer-operations mon_election/classic rados supported-random-distro$/{rpm_latest}}
+    reason: '"2026-11-03T05:08:31.002590+0000 mon.a (mon.0) 413 : cluster [WRN] Health check failed: Reduced data availability: 1 pg inactive (PG_AVAILABILITY)" in cluster log'
+  '706725':
+    problem: '82999'
+    by: a reviewer
+    why: I have made a tracker ticket for this issue, which is unrelated. 706725 - https://tracker.ceph.com/issues/82999
+    summary: rados/encoder on ubuntu_24.04 fails in the first install task because shaman has no ready reef builds for ubuntu/24.04/x86_64 (tracker 82999); the tool had no record for it.
+    status: fail
+    description: rados/encoder/{0-start 1-tasks supported-random-distro/{ubuntu_24.04}}
+    reason: Failed to fetch package version from https://shaman.ceph.com/api/search/?status=ready&project=ceph&flavor=default&distros=ubuntu%2F24.04%2Fx86_64&ref=reef

@@ -1,0 +1,32 @@
+id: "56652"
+tracker: https://tracker.ceph.com/issues/56652
+title: "cephadm/test_repos.sh: rllib.error.HTTPError: HTTP Error 504: Gateway Timeout"
+kind: infra
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/47269
+    branch: main
+    fixed_in: v17.0.0-13853-gf1cbe5225ec
+tree: workunit/set-e/test-repos-add-repo-shaman-http-error
+facts:
+  script: '^cephadm/test_repos\.sh$'
+confirm:
+  - file: teuthology.log
+    pattern: 'HTTP Error \d+.*shaman\.ceph\.com'
+exclude:
+  - file: teuthology.log
+    pattern: 'HTTP Error \d+.*shaman\.ceph\.com'
+notes: |
+  The original 2022 report (56652) was for the master-vs-main naming issue that
+  produced a traceback from cephadm add-repo --dev main, fixed by PR 47269
+  (test_repos master -> main). The fix is in current builds, so this record no
+  longer claims jobs: the exclude check rules out every job whose add-repo
+  failed with an HTTP error from shaman.ceph.com. Those are transient shaman
+  unavailability (typically 504 Gateway Timeout), and people file them in the
+  open tracker 58224, whose record holds them (also covering the chacra variant
+  at install time, tree infra/other).
+also:
+  - "58224"
+examples:
+  - yuriw-2026-07-28_17:11:12-rados-wip-yuri3-testing-20260728.135610-main-distro-default-trial/406311
+learned:
+- "2026-11-24 Bob, from lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261120.045904-main-distro-default-trial/785539, as a reviewer said"

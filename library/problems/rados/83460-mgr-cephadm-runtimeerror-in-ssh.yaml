@@ -1,0 +1,29 @@
+id: "83460"
+tracker: https://tracker.ceph.com/issues/83460
+title: "mgr/cephadm: RuntimeError in ssh.py _reset_cons during set-user - dictionary changed size during iteration"
+kind: product
+tree: command/error
+facts:
+  task: '^cephadm\.shell$'
+  error: 'Error EINVAL: Traceback'
+confirm:
+  - file: teuthology.log
+    pattern: 'File "/usr/share/ceph/mgr/cephadm/ssh\.py", line \d+, in _reset_cons'
+  - file: teuthology.log
+    pattern: 'RuntimeError: dictionary changed size during iteration'
+  - file: teuthology.log
+    pattern: 'ceph cephadm set-user'
+notes: |
+  Race condition in cephadm's SSH connection pool management. When reconfiguring SSH settings
+  (e.g., during 'ceph cephadm set-user'), the _reset_cons method iterates over self.cons.items()
+  without protection against concurrent modifications from other threads, causing RuntimeError.
+  
+  The error occurs in /usr/share/ceph/mgr/cephadm/ssh.py in _reset_cons:
+  for host, conn in self.cons.items() fails when another thread modifies the dictionary.
+  
+  Typically seen during sudo_hardening tests when switching SSH user back to root.
+examples:
+  - skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762795
+learned:
+- "2026-11-23 analyst, from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762795"
+- "2026-11-23 Claude (sonnet), from skanta-2026-11-13_23:02:36-rados-wip-bharath10-testing-20261109.054620-main-distro-default-trial/762795, as leesanders said"

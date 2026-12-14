@@ -1,0 +1,25 @@
+id: "76462"
+tracker: https://tracker.ceph.com/issues/76462
+title: "crimson/test_pg_subcommands.sh: failed"
+kind: test
+tree: workunit/set-e
+facts:
+  script: '^crimson/test_pg_subcommands\.sh$'
+match:
+  reason: 'workunit test crimson/test_pg_subcommands\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'Timed out waiting for pg \S+ query to succeed'
+notes: |
+  crimson/test_pg_subcommands.sh waits up to 120 s (_wait_for_pg_query_ok) for
+  `ceph --format json pg <pgid> query` to print valid JSON. The helper hides stderr
+  and ignores errors, and every attempt returned an empty string, although `ceph -s`
+  then shows HEALTH_OK and all PGs active+clean. The script prints 'Timed out waiting
+  for pg <pgid> query to succeed' and exits 1 under its own failure branch. No OSD
+  crashed or asserted. The tracker issue suspects the test itself; the logs do not
+  show why the query is empty, so the cause is not settled. The timeout line is
+  printed only by this test.
+examples:
+  - jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial/182517
+learned:
+- "2026-11-20 bob-analyst, from jjperez-2026-04-28_12:15:59-crimson-rados-wip-perezjos-crimson-only-28-04-2026-PR68340-distro-debug-trial/182517, as the Crimson reviewers, via qa_triage (bob-analyst) said"

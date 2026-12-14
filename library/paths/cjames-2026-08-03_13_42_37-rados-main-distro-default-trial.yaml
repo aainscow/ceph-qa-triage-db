@@ -1,0 +1,21 @@
+run: cjames-2026-08-03_13:42:37-rados-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '423783':
+    tree: crash/assert/specific
+    facts:
+      task: rados
+      source: osd/PrimaryLogPG.cc
+      line: '666'
+      message: FAILED ceph_assert(!get_acting_recovery_backfill().empty())
+      function: bool PrimaryLogPG::is_degraded_or_backfilling_object(const hobject_t&)
+      frames: PrimaryLogPG::maybe_handle_manifest_detail(boost::intrusive_ptr<OpRequest>, bool, std::shared_ptr<ObjectContext>) < PrimaryLogPG::do_op_impl(boost::intrusive_ptr<OpRequest>) < PrimaryLogPG::do_op(boost::intrusive_ptr<OpRequest>&)
+      daemon: osd.9
+      daemon_type: osd
+      host: trial030
+      top: PrimaryLogPG::maybe_handle_manifest_detail < PrimaryLogPG::do_op_impl < PrimaryLogPG::do_op < OSD::dequeue_op < ceph::osd::scheduler::PGOpItem::run
+      function_name: PrimaryLogPG::is_degraded_or_backfilling_object
+      caller: PrimaryLogPG::maybe_handle_manifest_detail
+      log: remote/trial030/log/ceph-osd.9.log.gz
+      thread_name: tp_osd_tp
+      before: 'osd.9 pg_epoch: 53 pg[4.0( v 48''21 (46''18,48''21] local-lis/les=33/34 n=4 ec=33/33 lis/c=33/33 les/c/f=34/34/0 sis=33) [3...'

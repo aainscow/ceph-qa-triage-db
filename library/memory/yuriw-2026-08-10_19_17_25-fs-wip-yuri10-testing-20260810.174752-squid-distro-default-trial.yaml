@@ -1,0 +1,17 @@
+jobs:
+  ? 'valgrind/Leak_StillReachable/glibc-dlopen-static-init | valgrind error: Leak_StillReachable malloc malloc _dl_new_object | valgrind Leak_StillReachable libceph-common dlopen static init'
+  : '74566':
+    - '453238'
+  ? 'valgrind/Leak_StillReachable/glibc-dlopen-static-init | valgrind error: Leak_StillReachable malloc | valgrind Leak_StillReachable libceph-common dlopen static init'
+  : '74566':
+    - '453006'
+    - '453132'
+normalisation: 1
+run: yuriw-2026-08-10_19:17:25-fs-wip-yuri10-testing-20260810.174752-squid-distro-default-trial
+signatures:
+  ? 'valgrind/Leak_StillReachable/glibc-dlopen-static-init | valgrind error: Leak_StillReachable malloc malloc _dl_new_object | valgrind Leak_StillReachable libceph-common dlopen static init'
+  : '74566': 1
+  ? 'valgrind/Leak_StillReachable/glibc-dlopen-static-init | valgrind error: Leak_StillReachable malloc | valgrind Leak_StillReachable libceph-common dlopen static init'
+  : '74566': 2
+titles:
+  '74566': Leak_StillReachable monitor valgrind error in glibc

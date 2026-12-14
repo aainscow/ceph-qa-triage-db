@@ -1,0 +1,46 @@
+id: "84435"
+tracker: https://tracker.ceph.com/issues/84435
+title: 'crimson/osd: boot metadata has no devices/device_ids/device_paths, so "ceph device ls" lists no devices for crimson OSDs (rados/cephadm/osds rm-zap-add, rm-zap-wait fail with EINVAL)'
+kind: product
+tree: command/error/osd-device-not-listed
+facts:
+  osd_type: '^crimson$'
+notes: |
+  The rados/cephadm/osds 2-ops tests rm-zap-add and rm-zap-wait (orch/cephadm/osds, which
+  rados/cephadm/osds links to) look up osd.1's device with
+  `DEVID=$(ceph device ls | grep osd.1 | awk '{print $1}')`, then HOST and DEV with
+  `ceph orch device ls | grep $DEVID`, and later run `ceph orch device zap $HOST $DEV --force`.
+  With crimson OSDs (the osd_type/crimson facet, cephadm override osd_type: crimson),
+  `ceph device ls` links no device to any OSD. crimson::osd::OSD::_send_boot puts only the
+  system info, osd_type, osd_objectstore and the seastore backend names into the MOSDBoot
+  metadata, never devices/device_ids/device_paths (classic OSD::_collect_metadata calls
+  store->get_devices and get_device_metadata). The mgr's DaemonState builds a daemon's device
+  map only from device_ids. So DEVID is empty ("+ DEVID=" in teuthology.log), the
+  `grep $DEVID` lookups print grep's usage, HOST and DEV are empty ("host , dev , devid"), and
+  the zap runs as `ceph orch device zap --force`. The mgr refuses that with
+  "Invalid command: missing required parameter hostname(<string>)" / "Error EINVAL: invalid
+  command", and cephadm exits with status 22. The mgr log shows the short metadata: the
+  "osd metadata" mon_command_ack payload is 887-889 bytes for crimson OSDs, against about 2843
+  for classic ones. No OSD crashes. The device inventory (`ceph orch device ls`) is complete;
+  only the OSD-to-device link is missing.
+  The tree node command/error answers osd-device-not-listed when teuthology.log has the empty
+  DEVID, then the zap with no host and path, then the refusal, and gives the fact
+  osd_type=crimson when the job's config deploys crimson OSDs. This record takes only those
+  jobs. rm-zap-flag on crimson also gets an empty DEVID but passes, because it quotes "$DEVID"
+  and never uses HOST/DEV. Job 845234 (rm-zap-wait, crimson, ubuntu 24.04, on trial007/trial150)
+  of the run below fails the same way as 845139 (rm-zap-add, ubuntu 26.04, on trial026): the
+  same empty DEVID for osd.1, bare zap and refusal, so the failure does not depend on the host,
+  the distro or which of the two 2-ops runs; it is the second example.
+  Tracker 54071 (rados/cephadm/osds: Invalid command: missing required parameter hostname)
+  has the same symptom with classic OSDs on pacific / ubuntu 18.04, which is a different
+  cause: it is not listed in `also`, and classic jobs at this branch are not claimed here.
+  Fix (not merged yet): crimson should report device metadata at boot
+  (FuturizedStore::get_devices, AlienStore forwarding to BlueStore::get_devices,
+  get_device_metadata in OSD::_send_boot). Until then the qa scripts could check
+  `test -n "$DEVID"`, or these 2-ops could be excluded from the crimson facet.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845139
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845234
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845139, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845234, as Claude Code for aainscow, as the reviewer said"

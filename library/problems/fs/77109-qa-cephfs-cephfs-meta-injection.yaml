@@ -1,0 +1,23 @@
+id: "77109"
+tracker: https://tracker.ceph.com/issues/77109
+title: "qa/cephfs: cephfs-meta-injection tool not packaged causing test failures"
+kind: test
+tree: test/unittest/cephfs-meta-injection-not-found
+match:
+  reason: 'test_meta_injection'
+confirm:
+  - file: teuthology.log
+    pattern: 'cephfs-meta-injection: command not found'
+notes: |
+  PR 56634 added qa/tasks/cephfs/test_meta_injection.py and meta-injection.yaml
+  to fs functional testing, invoking the cephfs-meta-injection binary. The tool
+  is built in-tree but not installed or packaged into the ceph-test/ceph-base packages
+  used in distro test environments, causing CommandFailedError status 127
+  (bash: cephfs-meta-injection: command not found).
+examples:
+  - mattywilliams-2026-12-11_09:26:22-fs-main-distro-default-trial/842299
+also:
+  - 78133
+  - 82372
+learned:
+- "2026-12-11 Bob, from mattywilliams-2026-12-11_09:26:22-fs-main-distro-default-trial/842299, as a reviewer said"

@@ -1,0 +1,10 @@
+run: yuriw-2026-09-04_14:38:08-upgrade-clients:client-upgrade-reef-squid-squid-release-distro-default-trial
+jobs:
+  '538265':
+    problem: '79948'
+    by: the QA reviewers and the tracker, via qa_triage (bob-analyst)
+    why: People placed 2 jobs that the tool placed in no known problem in 79948, this one among them.
+    summary: ceph-authtool (reef) on trial013 could not read a type-2 key that squid's ceph-authtool had generated for client.1; this is TR 79948, but its record only matched rados/thrash-old-clients jobs with --import-keyring.
+    status: fail
+    description: upgrade-clients:client-upgrade-reef-squid/client-upgrade-reef-squid/reef-client-x/rbd/{0-cluster/{openstack start} 1-install/reef-client-x 2-workload/rbd_notification_tests supported/centos_latest}
+    reason: 'Command failed on trial013 with status 1: "sudo adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage ceph-authtool /etc/ceph/ceph.keyring --name=mgr.x --cap mon ''allow profile mgr'' --cap osd ''allow *'' --cap mds ''allow *''"'

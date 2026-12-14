@@ -1,0 +1,40 @@
+id: "83525"
+tracker: https://tracker.ceph.com/issues/83525
+title: "PG 2.9 'marked LAGGY' warning from injected socket failures in rados/singleton"
+kind: test
+tree: cluster-log/message/laggy-socket-failures
+facts:
+  message: 'PG \S+ marked LAGGY'
+  reporter: '^osd\.'
+match:
+  description: 'rados/singleton/\{all/thrash-backfill-full\b'
+notes: |
+  Not a functional bug: a cluster-log ignorelist gap in
+  rados/singleton/all/thrash-backfill-full. The msgr-failures fragments inject messenger
+  socket failures ('ms inject socket failures: 1000' for msgr-failures/many), which keep
+  resetting OSD-to-OSD connections. A primary PG renews its read lease by sending pg_lease
+  to each replica every 8 seconds, each 16 seconds ahead, and advances readable_until only
+  once every replica has acked; a single lease or ack held up by an injected failure lets
+  readable_until run out. PrimaryLogPG::check_laggy then logs 'check_laggy mnow X >
+  readable_until Y', sets the PG laggy, and the OSD logs '[WRN] PG <pgid> marked LAGGY;
+  acting [...]' to the cluster log. The next lease clears it and the test carries on, but
+  the test's log-ignorelist has no 'marked LAGGY', so the teardown cluster-log scan fails
+  the job. In 783138 injected failures hit osd.0's connection to osd.1 at 09:34:26.832 and
+  09:34:34.833, osd.0 never acked the 09:34:34 lease for PG 2.9, and its last ack (ruub
+  226.174240112s) expired at 09:34:42.832; the thrasher killed no OSD, and osd.4, which it
+  had paused at 09:34:15, acked every lease.
+  The tree node cluster-log/message/laggy-socket-failures finds the reporting OSD's
+  check_laggy line and the injection setting; this record adds the test. Tracker 79576
+  (resolved, PR 72024) added '- marked LAGGY' only to osd-recovery, backfill-toofull and
+  ec-esb-fio; its record excludes thrash-backfill-full, so these jobs come here and not
+  there. The fix: add '- marked LAGGY' to thrash-backfill-full.yaml's log-ignorelist, or,
+  as a tracker comment suggests, to the msgr-failures fragments that inject socket
+  failures. A comment on 83525 reports the same warning in rados/basic (msgr-failures/many,
+  tasks/readwrite); those jobs are not claimed here, because the 79576 record still claims
+  LAGGY jobs outside thrash-backfill-full. A reviewer placed
+  yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845330
+  (same test, PG 2.9, acting [1,4,0]) here too.
+examples:
+  - skanta-2026-11-22_06:55:25-rados-wip-bharath24-testing-20261121.060642-main-distro-default-trial/783138
+learned:
+- "2026-12-14 opus, from skanta-2026-11-22_06:55:25-rados-wip-bharath24-testing-20261121.060642-main-distro-default-trial/783138, as Claude Code for aainscow, as the reviewer said"

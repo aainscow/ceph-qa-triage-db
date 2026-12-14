@@ -1,0 +1,11 @@
+run: yuriw-2026-12-12_01:25:32-rados-wip-yuri3-testing-20261211.211735-umbrella-distro-default-trial
+jobs:
+  '844764':
+    problem: '84386'
+    by: Claude Code for aainscow
+    why: 'Reviewing QA tracker 84368. The tool called this job new at infra/packages, but it is tracker 84386: on centos 9 ''sudo yum -y install ceph-radosgw'' (or the long ceph package list in rados/upgrade/parallel) fails because EPEL''s thrift0.25-0.25.0-2.el9 (security update FEDORA-EPEL-2026-c1e705f044, pushed stable 2026-12-12 00:48 UTC) obsoletes thrift-0.15.0-4.el9, and parquet-libs-9.0.0-17.el9 now needs libthrift-0.25.0.so while the older release builds being installed (reef 18.2.8, squid 19.2.2 / 19.2.7, tentacle 20.2.0 / 20.2.5) need libthrift-0.15.0.so and libparquet.so.900. teuthology.log has ''Problem: package thrift0.25-0.25.0-2.el9.x86_64 from epel obsoletes thrift <= 0.25.0-2.el9 provided by thrift-0.15.0-4.el9.x86_64 from epel''. 14 jobs of this run fail the same way (844764 844770 844856 844872 844938 844954 845037 845043 845136 845144 845223 845250 845303 845311, rados/thrash-old-clients, rados/upgrade/cephx/release-X and rados/upgrade/parallel), and Yuri filed 84386
+      for the same error across the squid 19.2.8 validation runs (rados, fs, orch, rgw, smoke, upgrade-clients). It is a repository change, not the code under test. The record should place every job whose install fails on this obsoletes conflict, whichever release is being installed.'
+    summary: 'The reef 18.2.8 ''yum -y install ceph-radosgw'' on centos 9 failed because EPEL''s thrift0.25-0.25.0-2.el9 obsoletes the thrift-0.15.0 that librados2 needs. This is tracker 84386, not a new problem: the infra/packages node now recognises the obsoletes conflict, and the 84386 record hangs there.'
+    status: fail
+    description: rados/thrash-old-clients/{0-distro$/{centos_9.stream} 0-size-min-size-overrides/2-size-2-min-size 1-install/reef backoff/peering_and_degraded ceph clusters/{three-plus-one} d-balancer/crush-compat mon_election/connectivity msgr-failures/few rados thrashers/careful thrashosds-health workloads/test_rbd_api}
+    reason: 'Command failed on trial073 with status 1: ''sudo yum -y install ceph-radosgw'''

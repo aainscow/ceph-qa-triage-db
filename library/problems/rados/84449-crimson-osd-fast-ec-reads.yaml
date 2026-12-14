@@ -1,0 +1,68 @@
+id: "84449"
+tracker: https://tracker.ceph.com/issues/84449
+title: 'crimson/osd: Fast EC reads abort in ECCommon::ReadPipeline::complete_read_op with interval_map.h:177 ceph_assert(len == s.length(v)): ECBackend::_read rounds the read up to a whole stripe past the end of the object'
+kind: product
+tree:
+  - crash/client/unexplained/crimson-ec-read-past-object-end
+  - crash/signal/no-backtrace/crimson-ec-read-past-object-end
+facts:
+  assert_function: '^interval_map::insert$'
+  assertion: '^len == s\.length\(v\)$'
+confirm:
+  - file: remote/*/log/*osd.*.log.gz
+    pattern: "interval_map\\.h:\\d+ : In function '[^']*interval_map<[^']*>::insert\\(.*ceph_assert\\(len == s\\.length\\(v\\)\\)"
+  - file: remote/*/log/*osd.*.log.gz
+    pattern: 'finish_single_request completing hoid=\S+ res=read_result_t\(r=0\b.*shard_want_to_read='
+notes: |
+  A crimson OSD aborts on ceph_assert(len == s.length(v)) in interval_map::insert
+  (src/common/interval_map.h), called from ECCommon::ReadPipeline::complete_read_op <
+  crimson::osd::ECBackend::handle_rep_read_reply, as it completes a client read of a Fast EC
+  (allow_ec_optimizations) pool. crimson's PGBackend::read (and sparse_read, cmp_ext and
+  checksum) calls ECBackend::_read, which rounds the extent up to whole stripes
+  (ro_offset_len_to_stripe_ro_offset_len) but does not clip it at the object's size. The shard
+  reads are trimmed at the object's end, but shard_want_to_read still asks for the whole last
+  chunk. So when the object's last stripe holds at most 12 KiB (with 16 KiB chunks), the
+  buffers that come back are shorter than the range inserted, and the interval_map assert
+  fires. On a degraded PG the same read aborts one step earlier, on ECCommon.cc's
+  ceph_assert(r == 0) in ClientReadCompleter::finish_single_request. That assert is generic
+  (84450's fast reads reach it too), so the tree does not take it alone as this issue.
+  The OSD's own log shows it: a 'finish_single_request completing hoid=... res=read_result_t(r=0'
+  line whose req shard_want_to_read reaches past buffers_read (plus zeros_for_decode) on each
+  shard it read, then, on the same reactor, the assert and 'Aborting Got SIGABRT'. The record's
+  confirm checks that an OSD's own log has both the assert and such a successful read
+  completion. The facts (assert_function interval_map::insert, assertion len == s.length(v))
+  come only from the branch's check, which also requires the shortfall and that this OSD died
+  first. Every primary that serves such a read aborts within milliseconds of the others, about
+  10 s after the workload's pool is created. teuthology.log does not show the crash, as a
+  crimson OSD writes it only to its own log. The daemon watchdog reports the OSDs failed and
+  barks 300 s later ('The WatchDog barked due to Daemon ceph.osd.N has failed').
+  The tree reaches it at two places, with the same check. Where teuthology cannot name the
+  cores, it takes them for a client's and reaches crash/client/unexplained (845149). Where it
+  names an OSD's core, it reaches crash/signal/no-backtrace, whose sentence follows that core
+  even when that OSD died later (844747: osd.10's core, reported dead 27 s after the first
+  four). Both nodes read the own logs of the OSDs in the watchdog's first report and answer
+  crimson-ec-read-past-object-end only when the first of them to die aborted on this assert,
+  right after a completion line on the same reactor that wanted more of its shards than they
+  returned, and no later than the report.
+  In 844747 osd.0 (PG 3.6s0) completed a client's [read 0~1] of trial07930764-23, a 9306-byte
+  object rounded up to 'to_read 0,32768,0', and aborted at 04:36:23,209. osd.12, 11 and 3
+  aborted within 7 ms; the watchdog reported the four at 04:36:32 and barked at 04:41:33. In
+  845149 osd.2, 13 and 10 aborted at 07:36:37,870-,879 on reads 4 to 12 KiB short. The watchdog
+  reported them at 07:36:46 and barked at 07:41:48. 844926 of the same run, which the tracker
+  also lists (osd.13), reaches crash/signal/no-backtrace too, and the same check places it.
+  In 845097 an OSD hit this only after osd.3 had died on 74203's wrong-core assert, so that
+  job is 74203's: the checks take a job only when the earliest death among the
+  first-reported OSDs is this one.
+  Not 84450: there a fast_read completes with fewer shards than processed_read_requests
+  counts (do_redundant_reads: 1). Not 74203: no enter_maybe_sync stage.core assert. Not 84448:
+  no mini_flat_map range_check. Not 78400: that is classic OSDs reading shards truncated by
+  the write bug of 77276, a different cause. 83929 is the change that added the crimson
+  osd_type facet to the rados suites, which first ran these jobs, not a cause. The issue is
+  New, with no fix.
+examples:
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845149
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844747
+  - yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844926
+learned:
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/845149, as Claude Code for aainscow, as the reviewer said"
+- "2026-12-14 opus, from yuriw-2026-12-12_01:25:15-rados-wip-yuri6-testing-20261211.211742-main-distro-default-trial/844747, as Claude Code for aainscow, as the reviewer said"

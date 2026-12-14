@@ -1,0 +1,21 @@
+run: skanta-2026-11-22_04:14:32-rados-wip-bharath33-testing-20261121.050659-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '780911':
+    tree: workunit/unexplained/sys-getrefcount-assertion
+    facts:
+      workunit: rados/test_python.sh
+      task: workunit
+      script: rados/test_python.sh
+  '780915':
+    tree: workunit/unexplained/cephadm-module-resource-tracker-broken-pipe
+    facts:
+      workunit: mgr/test_mgr_module_loading_time.sh
+      task: workunit
+      script: mgr/test_mgr_module_loading_time.sh
+  '780931':
+    tree: workunit/unexplained/cephadm-module-resource-tracker-broken-pipe
+    facts:
+      workunit: mgr/test_mgr_module_loading_time.sh
+      task: workunit
+      script: mgr/test_mgr_module_loading_time.sh

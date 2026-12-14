@@ -1,0 +1,40 @@
+jobs:
+  'command/timed-out | ceph osd dump: timed out':
+    '72778':
+    - '81332'
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169':
+    - '81313'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169':
+    - '81322'
+    - '81337'
+  timeout/unexplained | MaxWhileTries:
+    '72778':
+    - '81328'
+    '73169':
+    - '81358'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '72778':
+    - '81283'
+    - '81367'
+    '73169':
+    - '81311'
+normalisation: 1
+run: matan-2026-03-04_08:19:06-crimson-rados-wip-logstoremanager-distro-debug-trial
+signatures:
+  'command/timed-out | ceph osd dump: timed out':
+    '72778': 1
+  'timeout/slow-ops | MaxWhileTries: slow ops':
+    '73169': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '73169': 2
+  timeout/unexplained | MaxWhileTries:
+    '72778': 1
+    '73169': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '72778': 2
+    '73169': 1
+titles:
+  '72778': 'crimson-debug: Health check failure - SLOW_OPS (osd.0 blocked for 32s)'
+  '73169': wait_for_recovery is failing with few PGs unable to complete recovery

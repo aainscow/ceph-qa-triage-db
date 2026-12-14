@@ -1,0 +1,42 @@
+jobs:
+  cluster-log/health | WRN BLUESTORE_SLOW_OP_ALERT:
+    '68337':
+    - '773840'
+  ? 'crash/assert/specific/replica-ec-checksum-async-read | osd osd/PrimaryLogPG.h FAILED ceph_assert(m) in virtual const pg_missing_const_i& PrimaryLogPG::get_shard_missing(pg_shard_t) const | get_shard_missing: replica EC direct read with a checksum op queued an async EC read'
+  : '83357':
+    - '773790'
+    - '773863'
+  infra/build | build:
+    '83013':
+    - '773864'
+  ? 'test/unittest/dashboard-port-reset | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module: ConnectionRefusedError: [Errno #] Connection refused | dashboard restarted on default port # after config reset removed ssl_server_port'
+  : '70669':
+    - '773849'
+  ? 'timeout/unexplained/thrasher-min-size-pgs-not-active | MaxWhileTries | OSDThrasher test_pool_min_size: PGs not active or peered'
+  : '76298':
+    - '773744'
+  workunit/standalone | mon/mon-bind.sh TEST_mon_client_connect:
+    '80756':
+    - '773906'
+normalisation: 1
+run: jayaprakash-2026-11-19_17:04:34-rados-wip-jaya-bs-testing2-18-11-2026-distro-default-trial
+signatures:
+  cluster-log/health | WRN BLUESTORE_SLOW_OP_ALERT:
+    '68337': 1
+  ? 'crash/assert/specific/replica-ec-checksum-async-read | osd osd/PrimaryLogPG.h FAILED ceph_assert(m) in virtual const pg_missing_const_i& PrimaryLogPG::get_shard_missing(pg_shard_t) const | get_shard_missing: replica EC direct read with a checksum op queued an async EC read'
+  : '83357': 2
+  infra/build | build:
+    '83013': 1
+  ? 'test/unittest/dashboard-port-reset | tasks.mgr.dashboard.test_mgr_module.MgrModuleTest.test_list_enabled_module: ConnectionRefusedError: [Errno #] Connection refused | dashboard restarted on default port # after config reset removed ssl_server_port'
+  : '70669': 1
+  ? 'timeout/unexplained/thrasher-min-size-pgs-not-active | MaxWhileTries | OSDThrasher test_pool_min_size: PGs not active or peered'
+  : '76298': 1
+  workunit/standalone | mon/mon-bind.sh TEST_mon_client_connect:
+    '80756': 1
+titles:
+  '68337': OSD(s) experiencing slow operations in BlueStore (BLUESTORE_SLOW_OP_ALERT) in cluster log
+  '70669': 'ERROR: test_list_enabled_module: cephfs resource temporarily unavailable'
+  '76298': rados/thrash-erasure-code failure - not all PGs are active or peered
+  '80756': 'qa/standalone/mon/mon-bind.sh: TEST_mon_client_connect fails from error pinging monitor'
+  '83013': Failed to find Rocky10 packages despite building successfully
+  '83357': 'rados/thrash-erasure-code: osd.3, a replica of EC PG 3.14, asserted ceph_assert(m) in PrimaryLogPG::get_shard_missing()'

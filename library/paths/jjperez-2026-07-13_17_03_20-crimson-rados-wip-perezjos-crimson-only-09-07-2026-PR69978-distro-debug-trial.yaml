@@ -1,0 +1,15 @@
+run: jjperez-2026-07-13_17:03:20-crimson-rados-wip-perezjos-crimson-only-09-07-2026-PR69978-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '361557':
+    tree: crash/client/unnamed
+    facts:
+      task: workunit
+      core: ceph_test_rados_api_lock_pp
+      program: ceph_test_rados_api_lock_pp
+  '361587':
+    tree: crash/client/unnamed
+    facts:
+      task: workunit
+      core: ceph_test_rados_api_misc_pp
+      program: ceph_test_rados_api_misc_pp

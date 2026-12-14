@@ -1,0 +1,25 @@
+id: "67244"
+tracker: https://tracker.ceph.com/issues/67244
+title: "mon/test_mon_osdmap_prune.sh: Calling `ceph osd getmap` results in a coredump"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/64756
+    branch: main
+    fixed_in: v20.3.0-3619-g50d5b6833e
+tree: crash/client/unnamed
+confirm:
+  - file: teuthology.log
+    pattern: "core looks like: .* from '.*ceph osd getmap"
+also:
+  - 71972
+notes: |
+  Calling `ceph osd getmap <epoch>` dumps core during mon/test_mon_osdmap_prune.sh.
+  The relock sequence in MonClient::shutdown() allowed a scheduled MonClient::tick()
+  timer event to fire unsynchronized during shutdown when config structures (md_config_t)
+  were already being torn down, causing SIGSEGV in MonClient::_un_backoff ->
+  md_config_t::find_option.
+  Fixed in PR #64756 by synchronizing MonClient::tick() with MonClient::shutdown().
+examples:
+  - skanta-2026-06-10_03:59:16-rados-wip-bharath6-testing-2026-06-10-0655-squid-distro-default-trial/282247
+learned:
+- "2026-11-12 bob-analyst, from skanta-2026-06-10_03:59:16-rados-wip-bharath6-testing-2026-06-10-0655-squid-distro-default-trial/282247, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

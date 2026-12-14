@@ -1,0 +1,10 @@
+run: skanta-2026-11-22_04:11:52-rados-wip-bharath29-testing-20261121.045602-main-distro-default-trial
+jobs:
+  '780881':
+    problem: '83839'
+    by: the RADOS wiki reviewers, via qa_triage (bob-analyst)
+    why: 'People placed 1 jobs in 83839, this one among them, and no record names it yet: the tool placed them in no known problem. A record for it should place them all; others are .'
+    summary: 'The OSD revive failed because systemd could not spawn the OSD unit ("Failed to spawn executor: Device or resource busy"). The thrasher failed, the watchdog killed the cluster and radosbench timed out; this is tracker 83839.'
+    status: fail
+    description: rados/thrash-old-clients/{0-size-min-size-overrides/3-size-2-min-size 1-install/umbrella backoff/normal ceph clusters/{three-plus-one} d-balancer/crush-compat mon_election/classic msgr-failures/osd-delay rados rocky_10 thrashers/default thrashosds-health workloads/radosbench}
+    reason: reached maximum tries (500) after waiting for 3000 seconds

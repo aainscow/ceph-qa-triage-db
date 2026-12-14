@@ -1,0 +1,56 @@
+id: "77022"
+tracker: https://tracker.ceph.com/issues/77022
+title: "Crimson seastore OSD abort in the LBA mapping btree"
+kind: product
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/70418
+    branch: main
+    fixed_in: v21.3.0-1329-gb385483049
+tree:
+  - workunit/unexplained
+  - crash/signal/no-backtrace/fixed-kv-btree-key-mismatch
+facts:
+  workunit: '^rbd/(?!test_librbd_python)'
+match:
+  description: 'crimson-rados/'
+confirm:
+  - file: teuthology.log
+    pattern: "'osd objectstore': 'seastore'|osd objectstore = seastore"
+  - file: teuthology.log
+    pattern: 'daemon ceph\.osd\.\d+ is failed for ~\d+s'
+  - file: teuthology.log
+    pattern: 'daemon_watchdog:BARK! unmounting mounts and killing all daemons'
+notes: |
+  A crimson OSD on seastore aborts in the LBA mapping btree (fixed_kv_btree.h): either
+  ceph_assert(key == ret.get_key()) in FixedKVBtree::make_partial_iter, or abort() in the
+  get_leaf_node lambda after "leaf fixedkv extent checksum inconsistent". The cause is a
+  stale on-page checksum: when a rewrite transaction publishes via no-conflict handoff,
+  merge_content_to updated an already CRC-stamped fixedkv page (LBALeafNode or
+  FixedKVInternalNode) and refreshed last_committed_crc but not the in-extent checksum, so
+  the page was written with a stale stamp and a later cold read aborted. Fixed by PR 70418
+  (v21.3.0-1329-gb385483049); the umbrella backport is #79021, so umbrella builds before it
+  (such as ceph-21.1.0-228) still have the bug and their jobs are duplicates, not
+  seen-after-fix.
+  In these jobs the abort is in the OSD's own log (/var/log/ceph/ceph-osd.N.log), which may
+  not be archived, and teuthology.log has no assert or signal line. What the job shows is
+  the workunit going silent mid-test, the daemon watchdog reporting OSDs failed ('daemon
+  ceph.osd.N is failed for ~0s') and, after the OSDs stay down about 300 s, barking
+  ('BARK! unmounting mounts and killing all daemons'), and the workunit hanging until its
+  timeout (status 124). The BARK line is what tells these jobs from passing jobs of the same
+  run, which also log short 'is failed for' lines. The seastore check reads either the
+  ctx.config dict ('osd objectstore': 'seastore'), which teuthology.log truncates in some
+  jobs, or the conf line 'osd objectstore = seastore' the ceph task logs. The confirm checks
+  are symptoms, so the cause is taken from the tracker; if an OSD log is archived, confirm
+  the abort there.
+  When the OSD log is archived, the tree reads it at crash/signal/no-backtrace (a crimson
+  OSD logs 'Got SIGABRT', not 'Caught signal', so teuthology.log has no crash) and answers
+  fixed-kv-btree-key-mismatch when it finds the make_partial_iter assert; the umbrella job
+  423414 is such a job.
+  rbd/test_librbd_python.sh jobs are left out: they hang the same way but were not shown
+  to be this bug. The tracker itself names job 244799 as its first sighting.
+examples:
+  - jjperez-2026-05-28_08:53:52-crimson-rados-wip-perezjos-crimson-only-27-05-2026-PR69120-distro-debug-trial/244799
+  - jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial/423414
+learned:
+- "2026-11-21 bob-analyst, from jjperez-2026-05-28_08:53:52-crimson-rados-wip-perezjos-crimson-only-27-05-2026-PR69120-distro-debug-trial/244799, as the Crimson reviewers, via qa_triage (bob-analyst) said"
+- "2026-11-30 bob-analyst, from jenkins-build-2026-08-03_06:06:52-crimson-rados-umbrella-distro-default-trial/423414, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

@@ -1,0 +1,35 @@
+run: lflores-2026-11-23_15:31:46-rados-wip-vallari-testing-20261120.045904-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '785438':
+    tree: workunit/gtest
+    facts:
+      workunit: cls/test_cls_rgw.sh
+      task: workunit
+      test: TestClsRgw.gc_defer/FastEC,
+      script: cls/test_cls_rgw.sh
+  '785441':
+    tree: crash/assert/specific/replica-ec-checksum-async-read
+    facts:
+      task: print
+      source: osd/PrimaryLogPG.h
+      line: '425'
+      message: FAILED ceph_assert(m)
+      function: virtual const pg_missing_const_i& PrimaryLogPG::get_shard_missing(pg_shard_t) const
+      frames: ECCommon::ReadPipeline::get_all_avail_shards(hobject_t const&, bitset_set<128ul, shard_id_t>&, mini_flat_map<shard_id_t, pg_shard_t, signed char>&, bool, int, bool, std::optional<std::set<pg_shard_t, std::less<pg_shard_t>, std::allocator<pg_shard_t> > > const&) < ECCommon::ReadPipeline::select_shards_for_read(hobject_t const&, bitset_set<128ul, shard_id_t> const&, bool, bool, std::optional<std::set<pg_shard_t, std::less<pg_shard_t>, std::allocator<pg_shard_t> > > const&) < ECCommon::ReadPipeline::get_min_avail_to_read_shards(hobject_t const&, bool, bool, ECCommon::read_request_t&, std::optional<std::set<pg_shard_t, std::less<pg_shard_t>, std::allocator<pg_shard_t> > > const&)
+      daemon: osd.15
+      daemon_type: osd
+      host: trial193
+      top: ECCommon::ReadPipeline::get_all_avail_shards < ECCommon::ReadPipeline::select_shards_for_read < ECCommon::ReadPipeline::get_min_avail_to_read_shards < ECCommon::ReadPipeline::objects_read_and_reconstruct < ECBackend::objects_read_async
+      function_name: PrimaryLogPG::get_shard_missing
+      caller: ECCommon::ReadPipeline::get_all_avail_shards
+      log: remote/trial193/log/ceph-osd.15.log.gz
+      object: 3:fed4807c:::trial19317433-31:head
+  '785539':
+    tree: workunit/set-e/test-repos-add-repo-shaman-http-error
+    facts:
+      workunit: cephadm/test_repos.sh
+      task: workunit
+      script: cephadm/test_repos.sh
+      command: tmp.*/tmp.* -v add-repo --dev main
+      error: 'Traceback (most recent call last):'

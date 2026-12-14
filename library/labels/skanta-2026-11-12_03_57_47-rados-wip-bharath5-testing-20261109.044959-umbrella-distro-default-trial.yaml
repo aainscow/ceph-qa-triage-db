@@ -1,0 +1,10 @@
+run: skanta-2026-11-12_03:57:47-rados-wip-bharath5-testing-20261109.044959-umbrella-distro-default-trial
+jobs:
+  '750648':
+    problem: '79946'
+    by: qa_triage (bob+files)
+    why: 'a reviewer doubted it: Can''t see any auth failures, despite the rebuilt mondb signature; this is the analyst''s answer, not theirs'
+    summary: The mondb rebuild dropped client.0's key, so the second radosbench run (client.0) could not authenticate; this is TR 79946, and its fix (PR 71654) is not in this build.
+    status: fail
+    description: rados/singleton/{all/rebuild-mondb mon_election/classic msgr-failures/few msgr/async-v1only objectstore/{bluestore/{alloc$/{bitmap} base mem$/{normal-1} onode-segment$/{512K} write$/{v2/{compr$/{yes$/{zlib}} v2}}}} rados supported-random-distro/{rocky_10}}
+    reason: 'Command failed on trial116 with status 1: "/bin/sh -c ''adjust-ulimits ceph-coverage /home/ubuntu/cephtest/archive/coverage rados --no-log-to-stderr --name=client.0 --pool=unique_pool_1 bench --concurrent-ios=16 --object-size=65536 --block-size=65536 30 write''"'

@@ -1,0 +1,9 @@
+run: skanta-2026-11-22_04:11:52-rados-wip-bharath29-testing-20261121.045602-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '780881':
+    tree: timeout/unexplained/osd-revive-systemd-spawn-failed
+    facts:
+      task: full_sequential
+      wait: MaxWhileTries
+      systemd_error: 'Failed to spawn executor: Device or resource busy'

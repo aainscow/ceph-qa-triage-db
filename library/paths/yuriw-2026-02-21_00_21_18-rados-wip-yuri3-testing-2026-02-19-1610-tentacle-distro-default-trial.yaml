@@ -1,0 +1,10 @@
+run: yuriw-2026-02-21_00:21:18-rados-wip-yuri3-testing-2026-02-19-1610-tentacle-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '62071':
+    tree: valgrind/InvalidRead
+    facts:
+      task: workunit
+      kind: InvalidRead
+      frames: should_gather<30, 1> operator()<ceph::common::CephContext*, ceph_subsys_id_t, int> AsyncConnection::mark_down()
+      daemons: ''

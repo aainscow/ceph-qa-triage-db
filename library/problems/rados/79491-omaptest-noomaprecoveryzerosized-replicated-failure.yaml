@@ -1,0 +1,32 @@
+id: "79491"
+tracker: https://tracker.ceph.com/issues/79491
+title: "OmapTest.NoOmapRecoveryZeroSized/Replicated failure"
+kind: test
+fixes:
+  - pr: https://github.com/ceph/ceph/pull/71289
+    branch: main
+    fixed_in: v21.3.0-2645-gd225cfcfaa
+tree: workunit/gtest/omap-test-not-filtered
+facts:
+  test: '^OmapTest\.NoOmapRecoveryZeroSized/'
+match:
+  reason: 'workunit test rados/test\.sh'
+confirm:
+  - file: teuthology.log
+    pattern: 'api_omap_pp: \[  FAILED  \] OmapTest\.NoOmapRecoveryZeroSized/\w+, where GetParam'
+notes: |
+  The suite injects errors itself (thrashosds) and runs rados/test.sh --external-error-inject,
+  which skips gtests whose names contain DoesErrorInject. The omap recovery tests set a
+  pg-upmap that swaps the PG's first and last OSDs and wait 60 s for it
+  (PoolTypeTestFixture::wait_for_upmap, test_pool_types.cc). OmapTest.NoOmapRecoveryZeroSized
+  was not named DoesErrorInject, so it ran under the thrasher, whose primary-affinity, out/in
+  and upmap changes kept the wanted primary from taking over: res2 is -110 (ETIMEDOUT).
+  The failed workunit, the gtest FAILED line and the -110 are symptoms; the cause is a test
+  that does its own error inject but was not marked so. Fix: PR 71289 renames the test so
+  that --external-error-inject filters it; it is not in builds before
+  v21.3.0-2645-gd225cfcfaa. Related to 78294, which covers the other omap recovery tests
+  when the flag is not passed.
+examples:
+  - pdonnell-2026-08-11_03:33:58-rados-wip-pdonnell-testing-20260811.003705-distro-default-trial/454662
+learned:
+- "2026-11-12 bob-analyst, from pdonnell-2026-08-11_03:33:58-rados-wip-pdonnell-testing-20260811.003705-distro-default-trial/454662, as the QA reviewers and the tracker, via qa_triage (bob-analyst) said"

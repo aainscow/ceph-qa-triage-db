@@ -1,0 +1,800 @@
+# How often the jobs people answered that qa_triage placed in each problem were placed
+# rightly, from qa_triage remember: report.PRECISION.
+'24347':
+  placed: 1
+  right: 1
+'46877':
+  placed: 1
+  right: 1
+'48896':
+  placed: 1
+  right: 1
+'51370':
+  placed: 1
+  right: 1
+'52109':
+  placed: 68
+  right: 58
+'55838':
+  placed: 1
+  right: 1
+'55854':
+  placed: 4
+  right: 4
+'56097':
+  placed: 3
+  right: 3
+'58224':
+  placed: 28
+  right: 26
+'59079':
+  placed: 46
+  right: 46
+'59335':
+  placed: 2
+  right: 2
+'63192':
+  placed: 5
+  right: 5
+'63784':
+  placed: 5
+  right: 3
+'64872':
+  placed: 2
+  right: 2
+'65449':
+  placed: 1
+  right: 1
+'65728':
+  placed: 25
+  right: 25
+'66881':
+  placed: 5
+  right: 5
+'67244':
+  placed: 1
+  right: 1
+'67555':
+  placed: 13
+  right: 11
+'68337':
+  placed: 27
+  right: 25
+'68518':
+  placed: 1
+  right: 1
+'68586':
+  placed: 61
+  right: 60
+'68649':
+  placed: 1
+  right: 1
+'68668':
+  placed: 35
+  right: 34
+'68669':
+  placed: 3
+  right: 3
+'68960':
+  placed: 24
+  right: 10
+'69497':
+  placed: 2
+  right: 2
+'69646':
+  placed: 2
+  right: 2
+'69954':
+  placed: 15
+  right: 15
+'70142':
+  placed: 1
+  right: 1
+'70279':
+  placed: 1
+  right: 1
+'70320':
+  placed: 7
+  right: 7
+'70501':
+  placed: 20
+  right: 3
+'70697':
+  placed: 2
+  right: 2
+'70714':
+  placed: 7
+  right: 7
+'70716':
+  placed: 15
+  right: 15
+'71005':
+  placed: 34
+  right: 34
+'71118':
+  placed: 6
+  right: 4
+'71181':
+  placed: 3
+  right: 3
+'71344':
+  placed: 24
+  right: 24
+'71506':
+  placed: 2
+  right: 2
+'71631':
+  placed: 4
+  right: 4
+'71816':
+  placed: 109
+  right: 109
+'71830':
+  placed: 1
+  right: 0
+'72312':
+  placed: 4
+  right: 3
+'72342':
+  placed: 3
+  right: 1
+'72380':
+  placed: 2
+  right: 2
+'72462':
+  placed: 2
+  right: 1
+'72747':
+  placed: 29
+  right: 29
+'72888':
+  placed: 29
+  right: 28
+'72945':
+  placed: 18
+  right: 18
+'73246':
+  placed: 4
+  right: 4
+'73249':
+  placed: 4
+  right: 3
+'73278':
+  placed: 40
+  right: 40
+'73314':
+  placed: 29
+  right: 1
+'73630':
+  placed: 5
+  right: 4
+'73921':
+  placed: 10
+  right: 10
+'73946':
+  placed: 1
+  right: 1
+'74074':
+  placed: 38
+  right: 38
+'74148':
+  placed: 17
+  right: 16
+'74149':
+  placed: 15
+  right: 15
+'74178':
+  placed: 15
+  right: 14
+'74332':
+  placed: 83
+  right: 81
+'74501':
+  placed: 3
+  right: 3
+'74517':
+  placed: 60
+  right: 60
+'74518':
+  placed: 13
+  right: 13
+'74523':
+  placed: 47
+  right: 47
+'74524':
+  placed: 89
+  right: 88
+'74525':
+  placed: 63
+  right: 63
+'74566':
+  placed: 5
+  right: 5
+'74574':
+  placed: 2
+  right: 0
+'74577':
+  placed: 8
+  right: 8
+'74604':
+  placed: 1
+  right: 0
+'74605':
+  placed: 8
+  right: 8
+'74607':
+  placed: 9
+  right: 9
+'74610':
+  placed: 1
+  right: 1
+'74678':
+  placed: 2
+  right: 2
+'74701':
+  placed: 15
+  right: 8
+'74708':
+  placed: 12
+  right: 12
+'74717':
+  placed: 11
+  right: 10
+'74754':
+  placed: 4
+  right: 4
+'74765':
+  placed: 4
+  right: 4
+'74774':
+  placed: 4
+  right: 4
+'74794':
+  placed: 25
+  right: 24
+'74798':
+  placed: 11
+  right: 4
+'74800':
+  placed: 7
+  right: 6
+'74801':
+  placed: 4
+  right: 3
+'74818':
+  placed: 5
+  right: 4
+'74819':
+  placed: 12
+  right: 12
+'74827':
+  placed: 32
+  right: 32
+'74860':
+  placed: 7
+  right: 7
+'74873':
+  placed: 11
+  right: 10
+'75007':
+  placed: 2
+  right: 2
+'75048':
+  placed: 1
+  right: 1
+'75074':
+  placed: 5
+  right: 0
+'75133':
+  placed: 5
+  right: 5
+'75208':
+  placed: 14
+  right: 14
+'75211':
+  placed: 4
+  right: 3
+'75212':
+  placed: 1
+  right: 1
+'75216':
+  placed: 28
+  right: 27
+'75218':
+  placed: 31
+  right: 29
+'75358':
+  placed: 5
+  right: 3
+'75360':
+  placed: 5
+  right: 5
+'75381':
+  placed: 2
+  right: 2
+'75406':
+  placed: 36
+  right: 36
+'75414':
+  placed: 14
+  right: 13
+'75415':
+  placed: 2
+  right: 2
+'75430':
+  placed: 7
+  right: 7
+'75440':
+  placed: 1
+  right: 1
+'75488':
+  placed: 36
+  right: 36
+'75513':
+  placed: 5
+  right: 5
+'75570':
+  placed: 15
+  right: 14
+'75593':
+  placed: 1
+  right: 1
+'75658':
+  placed: 1
+  right: 1
+'75695':
+  placed: 3
+  right: 3
+'75738':
+  placed: 1
+  right: 1
+'75763':
+  placed: 17
+  right: 17
+'75764':
+  placed: 47
+  right: 47
+'75778':
+  placed: 3
+  right: 2
+'75821':
+  placed: 7
+  right: 7
+'75852':
+  placed: 4
+  right: 4
+'75962':
+  placed: 1
+  right: 1
+'76020':
+  placed: 1
+  right: 1
+'76028':
+  placed: 30
+  right: 30
+'76030':
+  placed: 1
+  right: 1
+'76196':
+  placed: 57
+  right: 21
+'76213':
+  placed: 3
+  right: 3
+'76287':
+  placed: 33
+  right: 28
+'76294':
+  placed: 4
+  right: 4
+'76295':
+  placed: 7
+  right: 7
+'76297':
+  placed: 40
+  right: 38
+'76298':
+  placed: 15
+  right: 14
+'76390':
+  placed: 3
+  right: 3
+'76397':
+  placed: 2
+  right: 2
+'76408':
+  placed: 3
+  right: 3
+'76462':
+  placed: 12
+  right: 12
+'76466':
+  placed: 1
+  right: 1
+'76469':
+  placed: 36
+  right: 31
+'76470':
+  placed: 100
+  right: 99
+'76471':
+  placed: 1
+  right: 1
+'76472':
+  placed: 55
+  right: 53
+'76473':
+  placed: 23
+  right: 23
+'76549':
+  placed: 2
+  right: 2
+'76600':
+  placed: 2
+  right: 1
+'76797':
+  placed: 13
+  right: 3
+'76927':
+  placed: 33
+  right: 33
+'76942':
+  placed: 1
+  right: 1
+'76954':
+  placed: 1
+  right: 1
+'76957':
+  placed: 1
+  right: 1
+'76980':
+  placed: 7
+  right: 7
+'76981':
+  placed: 4
+  right: 4
+'76991':
+  placed: 1
+  right: 1
+'76992':
+  placed: 1
+  right: 1
+'77022':
+  placed: 18
+  right: 7
+'77053':
+  placed: 7
+  right: 7
+'77096':
+  placed: 1
+  right: 1
+'77106':
+  placed: 69
+  right: 68
+'77110':
+  placed: 14
+  right: 13
+'77113':
+  placed: 3
+  right: 2
+'77130':
+  placed: 41
+  right: 40
+'77248':
+  placed: 21
+  right: 19
+'77250':
+  placed: 9
+  right: 9
+'77379':
+  placed: 1
+  right: 1
+'77382':
+  placed: 3
+  right: 3
+'77415':
+  placed: 2
+  right: 2
+'77416':
+  placed: 1
+  right: 1
+'77417':
+  placed: 29
+  right: 19
+'77443':
+  placed: 5
+  right: 5
+'77459':
+  placed: 33
+  right: 33
+'77461':
+  placed: 2
+  right: 2
+'77629':
+  placed: 8
+  right: 7
+'77713':
+  placed: 2
+  right: 2
+'77735':
+  placed: 1
+  right: 0
+'77739':
+  placed: 22
+  right: 22
+'77743':
+  placed: 18
+  right: 18
+'77809':
+  placed: 3
+  right: 3
+'77991':
+  placed: 2
+  right: 2
+'78124':
+  placed: 4
+  right: 4
+'78153':
+  placed: 8
+  right: 8
+'78154':
+  placed: 14
+  right: 14
+'78199':
+  placed: 30
+  right: 25
+'78215':
+  placed: 1
+  right: 1
+'78250':
+  placed: 1
+  right: 1
+'78294':
+  placed: 5
+  right: 5
+'78379':
+  placed: 10
+  right: 10
+'78429':
+  placed: 5
+  right: 5
+'78458':
+  placed: 2
+  right: 2
+'78490':
+  placed: 1
+  right: 1
+'78659':
+  placed: 4
+  right: 2
+'78772':
+  placed: 2
+  right: 2
+'78780':
+  placed: 35
+  right: 34
+'78871':
+  placed: 1
+  right: 1
+'78983':
+  placed: 3
+  right: 3
+'79024':
+  placed: 11
+  right: 9
+'79119':
+  placed: 1
+  right: 1
+'79128':
+  placed: 3
+  right: 3
+'79133':
+  placed: 1
+  right: 1
+'79140':
+  placed: 1
+  right: 1
+'79379':
+  placed: 5
+  right: 5
+'79443':
+  placed: 10
+  right: 10
+'79445':
+  placed: 1
+  right: 1
+'79491':
+  placed: 1
+  right: 1
+'79515':
+  placed: 1
+  right: 1
+'79571':
+  placed: 22
+  right: 22
+'79576':
+  placed: 25
+  right: 25
+'79694':
+  placed: 1
+  right: 1
+'79814':
+  placed: 4
+  right: 4
+'79831':
+  placed: 112
+  right: 112
+'79878':
+  placed: 49
+  right: 49
+'79943':
+  placed: 38
+  right: 33
+'79946':
+  placed: 45
+  right: 42
+'79948':
+  placed: 44
+  right: 44
+'80024':
+  placed: 5
+  right: 4
+'80122':
+  placed: 2
+  right: 2
+'80124':
+  placed: 1
+  right: 1
+'80145':
+  placed: 1
+  right: 1
+'80186':
+  placed: 1
+  right: 1
+'80192':
+  placed: 2
+  right: 2
+'80208':
+  placed: 5
+  right: 2
+'80218':
+  placed: 4
+  right: 3
+'80230':
+  placed: 3
+  right: 3
+'80239':
+  placed: 48
+  right: 44
+'80242':
+  placed: 7
+  right: 3
+'80294':
+  placed: 9
+  right: 7
+'80415':
+  placed: 12
+  right: 12
+'80616':
+  placed: 6
+  right: 6
+'80643':
+  placed: 3
+  right: 3
+'80698':
+  placed: 15
+  right: 9
+'80729':
+  placed: 12
+  right: 10
+'80746':
+  placed: 2
+  right: 2
+'80756':
+  placed: 26
+  right: 26
+'80846':
+  placed: 1
+  right: 1
+'80920':
+  placed: 24
+  right: 15
+'80977':
+  placed: 1
+  right: 1
+'80986':
+  placed: 6
+  right: 6
+'81126':
+  placed: 2
+  right: 2
+'81135':
+  placed: 8
+  right: 7
+'81136':
+  placed: 17
+  right: 17
+'81282':
+  placed: 1
+  right: 1
+'81494':
+  placed: 2
+  right: 2
+'81515':
+  placed: 119
+  right: 119
+'81629':
+  placed: 2
+  right: 2
+'81661':
+  placed: 1
+  right: 1
+'81857':
+  placed: 221
+  right: 217
+'81932':
+  placed: 2
+  right: 2
+'82013':
+  placed: 1
+  right: 1
+'82182':
+  placed: 5
+  right: 5
+'82964':
+  placed: 5
+  right: 5
+'82976':
+  placed: 11
+  right: 11
+'83013':
+  placed: 30
+  right: 30
+'83026':
+  placed: 1
+  right: 0
+'83048':
+  placed: 1
+  right: 1
+'83356':
+  placed: 1
+  right: 1
+'83357':
+  placed: 2
+  right: 2
+'83361':
+  placed: 6
+  right: 6
+'83365':
+  placed: 2
+  right: 2
+'83417':
+  placed: 13
+  right: 13
+'83457':
+  placed: 3
+  right: 1
+'83460':
+  placed: 1
+  right: 1
+'83503':
+  placed: 21
+  right: 21
+'83505':
+  placed: 6
+  right: 6
+'83506':
+  placed: 2
+  right: 2
+'83606':
+  placed: 1
+  right: 1
+'83607':
+  placed: 3
+  right: 3
+PR68305:
+  placed: 8
+  right: 8
+PR71833:
+  placed: 2
+  right: 2

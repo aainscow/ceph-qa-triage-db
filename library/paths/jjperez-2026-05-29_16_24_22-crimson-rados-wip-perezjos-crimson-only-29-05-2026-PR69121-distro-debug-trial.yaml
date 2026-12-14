@@ -1,0 +1,10 @@
+run: jjperez-2026-05-29_16:24:22-crimson-rados-wip-perezjos-crimson-only-29-05-2026-PR69121-distro-debug-trial
+code: 006ff75c878b
+jobs:
+  '247191':
+    tree: crash/client/ceph_test_rados
+    facts:
+      task: rados
+      core: ceph_test_rados
+      program: ceph_test_rados
+      error: '/ceph/rpmbuild/BUILD/ceph-21.0.0-1832-gb7424211/src/test/osd/RadosModel.h: 1669: ceph_abort_msg("abort() called")'

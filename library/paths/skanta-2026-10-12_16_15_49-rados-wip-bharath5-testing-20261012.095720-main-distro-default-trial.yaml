@@ -1,0 +1,31 @@
+run: skanta-2026-10-12_16:15:49-rados-wip-bharath5-testing-20261012.095720-main-distro-default-trial
+code: 006ff75c878b
+jobs:
+  '628557':
+    tree: crash/abort/bluestore-error/error-2/enoent-on-object-removed-as-divergent
+    facts:
+      task: rados
+      source: os/bluestore/BlueStore.cc
+      line: '16786'
+      message: ceph_abort_msg("unexpected error")
+      function: void BlueStore::_txc_add_transaction(TransContext*, ObjectStore::Transaction*)
+      frames: BlueStore::queue_transactions(boost::intrusive_ptr<ObjectStore::CollectionImpl>&, std::vector<ceph::os::Transaction, std::allocator<ceph::os::Transaction> >&, boost::intrusive_ptr<TrackedOp>, ThreadPool::TPHandle*) < ECLegacy::ECBackendL::handle_sub_write(pg_shard_t, boost::intrusive_ptr<OpRequest>, ECSubWrite&, ZTracer::Trace const&, ECListener&) < ECLegacy::ECBackendL::_handle_message(boost::intrusive_ptr<OpRequest>)
+      daemon: osd.2
+      daemon_type: osd
+      host: trial063
+      top: BlueStore::queue_transactions < ECLegacy::ECBackendL::handle_sub_write < ECLegacy::ECBackendL::_handle_message < PGBackend::handle_message < PrimaryLogPG::do_request
+      function_name: BlueStore::_txc_add_transaction
+      caller: ECLegacy::ECBackendL::handle_sub_write(pg_shard_t, boost::intrusive_ptr<OpRequest>, ECSubWrite&, ZTracer::Trace const&, ECListener&)
+      log: remote/trial063/log/ceph-osd.2.log.gz
+      thread_name: tp_osd_tp
+      before: bluestore(/var/lib/ceph/osd/ceph-2) unexpected error code
+      error: '2'
+      op: OP_SETATTRS
+      object: 1#3:0d9e85f4:::trial14933060-992:99#
+  '628620':
+    tree: valgrind/Leak_StillReachable/rocksdb-compact-thread-bgitem/rocksdb-queue-unsuppressed
+    facts:
+      task: workunit
+      kind: Leak_StillReachable
+      frames: operator new[](unsigned long) allocate allocate
+      daemons: ''

@@ -1,0 +1,89 @@
+jobs:
+  'crash/client/ceph | ceph: test_pg_merging_with_radosbench failed':
+    '77629':
+    - '539669'
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230':
+    - '539572'
+    - '539633'
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80208':
+    - '539429'
+    '80230':
+    - '539488'
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242':
+    - '539409'
+    - '539534'
+  ? 'crash/client/unnamed | "<time> mon.a (mon.#) # : cluster [WRN] Health check failed: # slow ops, oldest one blocked for # sec, osd.# has slow ops (SLOW_OPS)" in cluster log'
+  : '74700':
+    - '539560'
+    - '539705'
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700':
+    - '539445'
+    - '539635'
+    '75526':
+    - '539546'
+    '76287':
+    - '539630'
+    '80205':
+    - '539340'
+    - '539376'
+    - '539514'
+    - '539629'
+    - '539679'
+    '80208':
+    - '539331'
+    '80230':
+    - '539660'
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '80230':
+    - '539677'
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208':
+    - '539612'
+    '80230':
+    - '539552'
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469':
+    - '539419'
+    - '539544'
+normalisation: 1
+run: jenkins-build-2026-09-05_06:05:31-crimson-rados-main-distro-default-trial
+signatures:
+  'crash/client/ceph | ceph: test_pg_merging_with_radosbench failed':
+    '77629': 1
+  ? 'crash/client/ceph_test_rados_api_omap_pp | ceph_test_rados_api_omap_pp: ==#== ERROR SUMMARY: # errors from # contexts (suppressed: # from #)'
+  : '80230': 2
+  crash/client/unexplained | ceph_test_cls_cmpomap:
+    '80208': 1
+    '80230': 1
+  crash/client/unexplained | ceph_test_cls_rbd:
+    '80242': 2
+  ? 'crash/client/unnamed | "<time> mon.a (mon.#) # : cluster [WRN] Health check failed: # slow ops, oldest one blocked for # sec, osd.# has slow ops (SLOW_OPS)" in cluster log'
+  : '74700': 2
+  crash/signal/no-backtrace | osd core, no crash logged | no backtrace:
+    '74700': 2
+    '75526': 1
+    '76287': 1
+    '80205': 5
+    '80208': 1
+    '80230': 1
+  'timeout/slow-ops | The WatchDog barked due to Daemon ceph.osd.# has failed: slow ops':
+    '80230': 1
+  timeout/unexplained | The WatchDog barked due to Daemon ceph.osd.# has failed:
+    '80208': 1
+    '80230': 1
+  'workunit/set-e | rados/test_pg_merging.sh: return #; return #; echo test_pg_merging failed':
+    '76469': 2
+titles:
+  '74700': 'SeaStore SegmentCleaner::allocate_segment: out of space with JOURNAL sseq(38) MD GEN_INL'
+  '75526': void pg_log_t::copy_after(crimson::common::CephContext*, const pg_log_t&, eversion_t)', ceph_assert(i->version > other.tail)
+  '76287': 'SeaStore: keys not removed in omap_rm_keys'
+  '76469': pgs not deep-scrubbed in time (PG_NOT_DEEP_SCRUBBED)
+  '77629': 'crimson: prime merge participants before map advance '
+  '80205': bool PeeringState::append_log_entries_update_missing(..) ceph_assert(entries.begin()->version > info.last_update)
+  '80208': ECTransaction::Generate::Generate(PGTransaction&, ceph::ErasureCodeInterfaceRef&,...)', ceph_assert(osdmap->get_pg_pool(pgid.pool())->supports_omap())
+  '80230': 'api_omap_pp: client dumped core'
+  '80242': 'ceph_test_cls_cmpomap/ceph_test_cls_rbd: client dumped core'
