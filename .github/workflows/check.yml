@@ -16,10 +16,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pyyaml
-      # The core, at the branch the config names. The line format is the launchers'.
-      - name: clone the core
-        run: |
-          repo=$(awk '/^core:/ {i=1; next} /^[^ #]/ {i=0} i && $1 == "repo:" {print $2}' qa-triage-db.yaml)
-          branch=$(awk '/^core:/ {i=1; next} /^[^ #]/ {i=0} i && $1 == "branch:" {print $2}' qa-triage-db.yaml)
-          git clone --quiet --depth 50 --branch "$branch" "$repo" "$RUNNER_TEMP/core"
-      - run: python "$RUNNER_TEMP/core" --archive https db check .
+      - run: python "$(.github/scripts/core.sh)" --archive https db check .

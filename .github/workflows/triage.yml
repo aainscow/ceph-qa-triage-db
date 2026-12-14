@@ -1,0 +1,74 @@
+# Triage a run, as a person names it on the site's home page: a QA tracker issue, a
+# pulpito run or branch URL, or a run's name. The tree and the records triage it, with
+# no AI, reading its jobs' files from qa-proxy over https. Its results are kept in the
+# triage-results branch (runs/<run>/results.json and report.md), and the site is made
+# again with its page, and published with GitHub Pages.
+name: triage
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: 'The run: a QA tracker issue, a pulpito run or branch URL, or a run name'
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      - name: Triage the run
+        env:
+          RUN: ${{ inputs.run }}
+          QA_TRIAGE_CACHE: ${{ runner.temp }}/qa_triage
+        run: |
+          python "$(.github/scripts/core.sh)" --db . --archive https --set judge=none \
+            run "$RUN" -q | tee triage.log
+          out=$(sed -n 's|^Report: \(.*\)/report\.md$|\1|p' triage.log | tail -1)
+          test -n "$out"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+          echo "RUN_NAME=$(basename "$out")" >> "$GITHUB_ENV"
+      - name: Keep its results in the triage-results branch
+        run: |
+          git config user.name qa_triage-triage
+          git config user.email qa_triage-triage@users.noreply.github.com
+          for attempt in 1 2 3; do
+            rm -rf results
+            if git fetch -q origin triage-results; then
+              git worktree add -q results FETCH_HEAD
+              git -C results checkout -q -B triage-results
+            else
+              git worktree add -q --orphan -b triage-results results
+            fi
+            mkdir -p "results/runs/$RUN_NAME"
+            cp "$OUT/results.json" "$OUT/report.md" "results/runs/$RUN_NAME/"
+            git -C results add runs
+            git -C results commit -q -m "Triage of $RUN_NAME" || exit 0
+            if git -C results push -q origin triage-results; then exit 0; fi
+            git worktree remove --force results
+          done
+          echo "Could not push to triage-results: it kept moving." >&2
+          exit 1
+      - run: .github/scripts/build-site.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: triage
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
