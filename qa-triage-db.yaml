@@ -1,0 +1,42 @@
+# The upstream DB: Ceph's teuthology runs and its tracker. The values are what the
+# tools had before they were split from this data.
+#
+# The launchers read the two lines of core: that are repo and branch without Python:
+# keep them as they are, indented by two spaces.
+name: ceph
+about: Ceph's teuthology runs, and its issues on tracker.ceph.com
+core:
+  repo: https://github.com/aainscow/ceph-qa-triage.git
+  branch: main
+  needs: v1.261214233347
+private: false
+agents:
+  judge: none
+  analyst: none
+  summariser: none
+publish:
+  branch: main
+  data_only: push
+tracker:
+  kind: redmine
+  url: https://tracker.ceph.com
+  project: rados
+runs:
+  kind: teuthology
+  pulpito: https://pulpito.ceph.com
+  archive: https://qa-proxy.ceph.com/teuthology
+  github: ceph/ceph
+  qa_project: 49
+  wiki:
+    url: https://tracker.ceph.com/projects/rados/wiki
+    approved: Rados approved
+scrub:
+  lists:
+    rados: https://tracker.ceph.com/projects/rados/issues?set_filter=1&f%5B%5D=tracker_id&op%5Btracker_id%5D=%3D&v%5Btracker_id%5D%5B%5D=1&v%5Btracker_id%5D%5B%5D=7&v%5Btracker_id%5D%5B%5D=2&v%5Btracker_id%5D%5B%5D=4&f%5B%5D=status_id&op%5Bstatus_id%5D=%3D&v%5Bstatus_id%5D%5B%5D=1&v%5Bstatus_id%5D%5B%5D=18&v%5Bstatus_id%5D%5B%5D=11&v%5Bstatus_id%5D%5B%5D=2&v%5Bstatus_id%5D%5B%5D=13&f%5B%5D=cf_1&op%5Bcf_1%5D=%21&v%5Bcf_1%5D%5B%5D=Telemetry&sort=updated_on%3Adesc%2Cid%3Adesc
+    rados-recent: https://tracker.ceph.com/projects/rados/issues?set_filter=1&f%5B%5D=tracker_id&op%5Btracker_id%5D=%3D&v%5Btracker_id%5D%5B%5D=1&v%5Btracker_id%5D%5B%5D=7&v%5Btracker_id%5D%5B%5D=2&v%5Btracker_id%5D%5B%5D=4&f%5B%5D=status_id&op%5Bstatus_id%5D=%3D&v%5Bstatus_id%5D%5B%5D=1&v%5Bstatus_id%5D%5B%5D=18&v%5Bstatus_id%5D%5B%5D=11&v%5Bstatus_id%5D%5B%5D=2&v%5Bstatus_id%5D%5B%5D=13&f%5B%5D=cf_1&op%5Bcf_1%5D=%21&v%5Bcf_1%5D%5B%5D=Telemetry&sort=priority%3Adesc%2Cupdated_on%3Adesc%2Cid%3Adesc&f%5B%5D=updated_on&op%5Bupdated_on%5D=%3Et-&v%5Bupdated_on%5D%5B%5D=21
+  default: rados
+  shared: db
+  agents:
+    judge: claude:sonnet+files
+    analyst: claude:sonnet+files
+    summariser: claude:sonnet+files

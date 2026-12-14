@@ -1,0 +1,25 @@
+# On every push and pull request: the DB is checked with the core it names, as its
+# launcher would run it: the config against the schema, the records and the nodes
+# (qa_triage lint), and bug_scrub's nodes against their snapshots (bug_scrub verify).
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      # The core, at the branch the config names. The line format is the launchers'.
+      - name: clone the core
+        run: |
+          repo=$(awk '/^core:/ {i=1; next} /^[^ #]/ {i=0} i && $1 == "repo:" {print $2}' qa-triage-db.yaml)
+          branch=$(awk '/^core:/ {i=1; next} /^[^ #]/ {i=0} i && $1 == "branch:" {print $2}' qa-triage-db.yaml)
+          git clone --quiet --depth 50 --branch "$branch" "$repo" "$RUNNER_TEMP/core"
+      - run: python "$RUNNER_TEMP/core" --archive https db check .
