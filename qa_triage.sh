@@ -14,8 +14,9 @@
 # This script reads those two lines without Python, so they must be written just so:
 # "core:" alone on its line, then "  repo: " and "  branch: " indented by two spaces,
 # each with its value to the end of the line. The core is cloned the first time into
-# $QA_TRIAGE_CORE (default ~/.cache/qa_triage/core), and pulled quietly each run: a pull
-# that fails says so, and the core as it is runs.
+# $QA_TRIAGE_CORE (default ~/.cache/qa_triage/core), and pulled quietly each run, with
+# what was committed in it (a feature request) put on top: a pull that fails says so, and
+# the core as it is runs.
 
 set -euo pipefail
 
@@ -51,10 +52,23 @@ if [ ! -d "$core/.git" ]; then
     mkdir -p "$(dirname "$core")"
     echo "$tool: cloning the core, $repo, into $core" >&2
     git clone --quiet --branch "$branch" "$repo" "$core"
-elif ! git -C "$core" pull --quiet --ff-only origin "$branch" 2> /dev/null; then
+elif ! git -C "$core" pull --quiet --rebase origin "$branch" > /dev/null 2>&1; then
+    # A rebase, so that a feature request committed in the core (bug_scrub request)
+    # does not stop it being updated; one that cannot be made is undone.
+    git -C "$core" rebase --abort > /dev/null 2>&1 || true
     echo "$tool: could not pull the core from $repo ($branch); running it as it is" >&2
 fi
 
-export QA_TRIAGE_DB=$here
+# qa_triage's DB: this one's repository as its origin has it, cloned into the cache and
+# pulled on each run, as qa_triage has always read its library; this directory if it is
+# not the top of a clone with an origin. bug_scrub's: this directory, as it always was.
+origin=
+if [ "$(git -C "$here" rev-parse --show-toplevel 2> /dev/null)" = "$(cd "$here" && pwd -P)" ]; then
+    origin=$(git -C "$here" remote get-url origin 2> /dev/null || true)
+    # A URL (scheme://, or user@host:path), not a path of this host.
+    [[ $origin == *://* || $origin == *@*:* ]] || origin=
+fi
+export QA_TRIAGE_DB=${origin:+$origin#main}
+export QA_TRIAGE_DB=${QA_TRIAGE_DB:-$here}
 export BUG_SCRUB_DB=$here
 exec "$core/$tool" "$@"
